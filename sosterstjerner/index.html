@@ -38,6 +38,7 @@
           <p id="heroMessage">Ophelia har fundet en hemmelig sti. I skal bruge ord for at komme videre!</p>
           <button class="primary-button" id="continueButton"><span>Fortsæt eventyret</span><b>→</b></button>
         </div>
+        <button class="intro-replay" id="introReplay" aria-label="Se introen igen">▶ Intro</button>
         <div class="level-bubble"><small>NIVEAU</small><strong id="levelValue">1</strong></div>
       </div>
 
@@ -90,8 +91,6 @@
           <h2 id="storyTitle">Lav mønstret færdigt</h2>
           <p id="storyText">Skriv ordene, så Charlie og Ophelia kan finde de rigtige perler.</p>
           <div class="scene-stage" id="sceneStage" data-world="beads">
-            <div class="scene-sky"><i></i><i></i><i></i></div>
-            <div class="scene-characters"><span class="charlie-mini">C</span><span class="ophelia-mini">O</span></div>
             <div class="scene-action" id="sceneAction"></div>
           </div>
           <div class="encouragement" id="encouragement"><span>💡</span><p>Start roligt. Farten kommer helt af sig selv.</p></div>
@@ -152,6 +151,14 @@
       <div class="focus-card"><span>ØVEBLIK</span><p id="focusLetters">Spil den første runde, så finder spillet de bogstaver, der skal have lidt ekstra kærlighed.</p><p id="adultDays"></p></div>
       <button class="secondary-button" id="resetProgress">Nulstil fremgang</button>
     </div>
+  </div>
+
+  <div class="intro" id="intro" hidden>
+    <video id="introVideo" src="assets/intro.mp4" poster="assets/intro-poster.webp" playsinline preload="auto"></video>
+    <div class="intro-shade"></div>
+    <div class="intro-title"><small>CHARLIE OG OPHELIA I</small><h1>Søsterstjerner</h1><p>Et tasteeventyr</p></div>
+    <button class="primary-button intro-start" id="introStart"><span>Start eventyret</span><b>▶</b></button>
+    <button class="intro-skip" id="introSkip">Spring over →</button>
   </div>
 
   <div class="toast" id="toast" role="status"></div>

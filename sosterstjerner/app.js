@@ -98,7 +98,7 @@ function renderHome() {
       const master = state.masters.includes(world.id);
       const challenge = world.goalWpm ? `<span class="challenge-goal">Mål: ${world.goalWpm} ord/min</span>` : "";
       const bestLine = best ? `<em>Rekord: ${best.accuracy}% · ${best.fastest || best.wpm} ord/min</em>` : "";
-      return `<button class="mission-card ${locked ? "locked" : ""} ${world.repeatable ? "repeatable" : ""}" data-index="${index}" ${locked ? "aria-disabled='true'" : ""} style="--card-bg:${world.color}"><div class="mission-art"><span>${world.icon}</span>${locked ? '<i class="mission-lock">🔒</i>' : ""}${master ? '<i class="mission-master" title="Mestermærke">🏅</i>' : ""}</div><div class="mission-copy"><small>${world.repeatable ? "BONUSBANE" : `MISSION ${index + 1}`}</small><h3>${world.name}</h3><p>${world.subtitle}</p>${challenge}${bestLine}</div>${done && !world.repeatable ? '<i class="mission-done">✓</i>' : ""}</button>`;
+      return `<button class="mission-card ${locked ? "locked" : ""} ${world.repeatable ? "repeatable" : ""}" data-index="${index}" ${locked ? "aria-disabled='true'" : ""} style="--card-bg:${world.color}"><div class="mission-art"><img src="assets/missions/${world.id}.webp" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('span'),{textContent:'${world.icon}'}))">${locked ? '<i class="mission-lock">🔒</i>' : ""}${master ? '<i class="mission-master" title="Mestermærke">🏅</i>' : ""}</div><div class="mission-copy"><small>${world.repeatable ? "BONUSBANE" : `MISSION ${index + 1}`}</small><h3>${world.name}</h3><p>${world.subtitle}</p>${challenge}${bestLine}</div>${done && !world.repeatable ? '<i class="mission-done">✓</i>' : ""}</button>`;
     }).join("");
     return `<section class="mission-chapter"><div class="chapter-heading"><span>${kicker}</span><h3>${title}</h3></div><div class="chapter-cards">${cards}</div></section>`;
   }).join("");
@@ -200,12 +200,31 @@ function startGame(index) {
   setTimeout(() => els.input.focus(), 150);
 }
 
+const SPRITE = name => `assets/sprites/${name}.webp`;
+const SCENES = {
+  beads:{ bg:"bg-beads", html:() => `<img class="sprite c" data-pose="c-stand" data-cheer="c-cheer" src="${SPRITE("c-stand")}" alt=""><img class="sprite o" data-pose="o-stand" data-cheer="o-cheer" src="${SPRITE("o-stand")}" alt=""><div class="bead-grid">${Array(20).fill(0).map((_,i) => `<i class="bead" style="--bead:${["#ff725f","#ffc940","#22b8ae","#8e79e9"][i%4]}"></i>`).join("")}</div>` },
+  trampoline:{ bg:"bg-trampoline", html:() => `<img class="sprite jumper" src="${SPRITE("c-jump")}" alt=""><img class="sprite o" data-pose="o-stand" data-cheer="o-cheer" src="${SPRITE("o-stand")}" alt="">` },
+  swim:{ bg:"bg-swim", html:() => `<img class="sprite swimmer" src="${SPRITE("c-swim")}" alt=""><img class="sprite o" data-pose="o-stand" data-cheer="o-cheer" src="${SPRITE("o-stand")}" alt="">` },
+  handstand:{ bg:"bg-handstand", html:() => `<img class="sprite o" data-pose="o-stand" data-cheer="o-cheer" src="${SPRITE("o-stand")}" alt=""><img class="sprite handstand" src="${SPRITE("c-hand")}" alt="">` },
+  sisters:{ bg:"bg-sisters", html:() => `<img class="sprite walkers" src="${SPRITE("both-run")}" alt="">` }
+};
+["c-cheer","o-cheer"].forEach(name => { const img = new Image(); img.src = SPRITE(name); });
+
 function setupScene(scene) {
-  if (scene === "beads") els.sceneAction.innerHTML = `<div class="bead-grid">${Array(20).fill(0).map((_,i) => `<i class="bead" style="--bead:${["#ff725f","#ffc940","#22b8ae","#8e79e9"][i%4]}"></i>`).join("")}</div>`;
-  if (scene === "trampoline") els.sceneAction.innerHTML = '<div class="trampoline"></div><div class="jumper">🤸🏽‍♀️</div>';
-  if (scene === "swim") els.sceneAction.innerHTML = '<div class="pool"></div><div class="swimmer">🏊🏽‍♀️</div>';
-  if (scene === "handstand") els.sceneAction.innerHTML = '<div class="handstand">🤸🏽‍♀️</div>';
-  if (scene === "sisters") els.sceneAction.innerHTML = '<div class="trail"></div><div class="walkers">👭</div>';
+  const def = SCENES[scene];
+  els.scene.style.setProperty("--scene-bg", `url("assets/scenes/${def.bg}.webp")`);
+  els.sceneAction.innerHTML = def.html() + '<div class="sparkles"></div>';
+  setSceneProgress(0);
+}
+
+function setSceneProgress(ratio) {
+  els.scene.style.setProperty("--p", ratio.toFixed(3));
+}
+
+function sparkleBurst() {
+  const box = els.sceneAction.querySelector(".sparkles");
+  if (!box) return;
+  box.innerHTML = Array.from({ length:14 }, (_, i) => { const angle = (i / 14) * Math.PI * 2; const dist = 50 + Math.random() * 50; return `<i style="--x:${Math.cos(angle) * dist}px;--y:${Math.sin(angle) * dist - 20}px;--d:${(Math.random() * .15).toFixed(2)}s">${i % 3 ? "✦" : "★"}</i>`; }).join("");
 }
 
 function currentTarget() { return session.prompts[session.promptIndex]; }
@@ -347,11 +366,14 @@ function completePrompt() {
 }
 
 function animateScene() {
+  els.scene.classList.remove("celebrate");
+  void els.scene.offsetWidth;
   els.scene.classList.add("celebrate");
   const ratio = (session.promptIndex + 1) / session.prompts.length;
+  setSceneProgress(ratio);
+  sparkleBurst();
   if (session.world.scene === "beads") els.sceneAction.querySelectorAll(".bead").forEach((bead,i) => bead.classList.toggle("filled", i < Math.ceil(ratio * 20)));
-  if (session.world.scene === "swim") els.sceneAction.querySelector(".swimmer").style.left = `${105 + ratio * 130}px`;
-  if (session.world.scene === "sisters") els.sceneAction.querySelector(".walkers").style.left = `${95 + ratio * 150}px`;
+  els.sceneAction.querySelectorAll("[data-cheer]").forEach(img => { img.src = SPRITE(img.dataset.cheer); setTimeout(() => { img.src = SPRITE(img.dataset.pose); }, 650); });
 }
 
 function finishRound() {
@@ -452,5 +474,32 @@ els.typeBox.addEventListener("click",() => els.input.focus());
 els.input.addEventListener("input",() => { els.input.value = ""; });
 document.addEventListener("keydown",handleTyping);
 document.addEventListener("visibilitychange",() => { if (!document.hidden && session) els.input.focus(); if (!document.hidden && !session) renderHome(); });
+/* Intro-video: vises første gang hver dag, og kan altid ses igen fra forsiden. */
+const intro = { el:$("#intro"), video:$("#introVideo") };
+function introSeenToday() { try { return localStorage.getItem("sisterStarsIntro") === dayKey(); } catch { return false; } }
+function openIntro() {
+  intro.el.hidden = false;
+  intro.el.className = "intro";
+  intro.video.currentTime = 0;
+  requestAnimationFrame(() => intro.el.classList.add("open"));
+}
+function closeIntro() {
+  try { localStorage.setItem("sisterStarsIntro", dayKey()); } catch {}
+  intro.video.pause();
+  intro.el.classList.add("closing");
+  setTimeout(() => { intro.el.hidden = true; intro.el.className = "intro"; }, 600);
+}
+$("#introStart").addEventListener("click", () => {
+  intro.video.muted = !state.sound;
+  intro.el.classList.add("playing");
+  intro.video.play().catch(() => { intro.video.muted = true; intro.video.play().catch(closeIntro); });
+});
+intro.video.addEventListener("timeupdate", () => { if (intro.video.currentTime > 6.8) intro.el.classList.add("titled"); });
+intro.video.addEventListener("ended", () => { intro.el.classList.add("titled"); setTimeout(closeIntro, 1800); });
+$("#introSkip").addEventListener("click", closeIntro);
+$("#introReplay").addEventListener("click", openIntro);
+document.addEventListener("keydown", event => { if (!intro.el.hidden && event.key === "Escape") closeIntro(); });
+if (!introSeenToday()) openIntro();
+
 renderHome();
 $("#soundButton").classList.toggle("muted",!state.sound);

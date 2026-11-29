@@ -35,7 +35,7 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 | `/talons/` | Offentlig demo-klon af Eagles | en | Det er den, Work linker til. Tabeller `talons_*` |
 | `/selskabet/` | Forsikringsspil i 80'erne, en gave til Melanie | da | Egen stil i tre epoker. Må ikke linkes fra andre sider. `noindex`. Logik i `engine.js`, tekster i `content.js`, skærme i `ui.js`. Gemmer kun i localStorage |
 | `/blindet/` | RTSM-spil om et klinisk studie i et moderne system, til kolleger i Clinical Supplies | en | Søster til Selskabet, egen stil med lys og mørk tilstand. Alt, spilleren ser, er på engelsk. Må ikke linkes fra andre sider. `noindex`. Logik i `engine.js` (kan køres i Node), begrebskort i `content.js`, skærme i `ui.js`. Gemmer kun i localStorage |
-| `/sosterstjerner/` | Søsterstjerner, tastaturspil til Charlie (og Ophelia) | da | Egen stil, kun lys tilstand. Må ikke linkes fra andre sider. `noindex`. Missioner og logik i `app.js`, gemmer kun i localStorage (nøgle `sisterStarsProgress`): dagserie, rekorder, mestermærker |
+| `/sosterstjerner/` | Søsterstjerner, tastaturspil til Charlie (og Ophelia) | da | Egen stil, kun lys tilstand. Må ikke linkes fra andre sider. `noindex`. Missioner og logik i `app.js`, gemmer kun i localStorage (nøgle `sisterStarsProgress`): dagserie, rekorder, mestermærker. Grafik fra Higgsfield i `assets/` (`sprites/` figurer, `scenes/` baner, `missions/` kort pr. mission-id, `intro.mp4` vises én gang om dagen) |
 | `/foremind/` | Skjult salgsside for Foremind | da | Må aldrig linkes fra andre sider. `noindex` |
 | `/mellemvangen/` | Privat byggesagsdashboard | da | Login og `noindex`. `data.js` opdateres dagligt af en planlagt opgave |
 

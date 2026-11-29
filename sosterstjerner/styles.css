@@ -215,3 +215,73 @@ h2, h3, p { margin-top: 0; }.section-heading h2, .card-title h2 { margin: 4px 0 
   .race { margin-top:10px; }
 }
 .record-list[hidden] { display:none; }
+
+/* Malede scener med figurer */
+.scene-stage { height:300px; background:#7bd4ef var(--scene-bg) center / cover no-repeat; border:5px solid rgba(255,255,255,.22); box-shadow:inset 0 -30px 40px rgba(30,20,60,.12); --p:0; }
+.scene-action .sprite { position:absolute; display:block; width:auto; pointer-events:none; filter:drop-shadow(0 6px 6px rgba(40,25,60,.28)); transition:left .7s ease, bottom .7s ease, height .7s ease; }
+.scene-action .sprite.c { left:5%; bottom:4%; height:72%; }
+.scene-action .sprite.o { left:27%; bottom:4%; height:58%; }
+.scene-stage[data-world="beads"] .bead-grid { right:5%; bottom:8%; padding:9px; border-radius:14px; background:rgba(255,253,248,.88); box-shadow:0 6px 16px rgba(40,25,60,.2); grid-template-columns:repeat(5,18px); gap:4px; }
+.scene-stage[data-world="beads"] .bead { width:18px; height:18px; background:#ece8f6; border:2px solid #fff; }
+.scene-stage[data-world="trampoline"] .jumper { left:8%; bottom:calc(32% + var(--p) * 22%); height:50%; animation:bounce 1.1s ease-in-out infinite; }
+.scene-stage[data-world="trampoline"] .sprite.o { left:auto; right:6%; bottom:3%; height:52%; }
+.scene-stage[data-world="trampoline"].celebrate .jumper { animation:bigjump .7s ease; }
+@keyframes bounce { 0%,100% { transform:translateY(0) rotate(-2deg); } 50% { transform:translateY(-14px) rotate(2deg); } }
+@keyframes bigjump { 50% { transform:translateY(-70px) rotate(-10deg) scale(1.05); } }
+.scene-stage[data-world="swim"] .swimmer { height:auto; width:40%; left:calc(1% + var(--p) * 57%); bottom:8%; animation:bob 1.6s ease-in-out infinite; }
+.scene-stage[data-world="swim"] .sprite.o { left:auto; right:3%; bottom:37%; height:40%; }
+@keyframes bob { 50% { transform:translateY(-5px) rotate(-1.5deg); } }
+.scene-stage[data-world="handstand"] .handstand { left:50%; bottom:3%; height:74%; transform-origin:50% 100%; animation:wobble 2.2s ease-in-out infinite; }
+.scene-stage[data-world="handstand"] .sprite.o { left:12%; bottom:3%; height:56%; }
+.scene-stage[data-world="handstand"].celebrate .handstand { animation:hop .65s ease; }
+@keyframes wobble { 0%,100% { transform:rotate(-2.5deg); } 50% { transform:rotate(2.5deg); } }
+@keyframes hop { 50% { transform:translateY(-30px); } }
+.scene-stage[data-world="sisters"] .walkers { left:calc(1% + var(--p) * 47%); bottom:calc(1% + var(--p) * 36%); height:calc(66% - var(--p) * 30%); animation:step .5s ease-in-out infinite alternate; }
+@keyframes step { to { transform:translateY(-4px); } }
+.scene-stage.celebrate .sprite.o, .scene-stage.celebrate .sprite.c { animation:cheer .65s ease; }
+@keyframes cheer { 40% { transform:translateY(-14px); } }
+.scene-action .sparkles { position:absolute; left:50%; top:45%; z-index:4; }
+.scene-action .sparkles i { position:absolute; font-style:normal; color:#ffe36b; font-size:18px; text-shadow:0 0 8px rgba(255,220,90,.9); opacity:0; animation:spark .8s ease-out var(--d) forwards; }
+@keyframes spark { 0% { opacity:1; transform:translate(0,0) scale(.4); } 100% { opacity:0; transform:translate(var(--x),var(--y)) scale(1.2) rotate(90deg); } }
+.target-char.done:last-of-type { }
+@media (max-width:900px) { .story-panel .scene-stage { height:240px; } }
+@media (max-width:620px) { .story-panel .scene-stage { height:210px; } }
+
+/* Missionskort med malede billeder */
+.mission-art img { position:relative; z-index:1; width:112px; height:112px; object-fit:contain; filter:drop-shadow(0 8px 6px rgba(51,33,86,.2)); transition:transform .3s; }
+.mission-card:hover .mission-art img { transform:rotate(-4deg) scale(1.08); }
+.mission-card.locked .mission-art img { filter:grayscale(1) opacity(.7); }
+
+/* Intro */
+.intro { position:fixed; inset:0; z-index:50; background:#1d1840; display:grid; place-items:center; opacity:0; transition:opacity .6s; }
+.intro.open { opacity:1; }
+.intro.closing { opacity:0; pointer-events:none; }
+.intro[hidden] { display:none; }
+.intro video { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.intro-shade { position:absolute; inset:0; background:radial-gradient(ellipse at center, transparent 40%, rgba(20,15,50,.45)); pointer-events:none; }
+.intro-title { position:absolute; left:0; right:0; top:22%; text-align:center; color:white; opacity:0; transform:translateY(16px) scale(.96); transition:1.2s cubic-bezier(.2,.9,.3,1); text-shadow:0 4px 24px rgba(30,20,80,.55); pointer-events:none; padding:0 16px; }
+.intro-title small { display:block; font-weight:900; letter-spacing:.2em; font-size:13px; color:#fff2a8; }
+.intro-title h1 { margin:8px 0 4px; font-size:clamp(48px,10vw,120px); line-height:1; letter-spacing:-.04em; }
+.intro-title p { margin:0; font-weight:800; font-size:clamp(16px,2.2vw,22px); }
+.intro:not(.playing) .intro-title, .intro.titled .intro-title { opacity:1; transform:none; }
+.intro.playing:not(.titled) .intro-title { opacity:0; }
+.intro-start { position:absolute; bottom:16%; left:50%; transform:translateX(-50%); font-size:18px; }
+.intro-start:hover { transform:translate(-50%,-2px); }
+.intro.playing .intro-start { opacity:0; pointer-events:none; }
+.intro-skip { position:absolute; right:20px; bottom:20px; border:0; border-radius:14px; padding:10px 16px; font-weight:900; background:rgba(255,255,255,.85); cursor:pointer; }
+.intro-replay { position:absolute; right:112px; top:38px; z-index:2; border:0; border-radius:14px; padding:9px 13px; font-weight:900; background:rgba(255,255,255,.85); color:var(--purple); cursor:pointer; box-shadow:0 6px 16px rgba(0,0,0,.12); }
+@media (max-width:620px) {
+  .mission-art img { width:96px; height:96px; }
+  .intro-replay { right:auto; left:16px; top:16px; }
+  .intro-title { top:16%; }
+}
+.scene-stage[data-world="beads"] .bead.filled { background:var(--bead); border-color:rgba(255,255,255,.8); }
+.scene-stage[data-world="beads"] .bead-grid { grid-template-columns:repeat(5,15px); gap:3px; padding:7px; }
+.scene-stage[data-world="beads"] .bead { width:15px; height:15px; }
+.scene-stage[data-world="trampoline"] .jumper { left:11%; bottom:calc(36% + var(--p) * 12%); height:44%; }
+.scene-stage[data-world="trampoline"].celebrate .jumper { animation:bigjump .7s ease; }
+@keyframes bigjump { 50% { transform:translateY(-40px) rotate(-10deg) scale(1.05); } }
+.scene-stage[data-world="handstand"] .handstand, .scene-stage[data-world="handstand"].celebrate .handstand { transform:none; transition:none; }
+.scene-stage[data-world="handstand"] .handstand { left:54%; }
+.intro-start { white-space:nowrap; }
+.scene-stage[data-world="trampoline"] .jumper { left:13%; bottom:calc(27% + var(--p) * 10%); height:40%; }
