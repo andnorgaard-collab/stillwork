@@ -23,12 +23,30 @@
       <div class="top-actions">
         <div class="stat-pill streak-pill" id="streakPill" title="Dage i træk"><span>🔥</span><strong id="streakValue">0</strong><small>dage</small></div>
         <div class="stat-pill stars" title="Samlede stjerner"><span>★</span><strong id="starsValue">0</strong></div>
+        <button class="round-button switch-button" id="switchButton" aria-label="Skift spiller" title="Skift spiller">👭</button>
         <button class="round-button" id="soundButton" aria-label="Slå lyd fra">♪</button>
         <button class="avatar-button" id="grownupButton" aria-label="Åbn voksenhjørnet">A</button>
       </div>
     </header>
 
-    <section id="homeView" class="view active">
+    <section id="pickView" class="view pick-view active">
+      <span class="kicker">SØSTERSTJERNER</span>
+      <h1>Hvem spiller?</h1>
+      <div class="pick-grid">
+        <button class="pick-card charlie" data-player="charlie">
+          <img src="assets/sprites/c-cheer.webp" alt="">
+          <strong>Charlie</strong>
+          <span>Tasteeventyret</span>
+        </button>
+        <button class="pick-card ophelia" data-player="ophelia">
+          <img src="assets/sprites/o-cheer.webp" alt="">
+          <strong>Ophelia</strong>
+          <span>Bogstavjagten</span>
+        </button>
+      </div>
+    </section>
+
+    <section id="homeView" class="view">
       <div class="hero-card">
         <img src="assets/sister-adventure.webp" alt="Tegning af Charlie og Ophelia på eventyr i haven">
         <div class="hero-shade"></div>
@@ -114,6 +132,53 @@
         </section>
       </div>
     </section>
+    <section id="opheliaView" class="view ophelia-view">
+      <div class="o-top">
+        <button class="back-button" id="oSwitch">← <span>Skift spiller</span></button>
+        <div class="o-pills">
+          <div class="stat-pill" id="oStreakPill" title="Dage i træk"><span>🔥</span><strong id="oStreak">0</strong></div>
+          <div class="stat-pill stars"><span>★</span><strong id="oStars">0</strong></div>
+        </div>
+      </div>
+
+      <div class="o-home" id="oHome">
+        <div class="o-hello">
+          <img src="assets/sprites/o-cheer.webp" alt="Ophelia">
+          <div>
+            <span class="kicker">OPHELIAS BOGSTAVJAGT</span>
+            <h1>Hej Ophelia!</h1>
+            <p>Se billedet, og find det første bogstav på tastaturet.</p>
+            <button class="primary-button" id="oStart"><span>Start jagten</span><b>→</b></button>
+            <label class="o-toggle"><input type="checkbox" id="oHard"> Skjul det første bogstav (svær)</label>
+          </div>
+        </div>
+        <article class="o-album">
+          <div class="card-title"><div class="icon-orb purple">Aa</div><div><span class="kicker">DIT BOGSTAVALBUM</span><h2 id="oAlbumTitle">Bogstaver fundet</h2></div></div>
+          <div class="o-letters" id="oAlbum"></div>
+        </article>
+      </div>
+
+      <div class="o-play" id="oPlay" hidden>
+        <div class="o-progress" id="oProgress"></div>
+        <div class="o-card" id="oCard">
+          <button class="o-speak" id="oSpeak" aria-label="Hør ordet">🔊</button>
+          <div class="o-picture" id="oPicture"></div>
+          <div class="o-word" id="oWord"></div>
+          <p class="o-hint" id="oHint">Hvilket bogstav starter ordet med?</p>
+          <img class="o-buddy" id="oBuddy" src="assets/sprites/o-stand.webp" alt="">
+        </div>
+        <div class="o-keyboard" id="oKeyboard"></div>
+      </div>
+
+      <div class="o-done" id="oDone" hidden>
+        <div class="reward-burst"><span>🌟</span></div>
+        <h2 id="oDoneTitle">Flot, Ophelia!</h2>
+        <p id="oDoneText"></p>
+        <div class="o-letters small" id="oDoneLetters"></div>
+        <button class="primary-button" id="oAgain"><span>En gang til</span><b>↻</b></button>
+        <button class="secondary-button" id="oHomeBtn">Færdig for nu</button>
+      </div>
+    </section>
   </main>
 
   <div class="modal-layer" id="resultModal" aria-hidden="true">
@@ -163,5 +228,6 @@
 
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
+  <script src="ophelia.js"></script>
 </body>
 </html>
