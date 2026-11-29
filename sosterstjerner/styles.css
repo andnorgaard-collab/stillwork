@@ -370,3 +370,6 @@ body.ophelia-mode .topbar { display:none; }
   .o-progress i { width:24px; height:24px; }
 }
 .o-play, .o-done { max-width:900px; margin:0 auto; }
+.brand-mark { white-space:nowrap; font-size:15px; letter-spacing:-.02em; line-height:1; }
+.brand-mark span { margin:0 1px; }
+.brand-mark { display:flex; align-items:center; justify-content:center; }
