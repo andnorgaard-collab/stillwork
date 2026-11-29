@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="da">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="theme-color" content="#5b54d6">
+  <meta name="description" content="Et personligt tastaturspil til Charlie">
+  <title>Søsterstjerner · Charlies tasteeventyr</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%235b54d6'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23ffc940'%3E★%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+  <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+  <script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+  <div class="sky-speckles" aria-hidden="true"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <button class="brand" id="homeButton" aria-label="Gå til forsiden">
+        <span class="brand-mark">C<span>+</span>O</span>
+        <span><strong>Søsterstjerner</strong><small>Charlies tasteeventyr</small></span>
+      </button>
+      <div class="top-actions">
+        <div class="stat-pill streak-pill" id="streakPill" title="Dage i træk"><span>🔥</span><strong id="streakValue">0</strong><small>dage</small></div>
+        <div class="stat-pill stars" title="Samlede stjerner"><span>★</span><strong id="starsValue">0</strong></div>
+        <button class="round-button" id="soundButton" aria-label="Slå lyd fra">♪</button>
+        <button class="avatar-button" id="grownupButton" aria-label="Åbn voksenhjørnet">A</button>
+      </div>
+    </header>
+
+    <section id="homeView" class="view active">
+      <div class="hero-card">
+        <img src="assets/sister-adventure.webp" alt="Tegning af Charlie og Ophelia på eventyr i haven">
+        <div class="hero-shade"></div>
+        <div class="hero-copy">
+          <span class="eyebrow">DAGENS EVENTYR</span>
+          <h1>Klar, Charlie?</h1>
+          <p id="heroMessage">Ophelia har fundet en hemmelig sti. I skal bruge ord for at komme videre!</p>
+          <button class="primary-button" id="continueButton"><span>Fortsæt eventyret</span><b>→</b></button>
+        </div>
+        <div class="level-bubble"><small>NIVEAU</small><strong id="levelValue">1</strong></div>
+      </div>
+
+      <section class="streak-card" id="streakCard">
+        <div class="streak-flame"><span>🔥</span><strong id="streakBig">0</strong><small id="streakUnit">dage i træk</small></div>
+        <div class="streak-body">
+          <span class="kicker">DIN STJERNESERIE</span>
+          <p id="streakMessage">Spil én mission om dagen og se ilden vokse.</p>
+          <div class="week-strip" id="weekStrip"></div>
+          <small class="streak-goal" id="streakGoal"></small>
+        </div>
+        <div class="streak-record"><small>REKORD</small><strong id="bestStreakValue">0</strong><small>dage</small></div>
+      </section>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <div><span class="kicker">VÆLG EN MISSION</span><h2>Søsternes verden</h2></div>
+          <div class="overall-progress"><span id="missionProgressText">1 af 21 åbnet</span><div><i id="overallProgressBar"></i></div></div>
+        </div>
+        <div class="mission-map" id="missionGrid"></div>
+      </section>
+
+      <article class="record-card">
+        <div class="card-title"><div class="icon-orb coral">🏅</div><div><span class="kicker">CHARLIES REKORDBOG</span><h2>Rekorder</h2></div></div>
+        <div class="record-grid" id="recordGrid"></div>
+      </article>
+
+      <section class="bottom-grid">
+        <article class="collection-card">
+          <div class="card-title"><div class="icon-orb purple">✦</div><div><span class="kicker">DIN SAMLING</span><h2>Perleskatte</h2></div></div>
+          <div class="badge-shelf" id="badgeShelf"></div>
+        </article>
+        <article class="tip-card">
+          <div class="tip-character">⌨</div>
+          <div><span class="kicker">CHARLIES TRICK</span><h3>Præcision før fart</h3><p>Ram først tasterne rigtigt. Lange serier uden fejl giver ekstra stjerner, og en 🏅 kræver mindst 97% rigtige.</p></div>
+        </article>
+      </section>
+    </section>
+
+    <section id="gameView" class="view game-view" aria-live="polite">
+      <div class="game-topline">
+        <button class="back-button" id="exitGameButton">← <span>Tilbage</span></button>
+        <div class="round-progress"><div><i id="roundProgressBar"></i></div><span id="roundProgressText">1 / 6</span></div>
+        <div class="game-score"><span>★</span><strong id="roundStars">0</strong></div>
+      </div>
+
+      <div class="game-layout">
+        <aside class="story-panel">
+          <span class="world-chip" id="worldChip">PERLEPLADEN</span>
+          <h2 id="storyTitle">Lav mønstret færdigt</h2>
+          <p id="storyText">Skriv ordene, så Charlie og Ophelia kan finde de rigtige perler.</p>
+          <div class="scene-stage" id="sceneStage" data-world="beads">
+            <div class="scene-sky"><i></i><i></i><i></i></div>
+            <div class="scene-characters"><span class="charlie-mini">C</span><span class="ophelia-mini">O</span></div>
+            <div class="scene-action" id="sceneAction"></div>
+          </div>
+          <div class="encouragement" id="encouragement"><span>💡</span><p>Start roligt. Farten kommer helt af sig selv.</p></div>
+        </aside>
+
+        <section class="typing-panel" id="typingPanel">
+          <div class="hype" id="hype" aria-live="polite"></div>
+          <div class="prompt-label"><span id="promptKind">SKRIV ORDET</span><span class="combo" id="comboLabel">0 i træk</span></div>
+          <div class="race" id="race" hidden>
+            <div class="race-track"><i class="race-ghost" id="raceGhost" title="Din rekord">★</i><i class="race-me" id="raceMe" title="Charlie">C</i></div>
+            <span id="raceText">Rekordstjernen er lige foran dig</span>
+          </div>
+          <div class="target-text" id="targetText" aria-label="Tekst der skal skrives"></div>
+          <label class="type-box" id="typeBox">
+            <input id="typingInput" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Skriv teksten her">
+            <span class="typed-display" id="typedDisplay">Skriv her…</span>
+            <kbd>↵</kbd>
+          </label>
+          <div class="keyboard-help" id="keyboardHelp"></div>
+          <p class="input-help">Du behøver ikke skynde dig. Ret med <kbd>Backspace</kbd>, hvis en finger smutter.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-layer" id="resultModal" aria-hidden="true">
+    <div class="confetti" id="confetti" aria-hidden="true"></div>
+    <div class="modal-card result-card">
+      <div class="reward-burst"><i></i><i></i><i></i><span id="rewardEmoji">🌈</span></div>
+      <span class="kicker">MISSION GENNEMFØRT</span>
+      <h2 id="resultTitle">Fantastisk, Charlie!</h2>
+      <p id="resultMessage">I klarede eventyret sammen.</p>
+      <div class="result-stats">
+        <div><small>PRÆCISION</small><strong id="resultAccuracy">100%</strong></div>
+        <div><small>ORD/MIN</small><strong id="resultWpm">0</strong></div>
+        <div><small>STJERNER</small><strong id="resultStars">+12</strong></div>
+        <div><small>BEDSTE SERIE</small><strong id="resultCombo">6</strong></div>
+      </div>
+      <ul class="record-list" id="recordList" hidden></ul>
+      <div class="new-badge" id="newBadge"><span>✦</span><p><small>NY PERLESKAT</small><strong>Regnbueperlen</strong></p></div>
+      <button class="primary-button full" id="finishButton"><span>Tilbage til søsterkortet</span><b>→</b></button>
+      <button class="secondary-button full" id="againButton">Prøv banen igen og slå rekorden</button>
+    </div>
+  </div>
+
+  <div class="modal-layer" id="grownupModal" aria-hidden="true">
+    <div class="modal-card grownup-card">
+      <button class="close-modal" id="closeGrownup" aria-label="Luk">×</button>
+      <span class="kicker">VOKSENHJØRNET</span>
+      <h2>Charlies tasteblik</h2>
+      <p class="muted">Alt gemmes kun i denne browser.</p>
+      <div class="grownup-stats">
+        <div><small>RUNDER</small><strong id="adultRounds">0</strong></div>
+        <div><small>PRÆCISION</small><strong id="adultAccuracy">–</strong></div>
+        <div><small>BEDSTE FART</small><strong><span id="adultWpm">–</span><small class="unit"> ord/min</small></strong></div>
+        <div><small>NIVEAU</small><strong id="adultLevel">1</strong></div>
+      </div>
+      <div class="focus-card"><span>ØVEBLIK</span><p id="focusLetters">Spil den første runde, så finder spillet de bogstaver, der skal have lidt ekstra kærlighed.</p><p id="adultDays"></p></div>
+      <button class="secondary-button" id="resetProgress">Nulstil fremgang</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
