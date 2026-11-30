@@ -1,8 +1,8 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-11-30T09:53',
-  updatedNote: 'Lyubomir svarede 25/11: han gennemgår Adamsons tilbud og tager en snak med Adamson. Han spørger, hvad I selv synes, og bemærker, at prisen ligger over budgettet. Ny aktion til jer: giv Lyubomir jeres syn inden licitationen. Ingen møder i kalenderen. Økonomien er uændret.',
+  updated: '2026-11-30T14:00',
+  updatedNote: 'CPH Wood afgav tilbud ved licitationen 30/11: 3.043.406 kr. inkl. moms uden optioner, 256.250 kr. over Adamson. Budgettet bygger fortsat på Adamson som laveste bud. Optionerne er sat til CPH Woods priser. MUFF Byg mangler stadig. Lyubomir holder barsel 7/12 til 12/2, så der skal aftales en ny kontakt hos Nordpil.',
   frame: 1700000,
 
   tasks: [
@@ -31,11 +31,13 @@ window.SAG = {
   ],
 
   actions: [
+    {id:'A23',t:'Aftal med Nordpil, hvem der overtager sagen under Lyubomirs barsel',s:'Lyubomir holder barsel 7/12 2026 til 12/2 2027, midt i kontrakt og byggestart',who:'Anders og Melanie',status:'Åben',due:'2026-12-04'},
+    {id:'A24',t:'MUFF Byg: tilbud mangler efter licitationen',s:'Lyubomir forsøger at få fat på Jakob fra MUFF Byg og vender tilbage',who:'Nordpil',status:'Afventer andre',due:'2026-12-02'},
     {id:'A22',t:'Giv Lyubomir jeres syn på Adamsons tilbud',s:'Lyubomir spurgte 25/11, hvad I selv synes, og nævnte at prisen ligger over budgettet. Besparelseslisten under Økonomi kan bruges som oplæg',who:'Anders og Melanie',status:'Åben',due:'2026-11-30'},
     {id:'A21',t:'Nordpil gennemgår Adamsons tilbud og tager dialogen',s:'Lyubomir bekræftede 25/11, at han kigger på tilbud 1828 (2.787.156 kr. inkl. moms) og tager en snak med Adamson. Gælder i 20 arbejdsdage',who:'Nordpil',status:'Afventer andre',due:'2026-11-30'},
     {id:'A20',t:'Adamson Byg: tilbud modtaget 21/11',s:'Tilbuddet kom dagen efter fristen og er videresendt til Melanie',who:'Adamson Byg',status:'Afsluttet',due:'2026-11-20'},
     {id:'A19',t:'Spørgsmål til Lyubomir efter besigtigelsen',s:'Alternativpriser mangler i tilbudslisten (radiatorer, andet gulv, døre, armaturer, facade). Bad 1. sal skal afklares',who:'Anders og Melanie',status:'Åben',due:'2026-11-18'},
-    {id:'A05',t:'Licitation: tilbud modtages 30/11 kl. 12:30',s:'Bydende: CPH Wood og MUFF Byg. Adamsons tilbud er modtaget 21/11. Nordpil sammenligner tilbud og forbehold med jer',who:'Nordpil',status:'Afventer andre',due:'2026-11-30'},
+    {id:'A05',t:'Licitation 30/11: CPH Woods tilbud modtaget',s:'CPH Wood 3.043.406 kr. og Adamson 2.787.156 kr. inkl. moms uden optioner. MUFF Byg mangler',who:'Nordpil',status:'Afsluttet',due:'2026-11-30'},
     {id:'A08',t:'Gjensidige asbestsag',s:'2 til 3 tilbud fra autoriserede saneringsfirmaer plus et VVS-tilbud før kravet anmeldes. Ingen sanering før samtykke (§3.4)',who:'Anders og Melanie',status:'Åben',due:'2026-12-07'},
     {id:'A09',t:'Finansiering før kontrakt i uge 50',s:'Ingen mail om Danske Bank, Nykredit eller Nordea siden juni',who:'Anders og Melanie',status:'Åben',due:'2026-12-07'},
     {id:'A10',t:'Besparelsesliste til tilbudsgennemgangen',s:'Rammen på 1,7 mio. kr. holdes. Se forslag under Økonomi',who:'Anders og Melanie',status:'Åben',due:'2026-11-30'},
@@ -71,6 +73,7 @@ window.SAG = {
   ],
 
   log: [
+    {d:'2026-11-30',who:'Lyubomir, Nordpil',txt:'CPH Woods tilbud modtaget: 2.434.725 kr. ekskl. moms (3.043.406 kr. inkl. moms) uden optioner, højere end deres første pris. Optioner 390.300 kr. ekskl. moms. MUFF Byg er endnu ikke kommet. Lyubomir holder barsel 7/12 til 12/2.',vis:true},
     {d:'2026-11-25',who:'Lyubomir, Nordpil',txt:'Gennemgår Adamsons tilbud og tager en snak med Adamson. Spørger, hvad I selv synes, og bemærker, at det ligger over budgettet.',vis:true},
     {d:'2026-11-24',who:'Anders og Melanie',txt:'Adamsons tilbud sendt til Lyubomir med ønske om, at Nordpil gennemgår det og tager dialogen med Adamson.',vis:true},
     {d:'2026-11-21',who:'Adamson Byg (Cihan)',txt:'Tilbud 1828 modtaget: 2.787.156 kr. inkl. moms som hovedentreprise. Forventet opstart uge 1 2027 og mindst 5 måneders byggetid. Asbest og sanering er ikke med.',vis:true},
@@ -95,15 +98,15 @@ window.SAG = {
 
   /* Budget: estimat inkl. moms. src: 'tilbud' når et rigtigt tilbud findes, ellers 'estimat'. */
   budget: [
-    {g:'Hovedentreprise (udbud)',n:'1. Byggeplads og byggeledelse',lo:149692,hi:149692,est:149692,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026'},
-    {g:'Hovedentreprise (udbud)',n:'2. Nedbrydning inkl. forsigtig optagning og opbevaring af gulv og døre',lo:190942,hi:190942,est:190942,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026'},
-    {g:'Hovedentreprise (udbud)',n:'3. Kloak og spildevand',lo:103317,hi:103317,est:103317,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026'},
+    {g:'Hovedentreprise (udbud)',n:'1. Byggeplads og byggeledelse',lo:149692,hi:149692,est:149692,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026 (laveste bud)'},
+    {g:'Hovedentreprise (udbud)',n:'2. Nedbrydning inkl. forsigtig optagning og opbevaring af gulv og døre',lo:190942,hi:190942,est:190942,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026 (laveste bud)'},
+    {g:'Hovedentreprise (udbud)',n:'3. Kloak og spildevand',lo:103317,hi:103317,est:103317,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026 (laveste bud)'},
     {g:'Hovedentreprise (udbud)',n:'4. Tømrer: vægge, vådrumsdæk, altandøre, døre, Dinesen-gulv, repos, Velux, altanværn',lo:792770,hi:792770,est:792770,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026. Dinesen 35x150 fyr i stueetagen indgår'},
     {g:'Hovedentreprise (udbud)',n:'5. Murer: klinker bad, murpille, huller, overliggere, puds',lo:427069,hi:427069,est:427069,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026. Fliser og fuger leveres af bygherre'},
-    {g:'Hovedentreprise (udbud)',n:'6. VVS: brugsvand, gulvvarme stueplan, afløb, VOLA-armaturer, toiletter',lo:306780,hi:306780,est:306780,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026'},
-    {g:'Hovedentreprise (udbud)',n:'7. El efter el-rådgivers plan',lo:240931,hi:240931,est:240931,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026'},
-    {g:'Hovedentreprise (udbud)',n:'8. Maler: alle indvendige vægge og lofter Q3, døre, udvendigt murværk',lo:193703,hi:193703,est:193703,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026'},
-    {g:'Hovedentreprise (udbud)',n:'9. Stål: bjælker, søjler, brandbeskyttelse',lo:364856,hi:364856,est:364856,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026'},
+    {g:'Hovedentreprise (udbud)',n:'6. VVS: brugsvand, gulvvarme stueplan, afløb, VOLA-armaturer, toiletter',lo:306780,hi:306780,est:306780,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026 (laveste bud)'},
+    {g:'Hovedentreprise (udbud)',n:'7. El efter el-rådgivers plan',lo:240931,hi:240931,est:240931,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026 (laveste bud)'},
+    {g:'Hovedentreprise (udbud)',n:'8. Maler: alle indvendige vægge og lofter Q3, døre, udvendigt murværk',lo:193703,hi:193703,est:193703,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026 (laveste bud)'},
+    {g:'Hovedentreprise (udbud)',n:'9. Stål: bjælker, søjler, brandbeskyttelse',lo:364856,hi:364856,est:364856,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026 (laveste bud)'},
     {g:'Hovedentreprise (udbud)',n:'10. Slutrengøring',lo:17096,hi:17096,est:17096,src:'tilbud',note:'Adamson Byg, tilbud 1828 af 21/11 2026. Inkl. afleveringsforretning'},
     {g:'Uafklaret i udbuddet',n:'Bad 1. sal: klinker, membran og sanitet',lo:80000,hi:160000,est:120000,src:'estimat',note:'Vist på tegningerne, men beskrivelsen dækker kun badet i stuen. Afklar inden 30/11'},
     {g:'Bygherre, uden for udbuddet',n:'Asbest- og PCB-sanering',lo:45000,hi:110000,est:75000,src:'estimat',note:'Søges dækket af Gjensidige ejerskifteforsikring'},
@@ -116,9 +119,9 @@ window.SAG = {
     {g:'Reserve',n:'Uforudsete udgifter, ca. 8 %',lo:120000,hi:170000,est:150000,src:'estimat',note:'Gamle huse giver typisk overraskelser i bjælkelag og murværk'}
   ],
   options: [
-    {n:'11.1 Varm skunk i tre værelser',lo:50000,hi:100000,est:70000},
-    {n:'11.2 Nye vinduer og dør med original opsprosning',lo:150000,hi:260000,est:200000},
-    {n:'11.3 Puds og klinker på udvendig trappe',lo:15000,hi:35000,est:25000}
+    {n:'11.1 Varm skunk i tre værelser (CPH Wood 30/11)',lo:244750,hi:244750,est:244750},
+    {n:'11.2 Nye vinduer og dør med original opsprosning (CPH Wood 30/11)',lo:197500,hi:197500,est:197500},
+    {n:'11.3 Puds og klinker på udvendig trappe (CPH Wood 30/11)',lo:45625,hi:45625,est:45625}
   ],
   outside: [
     {n:'Nordpil: fagtilsyn og færdigmelding (resthonorar)',est:61875,note:'Rådgivning ligger uden for rammen på 1,7 mio. kr. Projektering og udbud er betalt'}
@@ -134,6 +137,7 @@ window.SAG = {
   ],
 
   feed: [
+    {d:'2026-11-30',who:'CPH Wood',txt:'Tilbud modtaget: 3.043.406 kr. inkl. moms uden optioner.'},
     {d:'2026-11-25',who:'Nordpil',txt:'Lyubomir gennemgår Adamsons tilbud og spørger til jeres syn.'},
     {d:'2026-11-24',who:'Anders og Melanie',txt:'Adamsons tilbud sendt til Nordpil til gennemgang.'},
     {d:'2026-11-23',who:'Claude',txt:'Økonomi rettet: Nordpils honorar uden for rammen, genhusning med i rammen.'},
