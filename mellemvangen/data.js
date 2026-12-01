@@ -1,7 +1,7 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-11-30T14:00',
+  updated: '2026-12-01T09:53',
   updatedNote: 'CPH Wood afgav tilbud ved licitationen 30/11: 3.043.406 kr. inkl. moms uden optioner, 256.250 kr. over Adamson. Budgettet bygger fortsat på Adamson som laveste bud. Optionerne er sat til CPH Woods priser. MUFF Byg mangler stadig. Lyubomir holder barsel 7/12 til 12/2, så der skal aftales en ny kontakt hos Nordpil.',
   frame: 1700000,
 
