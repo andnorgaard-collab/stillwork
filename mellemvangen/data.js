@@ -1,8 +1,8 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-12-01T09:53',
-  updatedNote: 'CPH Wood afgav tilbud ved licitationen 30/11: 3.043.406 kr. inkl. moms uden optioner, 256.250 kr. over Adamson. Budgettet bygger fortsat på Adamson som laveste bud. Optionerne er sat til CPH Woods priser. MUFF Byg mangler stadig. Lyubomir holder barsel 7/12 til 12/2, så der skal aftales en ny kontakt hos Nordpil.',
+  updated: '2026-12-02T10:05',
+  updatedNote: 'Telefonsamtale med Lyubomir 1/12: MUFF Byg har afgivet tilbud til Nordpil, samlet pris højt, og Nordpil foreslår VIP Byg som ny bydende. MUFF Bygs tilbudsliste er endnu ikke videresendt. To mails til Nordpil er klar til afsendelse. Budgettet bygger fortsat på Adamson som laveste bud.',
   frame: 1700000,
 
   tasks: [
@@ -32,8 +32,10 @@ window.SAG = {
 
   actions: [
     {id:'A23',t:'Aftal med Nordpil, hvem der overtager sagen under Lyubomirs barsel',s:'Lyubomir holder barsel 7/12 2026 til 12/2 2027, midt i kontrakt og byggestart',who:'Anders og Melanie',status:'Åben',due:'2026-12-04'},
-    {id:'A24',t:'MUFF Byg: tilbud mangler efter licitationen',s:'Lyubomir forsøger at få fat på Jakob fra MUFF Byg og vender tilbage',who:'Nordpil',status:'Afventer andre',due:'2026-12-02'},
-    {id:'A22',t:'Giv Lyubomir jeres syn på Adamsons tilbud',s:'Lyubomir spurgte 25/11, hvad I selv synes, og nævnte at prisen ligger over budgettet. Besparelseslisten under Økonomi kan bruges som oplæg',who:'Anders og Melanie',status:'Åben',due:'2026-11-30'},
+    {id:'A25',t:'Send de to mails til Nordpil',s:'Kort mail til Lyubomir om MUFF Bygs tilbudsliste, og en mail til Lyubomir og Bashar om økonomien og VIP Byg. Udkast sendt til Melanie 2/12',who:'Anders og Melanie',status:'Åben',due:'2026-12-03'},
+    {id:'A26',t:'Tag stilling til VIP Byg som ny bydende',s:'Nordpil foreslog 1/12 VIP Byg igen. I vil først vide, hvorfor de meldte fra i oktober, og om de kan løfte opgaven',who:'Anders og Melanie',status:'Åben',due:'2026-12-07'},
+    {id:'A24',t:'MUFF Byg: tilbud og tilbudsliste skal videresendes',s:'Lyubomir fortalte 1/12, at MUFF Bygs tilbud er kommet, og at den samlede pris ligger højt. I har brug for tilbudslisten for at sammenligne posterne',who:'Nordpil',status:'Afventer andre',due:'2026-12-04'},
+    {id:'A22',t:'Giv Lyubomir jeres syn på Adamsons tilbud',s:'Givet i telefonsamtalen med Lyubomir 1/12',who:'Anders og Melanie',status:'Afsluttet',due:'2026-11-30'},
     {id:'A21',t:'Nordpil gennemgår Adamsons tilbud og tager dialogen',s:'Lyubomir bekræftede 25/11, at han kigger på tilbud 1828 (2.787.156 kr. inkl. moms) og tager en snak med Adamson. Gælder i 20 arbejdsdage',who:'Nordpil',status:'Afventer andre',due:'2026-11-30'},
     {id:'A20',t:'Adamson Byg: tilbud modtaget 21/11',s:'Tilbuddet kom dagen efter fristen og er videresendt til Melanie',who:'Adamson Byg',status:'Afsluttet',due:'2026-11-20'},
     {id:'A19',t:'Spørgsmål til Lyubomir efter besigtigelsen',s:'Alternativpriser mangler i tilbudslisten (radiatorer, andet gulv, døre, armaturer, facade). Bad 1. sal skal afklares',who:'Anders og Melanie',status:'Åben',due:'2026-11-18'},
@@ -73,6 +75,8 @@ window.SAG = {
   ],
 
   log: [
+    {d:'2026-12-02',who:'Anders og Melanie',txt:'To mails til Nordpil forberedt: en kort til Lyubomir med ønske om MUFF Bygs tilbud og tilbudsliste, og en til Lyubomir og Bashar om økonomien i forhold til rammen og om VIP Byg.',vis:true},
+    {d:'2026-12-01',who:'Anders',txt:'Lang telefonsamtale med Lyubomir om økonomien. MUFF Byg har afgivet tilbud, og den samlede pris ligger højt. Nordpil foreslår VIP Byg som ny bydende.',vis:true},
     {d:'2026-11-30',who:'Lyubomir, Nordpil',txt:'CPH Woods tilbud modtaget: 2.434.725 kr. ekskl. moms (3.043.406 kr. inkl. moms) uden optioner, højere end deres første pris. Optioner 390.300 kr. ekskl. moms. MUFF Byg er endnu ikke kommet. Lyubomir holder barsel 7/12 til 12/2.',vis:true},
     {d:'2026-11-25',who:'Lyubomir, Nordpil',txt:'Gennemgår Adamsons tilbud og tager en snak med Adamson. Spørger, hvad I selv synes, og bemærker, at det ligger over budgettet.',vis:true},
     {d:'2026-11-24',who:'Anders og Melanie',txt:'Adamsons tilbud sendt til Lyubomir med ønske om, at Nordpil gennemgår det og tager dialogen med Adamson.',vis:true},
@@ -137,6 +141,8 @@ window.SAG = {
   ],
 
   feed: [
+    {d:'2026-12-02',who:'Anders og Melanie',txt:'To mails til Nordpil klar: MUFF Bygs tilbudsliste, økonomien og VIP Byg.'},
+    {d:'2026-12-01',who:'Nordpil',txt:'Telefonsamtale: MUFF Bygs tilbud er kommet, VIP Byg foreslået igen.'},
     {d:'2026-11-30',who:'CPH Wood',txt:'Tilbud modtaget: 3.043.406 kr. inkl. moms uden optioner.'},
     {d:'2026-11-25',who:'Nordpil',txt:'Lyubomir gennemgår Adamsons tilbud og spørger til jeres syn.'},
     {d:'2026-11-24',who:'Anders og Melanie',txt:'Adamsons tilbud sendt til Nordpil til gennemgang.'},
