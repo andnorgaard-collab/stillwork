@@ -1,8 +1,8 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-12-03T09:53',
-  updatedNote: 'Mail fra Lyubomir 2/12: VIP Byg kan ikke tage opgaven, men deres samarbejdende murermester (Murer Martin) er interesseret, har fået projektmaterialet og kender budgettet. Nordpil har bedt om en overslagspris hurtigst muligt. Aktionen om VIP Byg er lukket. MUFF Bygs tilbudsliste er endnu ikke videresendt. Budgettet bygger fortsat på Adamson som laveste bud.',
+  updated: '2026-12-04T09:53',
+  updatedNote: 'Anders spurgte Lyubomir 3/12, om Murer Martin ved, at rammen dækker hele huset inkl. køkken og moms, og hvem der overtager under barslen. Lyubomir svarede 4/12: Martin kender rammen på 1,7 mio. kr. inkl. moms. Nordpil afventer hans overslag og ser derefter på besparelser og på, om køkkenet kan komme med. Spørgsmålet om overtagelse er endnu ikke besvaret, og Lyubomir går på barsel mandag 7/12. Budgettet bygger fortsat på Adamson som laveste bud.',
   frame: 1700000,
 
   tasks: [
@@ -31,9 +31,9 @@ window.SAG = {
   ],
 
   actions: [
-    {id:'A23',t:'Aftal med Nordpil, hvem der overtager sagen under Lyubomirs barsel',s:'Lyubomir holder barsel 7/12 2026 til 12/2 2027, midt i kontrakt og byggestart',who:'Anders og Melanie',status:'Åben',due:'2026-12-04'},
-    {id:'A25',t:'Send de to mails til Nordpil',s:'Kort mail til Lyubomir om MUFF Bygs tilbudsliste, og en mail til Lyubomir og Bashar om økonomien og VIP Byg. Udkast sendt til Melanie 2/12. Afsnittet om VIP Byg er overhalet af Lyubomirs mail 2/12',who:'Anders og Melanie',status:'Åben',due:'2026-12-03'},
-    {id:'A27',t:'Murer Martin: overslagspris på projektet',s:'VIP Bygs samarbejdende murermester kender projektet og budgettet. Lyubomir sendte projektmaterialet 2/12 og bad om en pris hurtigst muligt',who:'Nordpil og Murer Martin',status:'Afventer andre',due:'2026-12-07'},
+    {id:'A23',t:'Aftal med Nordpil, hvem der overtager sagen under Lyubomirs barsel',s:'Lyubomir holder barsel 7/12 2026 til 12/2 2027, midt i kontrakt og byggestart. Spurgt på mail 3/12, endnu ikke besvaret. Ring evt. til Lyubomir i dag, hans sidste arbejdsdag',who:'Anders og Melanie',status:'Åben',due:'2026-12-04'},
+    {id:'A25',t:'Bed Nordpil om MUFF Bygs tilbud og tilbudsliste',s:'Mailen om økonomien og overtagelse blev sendt 3/12. Ønsket om MUFF Bygs tilbudsliste er endnu ikke sendt',who:'Anders og Melanie',status:'Åben',due:'2026-12-04'},
+    {id:'A27',t:'Murer Martin: overslagspris på projektet',s:'Kender projektet og rammen på 1,7 mio. kr. inkl. moms. Lyubomir 4/12: afvent overslaget før der presses på prisen; ligger det tæt på rammen, ses der på besparelser og på at få køkkenet med',who:'Nordpil og Murer Martin',status:'Afventer andre',due:'2026-12-07'},
     {id:'A26',t:'Tag stilling til VIP Byg som ny bydende',s:'Afklaret 2/12: VIP Byg kan ikke udføre projektet og har henvist til deres murermester',who:'Anders og Melanie',status:'Afsluttet',due:'2026-12-07'},
     {id:'A24',t:'MUFF Byg: tilbud og tilbudsliste skal videresendes',s:'Lyubomir fortalte 1/12, at MUFF Bygs tilbud er kommet, og at den samlede pris ligger højt. I har brug for tilbudslisten for at sammenligne posterne',who:'Nordpil',status:'Afventer andre',due:'2026-12-04'},
     {id:'A22',t:'Giv Lyubomir jeres syn på Adamsons tilbud',s:'Givet i telefonsamtalen med Lyubomir 1/12',who:'Anders og Melanie',status:'Afsluttet',due:'2026-11-30'},
@@ -76,6 +76,8 @@ window.SAG = {
   ],
 
   log: [
+    {d:'2026-12-04',who:'Lyubomir, Nordpil',txt:'Murer Martin kender rammen på 1,7 mio. kr. inkl. moms. Nordpil afventer hans overslag; ligger det tæt på rammen, ses der på besparelser og på, om køkkenet kan komme med. Lyubomir vil ikke presse prisen nu.',vis:true},
+    {d:'2026-12-03',who:'Anders',txt:'Spurgte Lyubomir, om Murer Martin ved, at rammen skal dække hele huset inkl. køkken og moms, og hvem hos Nordpil der overtager under barslen.',vis:true},
     {d:'2026-12-02',who:'Lyubomir, Nordpil',txt:'VIP Byg kan ikke udføre projektet. Deres samarbejdende murermester (Murer Martin) kender projektet, er interesseret og har fået projektmaterialet. Han kender budgettet og er bedt om en overslagspris hurtigst muligt.',vis:true},
     {d:'2026-12-02',who:'Anders og Melanie',txt:'To mails til Nordpil forberedt: en kort til Lyubomir med ønske om MUFF Bygs tilbud og tilbudsliste, og en til Lyubomir og Bashar om økonomien i forhold til rammen og om VIP Byg.',vis:true},
     {d:'2026-12-01',who:'Anders',txt:'Lang telefonsamtale med Lyubomir om økonomien. MUFF Byg har afgivet tilbud, og den samlede pris ligger højt. Nordpil foreslår VIP Byg som ny bydende.',vis:true},
@@ -143,6 +145,8 @@ window.SAG = {
   ],
 
   feed: [
+    {d:'2026-12-04',who:'Nordpil',txt:'Murer Martin kender rammen. Nordpil afventer hans overslag.'},
+    {d:'2026-12-03',who:'Anders',txt:'Spurgte til Martins forståelse af rammen og til overtagelse under barslen.'},
     {d:'2026-12-03',who:'Claude',txt:'Aktion om VIP Byg lukket. Ny aktion: overslag fra Murer Martin.'},
     {d:'2026-12-02',who:'Nordpil',txt:'VIP Byg melder fra, men deres murermester giver en overslagspris.'},
     {d:'2026-12-02',who:'Anders og Melanie',txt:'To mails til Nordpil klar: MUFF Bygs tilbudsliste, økonomien og VIP Byg.'},
