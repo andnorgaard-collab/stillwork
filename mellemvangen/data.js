@@ -1,8 +1,8 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-12-04T09:53',
-  updatedNote: 'Anders spurgte Lyubomir 3/12, om Murer Martin ved, at rammen dækker hele huset inkl. køkken og moms, og hvem der overtager under barslen. Lyubomir svarede 4/12: Martin kender rammen på 1,7 mio. kr. inkl. moms. Nordpil afventer hans overslag og ser derefter på besparelser og på, om køkkenet kan komme med. Spørgsmålet om overtagelse er endnu ikke besvaret, og Lyubomir går på barsel mandag 7/12. Budgettet bygger fortsat på Adamson som laveste bud.',
+  updated: '2026-12-05T09:53',
+  updatedNote: 'Nyt 4/12: Malin fra Nordiska Kök spørger til næste skridt, da de planlægger køkkener til levering i starten af februar. Adamson Byg meddeler, at deres mailadresse har været ude af drift siden 27/11, så mails sendt dertil skal videresendes til deres midlertidige adresse. Lyubomir går på barsel mandag 7/12, og overtagelsen er stadig uafklaret. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
   frame: 1700000,
 
   tasks: [
@@ -31,13 +31,14 @@ window.SAG = {
   ],
 
   actions: [
-    {id:'A23',t:'Aftal med Nordpil, hvem der overtager sagen under Lyubomirs barsel',s:'Lyubomir holder barsel 7/12 2026 til 12/2 2027, midt i kontrakt og byggestart. Spurgt på mail 3/12, endnu ikke besvaret. Ring evt. til Lyubomir i dag, hans sidste arbejdsdag',who:'Anders og Melanie',status:'Åben',due:'2026-12-04'},
+    {id:'A23',t:'Aftal med Nordpil, hvem der overtager sagen under Lyubomirs barsel',s:'Lyubomir holder barsel 7/12 2026 til 12/2 2027, midt i kontrakt og byggestart. Spurgt på mail 3/12, endnu ikke besvaret. Barslen starter mandag 7/12, så afklar det med Nordpil (Bashar eller Kim) hurtigst muligt',who:'Anders og Melanie',status:'Åben',due:'2026-12-07'},
     {id:'A25',t:'Bed Nordpil om MUFF Bygs tilbud og tilbudsliste',s:'Mailen om økonomien og overtagelse blev sendt 3/12. Ønsket om MUFF Bygs tilbudsliste er endnu ikke sendt',who:'Anders og Melanie',status:'Åben',due:'2026-12-04'},
+    {id:'A28',t:'Giv Nordiska Kök en status på køkkenet',s:'Malin spurgte 4/12 til næste skridt. De planlægger køkkener til levering i starten af februar og vil gerne have besked før jul',who:'Anders og Melanie',status:'Åben',due:'2026-12-11'},
     {id:'A27',t:'Murer Martin: overslagspris på projektet',s:'Kender projektet og rammen på 1,7 mio. kr. inkl. moms. Lyubomir 4/12: afvent overslaget før der presses på prisen; ligger det tæt på rammen, ses der på besparelser og på at få køkkenet med',who:'Nordpil og Murer Martin',status:'Afventer andre',due:'2026-12-07'},
     {id:'A26',t:'Tag stilling til VIP Byg som ny bydende',s:'Afklaret 2/12: VIP Byg kan ikke udføre projektet og har henvist til deres murermester',who:'Anders og Melanie',status:'Afsluttet',due:'2026-12-07'},
     {id:'A24',t:'MUFF Byg: tilbud og tilbudsliste skal videresendes',s:'Lyubomir fortalte 1/12, at MUFF Bygs tilbud er kommet, og at den samlede pris ligger højt. I har brug for tilbudslisten for at sammenligne posterne',who:'Nordpil',status:'Afventer andre',due:'2026-12-04'},
     {id:'A22',t:'Giv Lyubomir jeres syn på Adamsons tilbud',s:'Givet i telefonsamtalen med Lyubomir 1/12',who:'Anders og Melanie',status:'Afsluttet',due:'2026-11-30'},
-    {id:'A21',t:'Nordpil gennemgår Adamsons tilbud og tager dialogen',s:'Lyubomir bekræftede 25/11, at han kigger på tilbud 1828 (2.787.156 kr. inkl. moms) og tager en snak med Adamson. Gælder i 20 arbejdsdage',who:'Nordpil',status:'Afventer andre',due:'2026-11-30'},
+    {id:'A21',t:'Nordpil gennemgår Adamsons tilbud og tager dialogen',s:'Lyubomir bekræftede 25/11, at han kigger på tilbud 1828 (2.787.156 kr. inkl. moms) og tager en snak med Adamson. Gælder i 20 arbejdsdage. Adamson oplyste 4/12, at kontakt@adamsonbyg.dk har været nede siden 27/11; mails derfra skal videresendes til deres midlertidige adresse',who:'Nordpil',status:'Afventer andre',due:'2026-11-30'},
     {id:'A20',t:'Adamson Byg: tilbud modtaget 21/11',s:'Tilbuddet kom dagen efter fristen og er videresendt til Melanie',who:'Adamson Byg',status:'Afsluttet',due:'2026-11-20'},
     {id:'A19',t:'Spørgsmål til Lyubomir efter besigtigelsen',s:'Alternativpriser mangler i tilbudslisten (radiatorer, andet gulv, døre, armaturer, facade). Bad 1. sal skal afklares',who:'Anders og Melanie',status:'Åben',due:'2026-11-18'},
     {id:'A05',t:'Licitation 30/11: CPH Woods tilbud modtaget',s:'CPH Wood 3.043.406 kr. og Adamson 2.787.156 kr. inkl. moms uden optioner. MUFF Byg mangler',who:'Nordpil',status:'Afsluttet',due:'2026-11-30'},
@@ -76,6 +77,8 @@ window.SAG = {
   ],
 
   log: [
+    {d:'2026-12-04',who:'Malin, Nordiska Kök',txt:'Spørger til status og næste skridt for køkkenet. De planlægger køkkener til levering i starten af februar og tilbyder at gennemgå projektet igen.',vis:true},
+    {d:'2026-12-04',who:'Adamson Byg (Cihan)',txt:'Deres mailadresse kontakt@adamsonbyg.dk har været ude af drift siden 27/11. Mails sendt dertil siden da bør videresendes til deres midlertidige adresse, eller de kan ringes op.',vis:true},
     {d:'2026-12-04',who:'Lyubomir, Nordpil',txt:'Murer Martin kender rammen på 1,7 mio. kr. inkl. moms. Nordpil afventer hans overslag; ligger det tæt på rammen, ses der på besparelser og på, om køkkenet kan komme med. Lyubomir vil ikke presse prisen nu.',vis:true},
     {d:'2026-12-03',who:'Anders',txt:'Spurgte Lyubomir, om Murer Martin ved, at rammen skal dække hele huset inkl. køkken og moms, og hvem hos Nordpil der overtager under barslen.',vis:true},
     {d:'2026-12-02',who:'Lyubomir, Nordpil',txt:'VIP Byg kan ikke udføre projektet. Deres samarbejdende murermester (Murer Martin) kender projektet, er interesseret og har fået projektmaterialet. Han kender budgettet og er bedt om en overslagspris hurtigst muligt.',vis:true},
@@ -145,6 +148,9 @@ window.SAG = {
   ],
 
   feed: [
+    {d:'2026-12-05',who:'Claude',txt:'Ny aktion: giv Nordiska Kök en status. Fristen for overtagelse under barslen flyttet til 7/12.'},
+    {d:'2026-12-04',who:'Nordiska Kök',txt:'Malin spørger til næste skridt. Levering muligt i starten af februar.'},
+    {d:'2026-12-04',who:'Adamson Byg',txt:'Mailadressen har været nede siden 27/11. Midlertidig adresse i brug.'},
     {d:'2026-12-04',who:'Nordpil',txt:'Murer Martin kender rammen. Nordpil afventer hans overslag.'},
     {d:'2026-12-03',who:'Anders',txt:'Spurgte til Martins forståelse af rammen og til overtagelse under barslen.'},
     {d:'2026-12-03',who:'Claude',txt:'Aktion om VIP Byg lukket. Ny aktion: overslag fra Murer Martin.'},
