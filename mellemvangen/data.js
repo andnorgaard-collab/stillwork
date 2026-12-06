@@ -1,7 +1,7 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-12-05T09:53',
+  updated: '2026-12-06T09:53',
   updatedNote: 'Nyt 4/12: Malin fra Nordiska Kök spørger til næste skridt, da de planlægger køkkener til levering i starten af februar. Adamson Byg meddeler, at deres mailadresse har været ude af drift siden 27/11, så mails sendt dertil skal videresendes til deres midlertidige adresse. Lyubomir går på barsel mandag 7/12, og overtagelsen er stadig uafklaret. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
   frame: 1700000,
 
