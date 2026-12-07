@@ -39,13 +39,14 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 | `/sosterstjerner/` | Søsterstjerner: tastaturspil til Charlie og bogstavjagt til Ophelia (5 år). Starter med "Hvem spiller?", `#charlie`/`#ophelia` springer valget over | da | Egen stil, kun lys tilstand. Linkes kun fra forklaringssiden `/projects/sosterstjerner/` (via Work), ikke fra nav. Beholder `noindex`, så pigernes navne ikke dukker op i søgninger. Missioner og logik i `app.js`, gemmer kun i localStorage (nøgle `sisterStarsProgress`): dagserie, rekorder, mestermærker. Grafik fra Higgsfield i `assets/` (`sprites/` figurer, `scenes/` baner, `missions/` kort pr. mission-id, `intro.mp4` vises én gang om dagen). Ophelias spil ligger i `ophelia.js` med egen nøgle `sisterStarsOphelia`, bruger emojis og læser op med dansk talesyntese. Der laves ikke nye billeder eller video til Ophelia |
 | `/foremind/` | Skjult salgsside for Foremind | da | Må aldrig linkes fra andre sider. `noindex` |
 | `/mellemvangen/` | Privat byggesagsdashboard | da | Login og `noindex`. `data.js` opdateres dagligt af en planlagt opgave |
+| `/christianschultzsupersnedigedashboard/` | Elevtalsdashboard til Danske Landbrugsskolers bestyrelse (oplæg 15. december 2026) | da | Skjult adresse, må ikke linkes fra andre sider. `noindex`. Egen stil i landbrugsskolernes farver. Statisk kopi af Claude-dashboardet: data ligger direkte i `index.html`, en lille erstatning for dashboard-runtimen står øverst, `d3.min.js` ligger i mappen |
 
 ## Identitet
 - Design tokens står øverst i `style.css` (papir, blæk, ember, cobalt, moss) med dark mode via `prefers-color-scheme`. Brug variablerne, ikke nye farver.
 - Skrifter: Instrument Serif, Instrument Sans og IBM Plex Mono fra Google Fonts.
 - Wordmarket er det originale serif-wordmark. Håndtegnede versioner er afvist.
 - Sloganet skal stå med "still work" i den rækkefølge: "I like having fun, so I make things that are fun. Every now and then I have to remind myself: this is still work."
-- Stillwork-siderne og Blindet er på engelsk. Foremind, Mellemvangen, Selskabet og Søsterstjerner er på dansk.
+- Stillwork-siderne og Blindet er på engelsk. Foremind, Mellemvangen, Selskabet, Søsterstjerner og landbrugsskole-dashboardet er på dansk.
 - Tonen er rolig, ærlig og uden salgssprog.
 
 ## Data

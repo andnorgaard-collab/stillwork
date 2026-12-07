@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Christian Schultz' supersnedige dashboard</title>
+<link rel="icon" href="/favicon.svg">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<script src="d3.min.js"></script>
+<script>
+
+const RAW={"elevtal": [{"aar": "2010", "elevtal": "2873", "elevtal_uden_nye_skoler": "2873"}, {"aar": "2011", "elevtal": "3069", "elevtal_uden_nye_skoler": "3069"}, {"aar": "2012", "elevtal": "3061", "elevtal_uden_nye_skoler": "3061"}, {"aar": "2013", "elevtal": "2990", "elevtal_uden_nye_skoler": "2990"}, {"aar": "2014", "elevtal": "2895", "elevtal_uden_nye_skoler": "2895"}, {"aar": "2015", "elevtal": "2852", "elevtal_uden_nye_skoler": "2852"}, {"aar": "2016", "elevtal": "3115", "elevtal_uden_nye_skoler": "3115"}, {"aar": "2017", "elevtal": "3015", "elevtal_uden_nye_skoler": "3015"}, {"aar": "2018", "elevtal": "2718", "elevtal_uden_nye_skoler": "2718"}, {"aar": "2019", "elevtal": "2859", "elevtal_uden_nye_skoler": "2859"}, {"aar": "2020", "elevtal": "2900", "elevtal_uden_nye_skoler": "2900"}, {"aar": "2021", "elevtal": "2907", "elevtal_uden_nye_skoler": "2907"}, {"aar": "2022", "elevtal": "2955", "elevtal_uden_nye_skoler": "2955"}, {"aar": "2023", "elevtal": "3306", "elevtal_uden_nye_skoler": "3306"}, {"aar": "2024", "elevtal": "3934", "elevtal_uden_nye_skoler": "3395"}, {"aar": "2025", "elevtal": "3999", "elevtal_uden_nye_skoler": "3465"}, {"aar": "2026", "elevtal": "4051", "elevtal_uden_nye_skoler": "3532"}], "eux": [{"aar": "2015", "eux_grundforloeb": "150", "eud_grundforloeb": "384"}, {"aar": "2016", "eux_grundforloeb": "144", "eud_grundforloeb": "370"}, {"aar": "2017", "eux_grundforloeb": "162", "eud_grundforloeb": "324"}, {"aar": "2018", "eux_grundforloeb": "126", "eud_grundforloeb": "363"}, {"aar": "2019", "eux_grundforloeb": "177", "eud_grundforloeb": "367"}, {"aar": "2020", "eux_grundforloeb": "181", "eud_grundforloeb": "327"}, {"aar": "2021", "eux_grundforloeb": "214", "eud_grundforloeb": "342"}, {"aar": "2022", "eux_grundforloeb": "247", "eud_grundforloeb": "366"}, {"aar": "2023", "eux_grundforloeb": "265", "eud_grundforloeb": "420"}, {"aar": "2024", "eux_grundforloeb": "280", "eud_grundforloeb": "566"}, {"aar": "2025", "eux_grundforloeb": "268", "eud_grundforloeb": "548"}, {"aar": "2026", "eux_grundforloeb": "307", "eud_grundforloeb": "522"}], "uddannede": [{"aar": "2012", "husdyr": "413", "planter": "150"}, {"aar": "2013", "husdyr": "422", "planter": "190"}, {"aar": "2014", "husdyr": "417", "planter": "163"}, {"aar": "2015", "husdyr": "331", "planter": "147"}, {"aar": "2016", "husdyr": "378", "planter": "193"}, {"aar": "2017", "husdyr": "390", "planter": "203"}, {"aar": "2018", "husdyr": "393", "planter": "251"}, {"aar": "2019", "husdyr": "378", "planter": "242"}, {"aar": "2020", "husdyr": "315", "planter": "242"}], "soegning": [{"aar": "2013", "soegende_fra_9_og_10_klasse": "541"}, {"aar": "2014", "soegende_fra_9_og_10_klasse": "572"}, {"aar": "2015", "soegende_fra_9_og_10_klasse": "575"}, {"aar": "2016", "soegende_fra_9_og_10_klasse": "610"}, {"aar": "2017", "soegende_fra_9_og_10_klasse": "559"}, {"aar": "2018", "soegende_fra_9_og_10_klasse": "505"}, {"aar": "2019", "soegende_fra_9_og_10_klasse": "526"}, {"aar": "2020", "soegende_fra_9_og_10_klasse": "521"}], "praktik": [{"emne": "EUD", "elever": "589", "med_aftale": "541"}, {"emne": "EUX", "elever": "244", "med_aftale": "239"}], "praktiksteder": [{"speciale": "Landbrugsassistent", "godkendte_praktiksteder": "3439"}, {"speciale": "Landmand husdyr", "godkendte_praktiksteder": "2635"}, {"speciale": "Landmand planter", "godkendte_praktiksteder": "1845"}, {"speciale": "Jordbrugsmaskinf\u00f8rer", "godkendte_praktiksteder": "374"}], "forloeb": [{"aar": "2015", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "373"}, {"aar": "2015", "termin": "For\u00e5r", "kategori": "EUX", "elever": "128"}, {"aar": "2015", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "544"}, {"aar": "2015", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "382"}, {"aar": "2015", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "45"}, {"aar": "2015", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "384"}, {"aar": "2015", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "201"}, {"aar": "2015", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "519"}, {"aar": "2015", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "179"}, {"aar": "2015", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "97"}, {"aar": "2016", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "394"}, {"aar": "2016", "termin": "For\u00e5r", "kategori": "EUX", "elever": "229"}, {"aar": "2016", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "501"}, {"aar": "2016", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "483"}, {"aar": "2016", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "72"}, {"aar": "2016", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "370"}, {"aar": "2016", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "272"}, {"aar": "2016", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "593"}, {"aar": "2016", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "119"}, {"aar": "2016", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "82"}, {"aar": "2017", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "415"}, {"aar": "2017", "termin": "For\u00e5r", "kategori": "EUX", "elever": "275"}, {"aar": "2017", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "297"}, {"aar": "2017", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "323"}, {"aar": "2017", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "66"}, {"aar": "2017", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "324"}, {"aar": "2017", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "333"}, {"aar": "2017", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "792"}, {"aar": "2017", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "108"}, {"aar": "2017", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "82"}, {"aar": "2018", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "415"}, {"aar": "2018", "termin": "For\u00e5r", "kategori": "EUX", "elever": "379"}, {"aar": "2018", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "280"}, {"aar": "2018", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "275"}, {"aar": "2018", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "99"}, {"aar": "2018", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "363"}, {"aar": "2018", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "240"}, {"aar": "2018", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "527"}, {"aar": "2018", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "100"}, {"aar": "2018", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "71"}, {"aar": "2019", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "399"}, {"aar": "2019", "termin": "For\u00e5r", "kategori": "EUX", "elever": "345"}, {"aar": "2019", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "444"}, {"aar": "2019", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "155"}, {"aar": "2019", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "65"}, {"aar": "2019", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "367"}, {"aar": "2019", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "316"}, {"aar": "2019", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "506"}, {"aar": "2019", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "183"}, {"aar": "2019", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "79"}, {"aar": "2020", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "414"}, {"aar": "2020", "termin": "For\u00e5r", "kategori": "EUX", "elever": "399"}, {"aar": "2020", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "499"}, {"aar": "2020", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "137"}, {"aar": "2020", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "38"}, {"aar": "2020", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "327"}, {"aar": "2020", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "298"}, {"aar": "2020", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "490"}, {"aar": "2020", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "238"}, {"aar": "2020", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "60"}, {"aar": "2021", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "438"}, {"aar": "2021", "termin": "For\u00e5r", "kategori": "EUX", "elever": "406"}, {"aar": "2021", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "484"}, {"aar": "2021", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "57"}, {"aar": "2021", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "26"}, {"aar": "2021", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "342"}, {"aar": "2021", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "352"}, {"aar": "2021", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "461"}, {"aar": "2021", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "256"}, {"aar": "2021", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "42"}, {"aar": "2022", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "431"}, {"aar": "2022", "termin": "For\u00e5r", "kategori": "EUX", "elever": "450"}, {"aar": "2022", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "477"}, {"aar": "2022", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "74"}, {"aar": "2022", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "63"}, {"aar": "2022", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "366"}, {"aar": "2022", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "395"}, {"aar": "2022", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "465"}, {"aar": "2022", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "183"}, {"aar": "2022", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "51"}, {"aar": "2023", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "486"}, {"aar": "2023", "termin": "For\u00e5r", "kategori": "EUX", "elever": "503"}, {"aar": "2023", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "549"}, {"aar": "2023", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "67"}, {"aar": "2023", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "64"}, {"aar": "2023", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "420"}, {"aar": "2023", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "451"}, {"aar": "2023", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "509"}, {"aar": "2023", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "188"}, {"aar": "2023", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "69"}, {"aar": "2024", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "632"}, {"aar": "2024", "termin": "For\u00e5r", "kategori": "EUX", "elever": "611"}, {"aar": "2024", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "587"}, {"aar": "2024", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "97"}, {"aar": "2024", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "65"}, {"aar": "2024", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "566"}, {"aar": "2024", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "479"}, {"aar": "2024", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "637"}, {"aar": "2024", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "238"}, {"aar": "2024", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "21"}, {"aar": "2025", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "631"}, {"aar": "2025", "termin": "For\u00e5r", "kategori": "EUX", "elever": "633"}, {"aar": "2025", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "739"}, {"aar": "2025", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "70"}, {"aar": "2025", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "44"}, {"aar": "2025", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "548"}, {"aar": "2025", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "512"}, {"aar": "2025", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "584"}, {"aar": "2025", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "221"}, {"aar": "2025", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "17"}, {"aar": "2026", "termin": "For\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "609"}, {"aar": "2026", "termin": "For\u00e5r", "kategori": "EUX", "elever": "644"}, {"aar": "2026", "termin": "For\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "733"}, {"aar": "2026", "termin": "For\u00e5r", "kategori": "Lederuddannelser", "elever": "74"}, {"aar": "2026", "termin": "For\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "30"}, {"aar": "2026", "termin": "Efter\u00e5r", "kategori": "Grundforl\u00f8b", "elever": "522"}, {"aar": "2026", "termin": "Efter\u00e5r", "kategori": "EUX", "elever": "522"}, {"aar": "2026", "termin": "Efter\u00e5r", "kategori": "Hovedforl\u00f8b", "elever": "655"}, {"aar": "2026", "termin": "Efter\u00e5r", "kategori": "Lederuddannelser", "elever": "252"}, {"aar": "2026", "termin": "Efter\u00e5r", "kategori": "Studenter og \u00f8vrige", "elever": "17"}]}; const calcs={}; const draws={};
+function run(n){(draws[n]||[]).forEach(fn=>document.querySelectorAll('[data-draw="'+n+'"]').forEach(el=>{ if(!el.closest('[hidden]')) fn(el)}))}
+window.dash={colors:['#000','#111'],data(id){ if(RAW[id]) return {status:'ok',data:RAW[id]}; const c=calcs[id]; return {status:'ok',data:c.fn(...c.inputs.map(i=>dash.data(i).data))}; },
+calc(id,o){calcs[id]=o}, draw(n,fn){ if(fn){(draws[n]=draws[n]||[]).push(fn)} else run(n)}, onData(fn){setTimeout(fn,0)}, setLink(){}};
+window.addEventListener('load',()=>{Object.keys(draws).forEach(run)});
+document.addEventListener('click',(ev)=>{ if(ev.target.closest('.lu-tab')) setTimeout(()=>Object.keys(draws).forEach(run),0); });
+let rz; window.addEventListener('resize',()=>{ clearTimeout(rz); rz=setTimeout(()=>Object.keys(draws).forEach(run),200); });
+window.runAll=()=>Object.keys(draws).forEach(run);
+
+</script>
+<style>body{margin:0;background:#fff} .dash-skeleton{}</style>
+</head>
+<body><div id="dash-root">
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+#dash-root { --dash-gutter: 0; }
+.lu { --o:#7C865A; --od:#4F5638; --li:#A3C858; --wh:#A08662; --cr:#F4F1EA; --pa:#FFFFFF; --ink:#222222; --mu:#595959; --ru:#D6D9DC;
+  background: var(--pa); color: var(--ink); font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; display: flex; flex-direction: column; padding-bottom: 40px; }
+.lu-hero { background: var(--o); padding: 36px 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.lu-eyebrow { margin: 0 0 6px; color: var(--pa); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+.lu-eyebrow span { color: var(--li); }
+.lu-strip { align-self: flex-start; margin: 0; background: var(--pa); color: var(--ink); font-weight: 700; text-transform: uppercase; font-size: clamp(20px, 5.2vw, 44px); line-height: 1.15; padding: 2px 14px 0; }
+.lu-strip.lu-off { margin-left: clamp(16px, 6vw, 72px); }
+.lu-take { color: var(--pa); font-size: 17px; line-height: 1.5; margin: 12px 0 0; max-width: 64ch; }
+.lu-take b { color: var(--pa); background: var(--od); padding: 0 6px; font-variant-numeric: tabular-nums; }
+
+/* control bar: tabs + year slider */
+.lu-bar { position: sticky; top: 0; z-index: 5; background: var(--od); color: var(--pa); padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.lu-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.lu-tab { appearance: none; border: 0; background: transparent; color: var(--pa); font: 700 13px Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 9px 12px; cursor: pointer; border-bottom: 3px solid transparent; }
+.lu-tab[aria-selected="true"] { border-bottom-color: var(--li); color: var(--li); }
+.lu-tab:focus-visible, .lu-seg button:focus-visible, .lu-play:focus-visible, .lu-range:focus-visible { outline: 2px solid var(--li); outline-offset: 2px; }
+.lu-year { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 260px; }
+.lu-year[hidden] { display: none; }
+.lu-year-num { font-weight: 700; font-size: 28px; font-variant-numeric: tabular-nums; min-width: 2.6em; color: var(--pa); }
+.lu-range { flex: 1; accent-color: var(--li); min-width: 120px; }
+.lu-play { appearance: none; border: 2px solid var(--li); background: transparent; color: var(--li); font: 700 12px Arial, sans-serif; text-transform: uppercase; letter-spacing: .1em; padding: 7px 12px; cursor: pointer; }
+.lu-play[aria-pressed="true"] { background: var(--li); color: var(--ink); }
+
+.lu-view { display: flex; flex-direction: column; gap: 28px; padding: 28px 32px 0; }
+.lu-view[hidden] { display: none; }
+.lu-view-intro { margin: 0; font-size: 16px; color: var(--mu); max-width: 70ch; line-height: 1.5; }
+.lu-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.lu-card { background: var(--cr); padding: 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; border-top: 4px solid var(--o); }
+.lu-card-label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--od); font-weight: 700; margin: 0; }
+.lu-card-value { font-weight: 700; font-size: 34px; color: var(--ink); font-variant-numeric: tabular-nums; margin: 0; line-height: 1.1; }
+.lu-card-note { font-size: 13px; color: var(--mu); margin: 0; }
+.lu-card-note b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.lu-up { color: #3F6B2A; } .lu-down { color: #9A4A1F; }
+.lu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; }
+.lu-panel { background: var(--pa); border: 1px solid var(--ru); border-top: 4px solid var(--o); padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lu-panel-wide { grid-column: 1 / -1; }
+.lu-grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+.lu-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lu-panel h2 { font-size: 20px; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; margin: 0; color: var(--ink); }
+.lu-panel p { margin: 0; font-size: 15px; color: var(--mu); line-height: 1.45; }
+.lu-seg { display: inline-flex; border: 1px solid var(--o); }
+.lu-seg button { appearance: none; border: 0; background: var(--pa); color: var(--od); font: 700 11px Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; cursor: pointer; }
+.lu-seg button + button { border-left: 1px solid var(--o); }
+.lu-seg button[aria-pressed="true"] { background: var(--o); color: var(--pa); }
+.lu-chart { position: relative; min-height: 260px; width: 100%; }
+.lu-chart-sm { min-height: 200px; }
+.lu-chart svg { display: block; overflow: visible; }
+.lu-chart .tick text { fill: var(--mu); font-size: 12px; font-family: Arial, sans-serif; }
+.lu-chart .domain, .lu-chart .tick line { stroke: var(--ru); }
+.lu-chart .grid line { stroke: #EBEDE6; }
+.lu-chart .grid .domain { display: none; }
+.lu-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--mu); margin: 0; }
+.lu-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lu-sw { width: 12px; height: 12px; display: inline-block; }
+.lu-sw-dash { width: 16px; height: 0; border-top: 3px dashed; }
+.lu-tip { position: absolute; pointer-events: none; background: var(--pa); border: 1px solid var(--ru); box-shadow: 0 4px 14px rgba(0,0,0,.12); padding: 6px 10px; font-size: 12px; white-space: nowrap; z-index: 3; color: var(--ink); }
+.lu-tip-muted { color: var(--mu); }
+.lu-err { color: #B3261E; font-size: 13px; }
+.lu-note { font-size: 13px; color: var(--mu); }
+.lu-sel { font-size: 15px; color: var(--ink); margin: 0; }
+.lu-sel b { font-variant-numeric: tabular-nums; }
+.lu-donut-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.lu-dleg { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 150px; }
+.lu-dleg li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 13px; color: var(--ink); }
+.lu-dleg li span:last-child { font-variant-numeric: tabular-nums; color: var(--mu); }
+.lu-dleg li b { font-variant-numeric: tabular-nums; color: var(--ink); }
+.lu-big { font-size: 15px; color: var(--ink); margin: 0; }
+.lu-big b { font-size: 26px; font-variant-numeric: tabular-nums; color: var(--od); }
+.lu-gap { background: var(--cr); padding: 20px; }
+.lu-gap h2 { font-size: 20px; font-weight: 400; text-transform: uppercase; margin: 0 0 10px; }
+.lu-gap ul { margin: 0; padding-left: 1.2em; line-height: 1.6; }
+.lu details { padding: 0 32px; }
+.lu details summary { cursor: pointer; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: .1em; color: var(--od); padding-top: 24px; }
+.lu details ul { line-height: 1.6; color: var(--mu); }
+@media (max-width: 560px) { .lu-hero, .lu-bar, .lu-view, .lu details { padding-left: 16px; padding-right: 16px; } }
+@media print { .lu-bar { position: static; } .lu-play, .lu-range { display: none; } .lu-view { break-before: page; } }
+</style>
+
+<div class="lu">
+  <header id="top" class="lu-hero">
+    <p class="lu-eyebrow">Christian Schultz' <span>supersnedige</span> dashboard</p>
+    <h1 class="lu-strip">Landbrugsuddannelsen</h1>
+    <p class="lu-strip lu-off">i tal</p>
+    <p class="lu-take" id="takeaway">Elevtallet er vokset <b data-draw="vaekst_uden" data-source="vaekst" data-field="vaekst_uden_nye_pct" data-row="0" class="dash-skeleton">—</b> % fra 2020 til 2026, også uden de to skoler, der kom med i 2024, og <b data-draw="aftale_eud_take" data-source="aftaler" data-field="andel_pct" data-where="emne=EUD" class="dash-skeleton">—</b> % af EUD-eleverne har en uddannelsesaftale. Træk i årstallet, og skift mellem fanerne for at dykke ned.</p>
+  </header>
+
+  <nav class="lu-bar" id="styring" aria-label="Visning og årstal">
+    <div class="lu-tabs" role="tablist">
+      <button class="lu-tab" role="tab" aria-selected="true" data-tab="overblik">Overblik</button>
+      <button class="lu-tab" role="tab" aria-selected="false" data-tab="elever">Elever</button>
+      <button class="lu-tab" role="tab" aria-selected="false" data-tab="uddannelser">Uddannelser</button>
+      <button class="lu-tab" role="tab" aria-selected="false" data-tab="rekruttering">Rekruttering og praktik</button>
+    </div>
+    <div class="lu-year">
+      <span class="lu-year-num" data-draw="aar_label" aria-live="polite">2026</span>
+      <input class="lu-range" type="range" min="2015" max="2026" step="1" value="2026" aria-label="Vælg årstal">
+      <button class="lu-play" aria-pressed="false"><span class="lu-play-on">Afspil</span><span class="lu-play-off" hidden>Stop</span></button>
+    </div>
+  </nav>
+
+  <!-- OVERBLIK -->
+  <section class="lu-view" id="overblik" role="tabpanel">
+    <p class="lu-view-intro">Nøgletal for det valgte år. Alle tal er samlet for hele sektoren, ingen tal for den enkelte skole.</p>
+    <div class="lu-kpis" id="noegletal">
+      <div class="lu-card" id="kort-elevtal">
+        <p class="lu-card-label">Elever i <span data-draw="aar_inline">2026</span></p>
+        <p class="lu-card-value dash-skeleton" data-draw="k_elevtal" data-source="aar_noegletal" data-field="elevtal">—</p>
+        <p class="lu-card-note">Forår og efterår lagt sammen</p>
+      </div>
+      <div class="lu-card" id="kort-aendring">
+        <p class="lu-card-label">Ændring fra året før</p>
+        <p class="lu-card-value dash-skeleton"><span data-draw="k_aendring" data-source="aar_noegletal" data-field="aendring_pct">—</span> %</p>
+        <p class="lu-card-note">Uden de to nye skoler fra 2024</p>
+      </div>
+      <div class="lu-card" id="kort-eux">
+        <p class="lu-card-label">EUX-andel af grundforløb</p>
+        <p class="lu-card-value dash-skeleton"><span data-draw="k_eux" data-source="aar_noegletal" data-field="eux_andel_pct">—</span> %</p>
+        <p class="lu-card-note">Efterårets optag</p>
+      </div>
+      <div class="lu-card" id="kort-gf">
+        <p class="lu-card-label">På grundforløb og EUX</p>
+        <p class="lu-card-value dash-skeleton" data-draw="k_gf" data-source="aar_noegletal" data-field="grundforloeb_og_eux">—</p>
+        <p class="lu-card-note">Forår og efterår lagt sammen</p>
+      </div>
+    </div>
+
+    <div class="lu-grid lu-grid-2">
+      <div class="lu-panel lu-panel-wide" id="panel-vaekst">
+        <div class="lu-panel-head">
+          <h2>Elevtallet over tid</h2>
+          <div class="lu-seg" role="group" aria-label="Skoler">
+            <button aria-pressed="true" data-seg="skoler" data-val="begge">Begge</button>
+            <button aria-pressed="false" data-seg="skoler" data-val="uden">Uden nye skoler</button>
+          </div>
+        </div>
+        <p class="lu-legend"><span><i class="lu-sw" data-sw="0"></i>De eksisterende skoler</span><span><i class="lu-sw" data-sw="3"></i>De to nye skoler fra 2024</span></p>
+        <div class="lu-chart" data-draw="chart_elevtal" data-source="elevtal"></div>
+        <p class="lu-note">Fra efteråret 2015 tælles fremmødte elever i stedet for tilmeldte, så årene før og efter er ikke helt sammenlignelige. Klik på en søjle for at vælge året.</p>
+      </div>
+      <div class="lu-panel" id="panel-lagkage">
+        <h2>Eleverne i <span data-draw="aar_inline3">2026</span></h2>
+        <p>Fordelingen på forløb, forår og efterår lagt sammen.</p>
+        <div class="lu-chart lu-chart-sm" data-draw="donut_overblik" data-source="forloeb_aar"></div>
+      </div>
+      <div class="lu-panel" id="panel-vaffel">
+        <h2>EUX ud af 100</h2>
+        <p>Hver firkant er én procent af efterårets grundforløbselever.</p>
+        <div class="lu-chart lu-chart-sm" data-draw="waffle_eux" data-source="eux_andel"></div>
+        <p class="lu-big" data-draw="waffle_txt" data-source="eux_andel" data-field="andel_pct">—</p>
+      </div>
+    </div>
+
+    <section class="lu-gap" id="mangler">
+      <h2>Det ved vi ikke endnu</h2>
+      <ul>
+        <li>Køn findes kun for foråret 2011 og efteråret 2014. Der er ingen tal for, hvem der gennemfører, fordelt på køn.</li>
+        <li>Der er ingen tal for alder, opland eller vej ind (fx 9./10. klasse, student eller voksen) for de seneste år.</li>
+        <li>Søgetallene og tallene for uddannede stopper i 2020.</li>
+      </ul>
+    </section>
+  </section>
+
+  <!-- ELEVER -->
+  <section class="lu-view" id="elever" role="tabpanel" hidden>
+    <p class="lu-view-intro">Hvordan eleverne fordeler sig på forløb. Grundforløb er indgangen, hovedforløb er den lange del med praktik, og lederuddannelserne er produktionsleder og agrarøkonom.</p>
+    <div class="lu-grid">
+      <div class="lu-panel lu-panel-wide" id="panel-forloeb">
+        <div class="lu-panel-head">
+          <h2>Elever pr. forløb</h2>
+          <div class="lu-seg" role="group" aria-label="Vis som">
+            <button aria-pressed="true" data-seg="forloeb_vis" data-val="antal">Antal</button>
+            <button aria-pressed="false" data-seg="forloeb_vis" data-val="andel">Andel</button>
+          </div>
+        </div>
+        <p class="lu-legend"><span><i class="lu-sw" data-sw="0"></i>Grundforløb</span><span><i class="lu-sw" data-sw="1"></i>EUX</span><span><i class="lu-sw" data-sw="2"></i>Hovedforløb</span><span><i class="lu-sw" data-sw="3"></i>Lederuddannelser</span><span><i class="lu-sw" data-sw="4"></i>Studenter og øvrige</span></p>
+        <div class="lu-chart" data-draw="chart_forloeb" data-source="forloeb_aar"></div>
+      </div>
+      <div class="lu-panel" id="panel-aaret">
+        <div class="lu-panel-head">
+          <h2><span data-draw="aar_inline2">2026</span> tæt på</h2>
+          <div class="lu-seg" role="group" aria-label="Semester">
+            <button aria-pressed="true" data-seg="termin" data-val="begge">Hele året</button>
+            <button aria-pressed="false" data-seg="termin" data-val="Forår">Forår</button>
+            <button aria-pressed="false" data-seg="termin" data-val="Efterår">Efterår</button>
+          </div>
+        </div>
+        <div class="lu-chart lu-chart-sm" data-draw="chart_aaret" data-source="forloeb"></div>
+      </div>
+      <div class="lu-panel" id="panel-radar">
+        <h2>Forløbenes spindelvæv</h2>
+        <p>Hver akse viser forløbet i forhold til dets højeste år (100 %). Det valgte år står over for 2015.</p>
+        <p class="lu-legend"><span><i class="lu-sw" data-sw="2"></i><span data-draw="aar_inline4">2026</span></span><span><i class="lu-sw lu-sw-dash" data-sw="1"></i>2015</span></p>
+        <div class="lu-chart" data-draw="chart_radar" data-source="forloeb_aar"></div>
+      </div>
+      <div class="lu-panel" id="panel-eux">
+        <h2>EUX fylder mere</h2>
+        <p>EUX-elevernes andel af grundforløbet hvert efterår. Det valgte år er fremhævet.</p>
+        <div class="lu-chart lu-chart-sm" data-draw="chart_eux" data-source="eux_andel"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UDDANNELSER -->
+  <section class="lu-view" id="uddannelser" role="tabpanel" hidden>
+    <p class="lu-view-intro">Hvem der bliver færdige som landmænd, efter speciale. Tallene findes for 2012 til 2020.</p>
+    <div class="lu-grid">
+      <div class="lu-panel lu-panel-wide" id="panel-speciale">
+        <div class="lu-panel-head">
+          <h2>Planter frem, husdyr tilbage</h2>
+          <div class="lu-seg" role="group" aria-label="Vis som">
+            <button aria-pressed="true" data-seg="speciale_vis" data-val="antal">Antal</button>
+            <button aria-pressed="false" data-seg="speciale_vis" data-val="andel">Andel</button>
+          </div>
+        </div>
+        <p class="lu-legend"><span><i class="lu-sw" data-sw="1"></i>Husdyr</span><span><i class="lu-sw" data-sw="0"></i>Planter</span></p>
+        <div class="lu-chart" data-draw="chart_speciale" data-source="uddannede planter_andel"></div>
+        <p class="lu-sel" data-draw="speciale_sel">—</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- REKRUTTERING -->
+  <section class="lu-view" id="rekruttering" role="tabpanel" hidden>
+    <p class="lu-view-intro">Hvor eleverne kommer fra, og om der er praktikpladser til dem.</p>
+    <div class="lu-kpis">
+      <div class="lu-card" id="kort-aftaler">
+        <p class="lu-card-label">EUD-elever med uddannelsesaftale</p>
+        <p class="lu-card-value dash-skeleton"><span data-draw="aftale_eud" data-source="aftaler" data-field="andel_pct" data-where="emne=EUD">—</span> %</p>
+        <p class="lu-card-note">EUX: <b data-draw="aftale_eux" data-source="aftaler" data-field="andel_pct" data-where="emne=EUX">—</b> %</p>
+      </div>
+      <div class="lu-card" id="kort-praktiksteder">
+        <p class="lu-card-label">Godkendte praktiksteder</p>
+        <p class="lu-card-value dash-skeleton" data-draw="praktik_i_alt" data-source="praktik_i_alt" data-field="i_alt" data-row="0">—</p>
+        <p class="lu-card-note">På tværs af fire specialer</p>
+      </div>
+    </div>
+    <div class="lu-grid">
+      <div class="lu-panel" id="panel-soegning">
+        <h2>Søgningen fra folkeskolen</h2>
+        <p>Ansøgere direkte fra 9. og 10. klasse. Den har ligget stabilt, mens elevtallet er vokset.</p>
+        <div class="lu-chart lu-chart-sm" data-draw="chart_soegning" data-source="soegning"></div>
+        <p class="lu-sel" data-draw="soegning_sel">—</p>
+      </div>
+      <div class="lu-panel" id="panel-praktik">
+        <h2>Praktikpladserne er der</h2>
+        <p>Godkendte praktiksteder pr. speciale.</p>
+        <div class="lu-chart lu-chart-sm" data-draw="chart_praktik" data-source="praktiksteder"></div>
+      </div>
+    </div>
+  </section>
+
+  <details id="om-tallene">
+    <summary>Om tallene</summary>
+    <ul>
+      <li>Kilde: Danske Landbrugsskolers elevtal, sendt af sekretariatet den 7. december 2026.</li>
+      <li>Elevtal er optællinger på bestemte datoer hvert forår og efterår, ikke unikke elever. Et år er forår og efterår lagt sammen.</li>
+      <li>"Uden de to nye skoler" trækker Morsø og Landbrugsskolen Sjælland fra fra 2024, så udviklingen kan sammenlignes over tid.</li>
+      <li>EUX-andelen er EUX-grundforløb divideret med alle grundforløbselever i efteråret.</li>
+      <li>Forløbene er lagt sammen af linjerne i regnearket. I enkelte semestre afviger summen en smule fra regnearkets egen total.</li>
+      <li>Uddannelsesaftaler er seneste opgørelse fra sekretariatet.</li>
+    </ul>
+  </details>
+</div>
+
+<script>
+const loc = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ' kr.'] });
+window.luFmt = loc.format(',d');
+window.luPct1 = loc.format('.0f');
+window.luC = ['#7C865A', '#A08662', '#4F5638', '#C4A574', '#B9C09F'];
+window.luCats = ['Grundforløb', 'EUX', 'Hovedforløb', 'Lederuddannelser', 'Studenter og øvrige'];
+window.luS = { year: 2026, skoler: 'begge', forloeb_vis: 'antal', termin: 'begge', speciale_vis: 'antal' };
+
+dash.calc('vaekst', {
+  title: 'Vækst i elevtal 2020 til 2026',
+  description: 'Procentvis ændring fra 2020 til 2026, med og uden de to skoler, der kom med i 2024.',
+  inputs: ['elevtal'],
+  fn: (elevtal) => {
+    const row = (y) => elevtal.find((d) => +d.aar === y);
+    const a = row(2020), b = row(2026);
+    if (!a || !b) return [];
+    return [{
+      fra_aar: 2020, til_aar: 2026,
+      vaekst_alle_pct: Math.round((+b.elevtal / +a.elevtal - 1) * 100),
+      vaekst_uden_nye_pct: Math.round((+b.elevtal_uden_nye_skoler / +a.elevtal_uden_nye_skoler - 1) * 100)
+    }];
+  }
+});
+
+dash.calc('eux_andel', {
+  title: 'EUX-andel af grundforløbet',
+  description: 'EUX-grundforløb divideret med alle grundforløbselever hvert efterår, i procent.',
+  inputs: ['eux'],
+  fn: (eux) => eux.map((d) => ({
+    aar: +d.aar,
+    eux_grundforloeb: +d.eux_grundforloeb,
+    alle_grundforloeb: +d.eux_grundforloeb + +d.eud_grundforloeb,
+    andel_pct: Math.round(+d.eux_grundforloeb / (+d.eux_grundforloeb + +d.eud_grundforloeb) * 100)
+  }))
+});
+
+dash.calc('forloeb_aar', {
+  title: 'Elever pr. forløb og år',
+  description: 'Forår og efterår lagt sammen for hvert forløb, 2015 til 2026.',
+  inputs: ['forloeb'],
+  fn: (forloeb) => {
+    const years = Array.from(new Set(forloeb.map((d) => +d.aar))).sort((a, b) => a - b);
+    return years.map((y) => {
+      const r = { aar: y };
+      forloeb.filter((d) => +d.aar === y).forEach((d) => { r[d.kategori] = (r[d.kategori] || 0) + +d.elever; });
+      return r;
+    });
+  }
+});
+
+dash.calc('aar_noegletal', {
+  title: 'Nøgletal pr. år',
+  description: 'Elevtal, ændring fra året før uden de nye skoler, EUX-andel om efteråret og elever på grundforløb og EUX, pr. år.',
+  inputs: ['elevtal', 'eux', 'forloeb'],
+  fn: (elevtal, eux, forloeb) => elevtal.map((d) => {
+    const y = +d.aar;
+    const prev = elevtal.find((p) => +p.aar === y - 1);
+    const e = eux.find((x) => +x.aar === y);
+    const gf = forloeb.filter((f) => +f.aar === y && (f.kategori === 'Grundforløb' || f.kategori === 'EUX'));
+    return {
+      aar: y,
+      elevtal: +d.elevtal,
+      aendring_pct: prev ? Math.round((+d.elevtal_uden_nye_skoler / +prev.elevtal_uden_nye_skoler - 1) * 100) : null,
+      eux_andel_pct: e ? Math.round(+e.eux_grundforloeb / (+e.eux_grundforloeb + +e.eud_grundforloeb) * 100) : null,
+      grundforloeb_og_eux: gf.length ? d3.sum(gf, (f) => +f.elever) : null
+    };
+  })
+});
+
+dash.calc('planter_andel', {
+  title: 'Planters andel af uddannede',
+  description: 'Uddannede inden for planter divideret med planter og husdyr tilsammen, i procent.',
+  inputs: ['uddannede'],
+  fn: (uddannede) => uddannede.map((d) => ({ aar: +d.aar, andel_pct: Math.round(+d.planter / (+d.planter + +d.husdyr) * 100) }))
+});
+
+dash.calc('aftaler', {
+  title: 'Andel med uddannelsesaftale',
+  description: 'Elever med uddannelsesaftale divideret med alle elever, i procent.',
+  inputs: ['praktik'],
+  fn: (praktik) => praktik.map((d) => ({ emne: d.emne, andel_pct: Math.round(+d.med_aftale / +d.elever * 100) }))
+});
+
+dash.calc('praktik_i_alt', {
+  title: 'Godkendte praktiksteder i alt',
+  description: 'Summen af godkendte praktiksteder på tværs af specialer.',
+  inputs: ['praktiksteder'],
+  fn: (praktiksteder) => [{ i_alt: d3.sum(praktiksteder, (d) => +d.godkendte_praktiksteder) }]
+});
+</script>
+
+<script>
+// redraw everything that depends on the controls
+window.luRedraw = () => {
+  ['aar_label', 'aar_inline', 'aar_inline2', 'k_elevtal', 'k_aendring', 'k_eux', 'k_gf',
+   'aar_inline3', 'aar_inline4', 'donut_overblik', 'waffle_eux', 'waffle_txt', 'chart_radar',
+   'chart_elevtal', 'chart_forloeb', 'chart_aaret', 'chart_eux', 'chart_speciale', 'speciale_sel', 'chart_soegning', 'soegning_sel']
+    .forEach((n) => dash.draw(n));
+};
+
+// tabs
+const luTabs = document.querySelectorAll('.lu-tab');
+const luShow = (id) => {
+  luTabs.forEach((t) => t.setAttribute('aria-selected', String(t.getAttribute('data-tab') === id)));
+  document.querySelectorAll('.lu-view').forEach((v) => { v.hidden = v.id !== id; });
+  const noYear = id === 'uddannelser' || id === 'rekruttering';
+  document.querySelectorAll('.lu-year').forEach((y) => { y.hidden = noYear; });
+  try { if (noYear && luTimer) luStop(); } catch (e) { /* not ready yet on first load */ }
+  dash.setLink(id);
+};
+luTabs.forEach((t) => t.addEventListener('click', () => luShow(t.getAttribute('data-tab'))));
+const luHash = (location.hash || '').replace('#', '');
+if (['overblik', 'elever', 'uddannelser', 'rekruttering'].includes(luHash)) luShow(luHash);
+
+// year slider and play
+const luRange = document.querySelector('.lu-range');
+const luPlay = document.querySelector('.lu-play');
+let luTimer = null;
+const luSetYear = (y) => { window.luS.year = y; if (luRange) luRange.value = y; window.luRedraw(); };
+if (luRange) luRange.addEventListener('input', () => luSetYear(+luRange.value));
+const luStop = () => {
+  clearInterval(luTimer); luTimer = null;
+  if (!luPlay) return;
+  luPlay.setAttribute('aria-pressed', 'false');
+  luPlay.querySelectorAll('.lu-play-on').forEach((e) => { e.hidden = false; });
+  luPlay.querySelectorAll('.lu-play-off').forEach((e) => { e.hidden = true; });
+};
+if (luPlay) luPlay.addEventListener('click', () => {
+  if (luTimer) { luStop(); return; }
+  luPlay.setAttribute('aria-pressed', 'true');
+  luPlay.querySelectorAll('.lu-play-on').forEach((e) => { e.hidden = true; });
+  luPlay.querySelectorAll('.lu-play-off').forEach((e) => { e.hidden = false; });
+  let y = window.luS.year >= 2026 ? 2015 : window.luS.year;
+  luSetYear(y);
+  luTimer = setInterval(() => { y += 1; if (y > 2026) { luStop(); return; } luSetYear(y); }, 1100);
+});
+
+// segmented toggles
+document.querySelectorAll('.lu-seg button').forEach((b) => b.addEventListener('click', () => {
+  const k = b.getAttribute('data-seg');
+  document.querySelectorAll('.lu-seg button[data-seg="' + k + '"]').forEach((o) => o.setAttribute('aria-pressed', String(o === b)));
+  window.luS[k] = b.getAttribute('data-val');
+  window.luRedraw();
+}));
+
+// legend swatches
+dash.onData(() => {
+  document.querySelectorAll('.lu-sw').forEach((sw) => {
+    const c = window.luC[+sw.getAttribute('data-sw')] || window.luC[0];
+    if (sw.classList.contains('lu-sw-dash')) sw.style.borderTopColor = c; else sw.style.background = c;
+  });
+});
+
+// print every tab
+window.addEventListener('beforeprint', () => document.querySelectorAll('.lu-view').forEach((v) => { v.hidden = false; }));
+window.addEventListener('afterprint', () => {
+  const cur = Array.from(luTabs).find((t) => t.getAttribute('aria-selected') === 'true');
+  luShow(cur ? cur.getAttribute('data-tab') : 'overblik');
+});
+</script>
+
+<script>
+// value drawings
+function luValue(name, src, pick, fmt, signed) {
+  dash.draw(name, (el) => {
+    const s = dash.data(src);
+    if (s.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    const card = el.closest('.lu-card-value');
+    if (card) card.classList.remove('dash-skeleton');
+    if (s.status !== 'ok' || !s.data) { el.textContent = '—'; return; }
+    const res = pick(s.data);
+    const v = res && typeof res === 'object' ? res.v : res;
+    if (res && typeof res === 'object' && res.where) el.setAttribute('data-where', res.where);
+    el.textContent = v == null || isNaN(v) ? '—' : (signed && v > 0 ? '+' : '') + fmt(v);
+    if (signed) { el.classList.toggle('lu-up', v > 0); el.classList.toggle('lu-down', v < 0); }
+  });
+}
+const nf = (v) => window.luFmt(v);
+const pf = (v) => String(v);
+const sel = (f) => (rows) => { const y = window.luS.year; const r = rows.find((d) => +d.aar === y); return { v: r ? r[f] : null, where: 'aar=' + y }; };
+luValue('k_elevtal', 'aar_noegletal', sel('elevtal'), nf);
+luValue('k_aendring', 'aar_noegletal', sel('aendring_pct'), pf, true);
+luValue('k_eux', 'aar_noegletal', sel('eux_andel_pct'), pf);
+luValue('k_gf', 'aar_noegletal', sel('grundforloeb_og_eux'), nf);
+luValue('vaekst_uden', 'vaekst', (r) => r[0] && r[0].vaekst_uden_nye_pct, pf);
+const em = (e) => (rows) => { const r = rows.find((d) => d.emne === e); return r ? r.andel_pct : null; };
+luValue('aftale_eud', 'aftaler', em('EUD'), pf);
+luValue('aftale_eud_take', 'aftaler', em('EUD'), pf);
+luValue('aftale_eux', 'aftaler', em('EUX'), pf);
+luValue('praktik_i_alt', 'praktik_i_alt', (r) => r[0] && r[0].i_alt, nf);
+
+['aar_label', 'aar_inline', 'aar_inline2', 'aar_inline3', 'aar_inline4'].forEach((n) => dash.draw(n, (el) => { el.textContent = String(window.luS.year); }));
+
+dash.draw('speciale_sel', (el) => {
+  const s = dash.data('uddannede');
+  if (s.status !== 'ok') { el.textContent = '—'; return; }
+  const r = s.data[s.data.length - 1];
+  const y = r ? +r.aar : '';
+  el.replaceChildren();
+  if (!r) { el.textContent = '—'; return; }
+  const b = (t) => { const e = document.createElement('b'); e.textContent = t; return e; };
+  el.append(y + ': ', b(window.luFmt(+r.planter)), ' uddannet inden for planter og ', b(window.luFmt(+r.husdyr)), ' inden for husdyr.');
+});
+
+dash.draw('soegning_sel', (el) => {
+  const s = dash.data('soegning');
+  if (s.status !== 'ok') { el.textContent = '—'; return; }
+  const r = s.data[s.data.length - 1];
+  const y = r ? +r.aar : '';
+  el.replaceChildren();
+  if (!r) { el.textContent = '—'; return; }
+  const e = document.createElement('b'); e.textContent = window.luFmt(+r.soegende_fra_9_og_10_klasse);
+  el.append(y + ': ', e, ' søgte direkte fra 9. og 10. klasse.');
+});
+</script>
+
+<script>
+// chart helpers
+window.luTip = (el) => {
+  const tip = document.createElement('div');
+  tip.className = 'lu-tip';
+  tip.hidden = true;
+  el.appendChild(tip);
+  return {
+    show(x, y, title, lines) {
+      tip.replaceChildren();
+      const t = document.createElement('div'); t.textContent = title; tip.appendChild(t);
+      lines.forEach((l) => { const d = document.createElement('div'); d.className = 'lu-tip-muted'; d.textContent = l; tip.appendChild(d); });
+      tip.hidden = false;
+      const w = el.clientWidth, tw = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(w - tw, x - tw / 2)) + 'px';
+      tip.style.top = Math.max(0, y - tip.offsetHeight - 10) + 'px';
+    },
+    hide() { tip.hidden = true; }
+  };
+};
+
+window.luOk = (el, s) => {
+  if (s.status === 'ok') return true;
+  el.replaceChildren();
+  if (s.status === 'error') { const p = document.createElement('p'); p.className = 'lu-err'; p.textContent = 'Tallene kunne ikke hentes.'; el.appendChild(p); }
+  else el.textContent = '—';
+  return false;
+};
+
+window.luLine = (el, rows, xKey, series, yFmt, opts) => {
+  opts = opts || {};
+  el.replaceChildren();
+  const W = el.clientWidth || 320, H = opts.h || 260;
+  const m = { t: 14, r: 18, b: 26, l: 52 };
+  const xs = rows.map((d) => +d[xKey]);
+  const allY = rows.flatMap((d) => series.map((s) => +d[s.key])).filter((v) => !isNaN(v));
+  const x = d3.scaleLinear().domain(d3.extent(xs)).range([m.l, W - m.r]);
+  const lo = opts.zero ? 0 : d3.min(allY) * 0.85;
+  const y = d3.scaleLinear().domain([lo, d3.max(allY) * 1.08]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img')
+    .attr('aria-label', series.map((s) => s.label).join(' og ') + ' fra ' + d3.min(xs) + ' til ' + d3.max(xs));
+  const ticks = Math.max(3, Math.min(xs.length, Math.floor((W - m.l - m.r) / 56)));
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  const sy = window.luS.year;
+  if (sy >= d3.min(xs) && sy <= d3.max(xs)) {
+    svg.append('line').attr('x1', x(sy)).attr('x2', x(sy)).attr('y1', m.t).attr('y2', H - m.b).style('stroke', '#A3C858').attr('stroke-width', 8).style('opacity', 0.35);
+  }
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(ticks).tickFormat(d3.format('d')));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(yFmt));
+  series.forEach((s, i) => {
+    const c = window.luC[s.color != null ? s.color : i];
+    const pts = rows.filter((d) => !isNaN(+d[s.key]) && d[s.key] !== null && d[s.key] !== '');
+    svg.append('path').datum(pts).attr('fill', 'none').style('stroke', c).attr('stroke-width', 2.5)
+      .attr('stroke-dasharray', s.dash ? '6 4' : null)
+      .attr('d', d3.line().x((d) => x(+d[xKey])).y((d) => y(+d[s.key])));
+    svg.append('g').selectAll('circle').data(pts).join('circle')
+      .attr('cx', (d) => x(+d[xKey])).attr('cy', (d) => y(+d[s.key]))
+      .attr('r', (d) => +d[xKey] === sy ? 6 : 3).style('fill', c)
+      .style('stroke', (d) => +d[xKey] === sy ? '#FFFFFF' : null).attr('stroke-width', 2);
+    const sp = pts.find((d) => +d[xKey] === sy);
+    if (sp) svg.append('text').attr('x', x(sy)).attr('y', y(+sp[s.key]) - 10).attr('text-anchor', x(sy) > W - 60 ? 'end' : 'middle')
+      .style('fill', '#222222').style('font-size', '12px').style('font-weight', '700').text(yFmt(+sp[s.key]));
+  });
+  const tip = window.luTip(el);
+  const hl = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', '#A08662').style('display', 'none');
+  svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).attr('fill', 'transparent').style('cursor', 'pointer')
+    .on('pointermove', (ev) => {
+      const [px] = d3.pointer(ev);
+      const xv = x.invert(px);
+      const d = rows.reduce((a, b) => Math.abs(+b[xKey] - xv) < Math.abs(+a[xKey] - xv) ? b : a);
+      hl.attr('x1', x(+d[xKey])).attr('x2', x(+d[xKey])).style('display', null);
+      tip.show(x(+d[xKey]), y(d3.max(series, (s) => +d[s.key] || 0)), String(d[xKey]), series.filter((s) => !isNaN(+d[s.key])).map((s) => s.label + ': ' + yFmt(+d[s.key])));
+    })
+    .on('pointerleave', () => { tip.hide(); hl.style('display', 'none'); })
+    .on('click', (ev) => {
+      if (!opts.pick) return;
+      const [px] = d3.pointer(ev);
+      const yr = Math.round(x.invert(px));
+      if (yr >= 2015 && yr <= 2026) opts.pick(yr);
+    });
+};
+
+window.luPick = (yr) => { window.luS.year = yr; document.querySelectorAll('.lu-range').forEach((r) => { r.value = yr; }); window.luRedraw(); };
+
+window.luStack = (el, rows, keys, mode) => {
+  el.replaceChildren();
+  const W = el.clientWidth || 320, H = 280;
+  const m = { t: 14, r: 8, b: 26, l: 52 };
+  const data = rows.map((r) => {
+    const tot = d3.sum(keys, (k) => +r[k] || 0);
+    const o = { aar: +r.aar, _tot: tot };
+    keys.forEach((k) => { o[k] = mode === 'andel' ? (tot ? (+r[k] || 0) / tot * 100 : 0) : (+r[k] || 0); });
+    return o;
+  });
+  const st = d3.stack().keys(keys)(data);
+  const x = d3.scaleBand().domain(data.map((d) => d.aar)).range([m.l, W - m.r]).padding(0.2);
+  const y = d3.scaleLinear().domain([0, mode === 'andel' ? 100 : d3.max(data, (d) => d._tot) * 1.05]).nice().range([H - m.b, m.t]);
+  const fmt = mode === 'andel' ? (v) => Math.round(v) + ' %' : (v) => window.luFmt(Math.round(v));
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Elever pr. forløb fra 2015 til 2026');
+  const every = Math.ceil(data.length / Math.max(3, Math.floor((W - m.l - m.r) / 44)));
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(x.domain().filter((d, i) => i % every === 0)));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(fmt));
+  const sy = window.luS.year;
+  const tip = window.luTip(el);
+  st.forEach((layer, i) => {
+    svg.append('g').selectAll('rect').data(layer).join('rect')
+      .attr('x', (d) => x(d.data.aar)).attr('width', x.bandwidth())
+      .attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1])))
+      .style('fill', window.luC[i]).style('opacity', (d) => d.data.aar === sy ? 1 : 0.45).style('cursor', 'pointer')
+      .on('pointermove', (ev, d) => tip.show(x(d.data.aar) + x.bandwidth() / 2, y(d[1]), String(d.data.aar), keys.map((k) => k + ': ' + fmt(d.data[k]))))
+      .on('pointerleave', () => tip.hide())
+      .on('click', (ev, d) => window.luPick(d.data.aar));
+  });
+  const sel = data.find((d) => d.aar === sy);
+  if (sel && mode !== 'andel') svg.append('text').attr('x', x(sy) + x.bandwidth() / 2).attr('y', y(sel._tot) - 6).attr('text-anchor', 'middle')
+    .style('fill', '#222222').style('font-size', '12px').style('font-weight', '700').text(window.luFmt(sel._tot));
+};
+
+window.luHBars = (el, rows, nameKey, valKey, label, colorOf, fmt) => {
+  el.replaceChildren();
+  fmt = fmt || window.luFmt;
+  const W = el.clientWidth || 320;
+  const rowH = 36, m = { t: 4, r: 64, b: 4 };
+  const H = rows.length * rowH + m.t + m.b;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+  const names = svg.append('g');
+  rows.forEach((d, i) => names.append('text').attr('x', 0).attr('y', m.t + i * rowH + rowH / 2 + 4).style('fill', '#222222').style('font-size', '12px').text(d[nameKey]));
+  const lw = d3.max(names.selectAll('text').nodes(), (n) => n.getComputedTextLength()) + 12;
+  const x = d3.scaleLinear().domain([0, d3.max(rows, (d) => +d[valKey]) || 1]).range([lw, W - m.r]);
+  rows.forEach((d, i) => {
+    svg.append('rect').attr('x', lw).attr('y', m.t + i * rowH + 7).attr('height', rowH - 14)
+      .attr('width', Math.max(1, x(+d[valKey]) - lw)).style('fill', colorOf ? colorOf(d, i) : '#7C865A');
+    svg.append('text').attr('x', x(+d[valKey]) + 6).attr('y', m.t + i * rowH + rowH / 2 + 4).style('fill', '#595959').style('font-size', '12px').style('font-variant-numeric', 'tabular-nums').text(fmt(+d[valKey]));
+  });
+};
+
+window.luBars = (el, rows, xKey, yKey, label, yFmt) => {
+  el.replaceChildren();
+  const W = el.clientWidth || 320, H = 220;
+  const m = { t: 20, r: 8, b: 26, l: 40 };
+  const x = d3.scaleBand().domain(rows.map((d) => d[xKey])).range([m.l, W - m.r]).padding(0.25);
+  const y = d3.scaleLinear().domain([0, d3.max(rows, (d) => +d[yKey]) * 1.15]).nice().range([H - m.b, m.t]);
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', label);
+  const every = Math.ceil(rows.length / Math.max(3, Math.floor((W - m.l - m.r) / 44)));
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(x.domain().filter((d, i) => i % every === 0)));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(yFmt));
+  const sy = window.luS.year;
+  const tip = window.luTip(el);
+  svg.append('g').selectAll('rect').data(rows).join('rect')
+    .attr('x', (d) => x(d[xKey])).attr('width', x.bandwidth())
+    .attr('y', (d) => y(+d[yKey])).attr('height', (d) => y(0) - y(+d[yKey]))
+    .style('fill', (d) => +d[xKey] === sy ? '#4F5638' : '#B9C09F').style('cursor', 'pointer')
+    .on('pointermove', (ev, d) => tip.show(x(d[xKey]) + x.bandwidth() / 2, y(+d[yKey]), String(d[xKey]), [label + ': ' + yFmt(+d[yKey])]))
+    .on('pointerleave', () => tip.hide())
+    .on('click', (ev, d) => window.luPick(+d[xKey]));
+  const s = rows.find((d) => +d[xKey] === sy);
+  if (s) svg.append('text').attr('x', x(s[xKey]) + x.bandwidth() / 2).attr('y', y(+s[yKey]) - 5).attr('text-anchor', 'middle')
+    .style('fill', '#222222').style('font-size', '12px').style('font-weight', '700').text(yFmt(+s[yKey]));
+};
+</script>
+
+<script>
+// wow helpers: animated bars, donut, radar, waffle
+window.luDur = 650;
+
+window.luYearBars = (el, rows, keys, opts) => {
+  opts = opts || {};
+  const prev = el.__prev || {};
+  el.replaceChildren();
+  const W = el.clientWidth || 320, H = opts.h || 280;
+  const m = { t: 22, r: 8, b: 26, l: 52 };
+  const mode = opts.mode || 'antal';
+  const data = rows.map((r) => {
+    const tot = d3.sum(keys, (k) => +r[k.key] || 0);
+    const o = { aar: +r.aar, _tot: tot, _raw: r };
+    keys.forEach((k) => { o[k.key] = mode === 'andel' ? (tot ? (+r[k.key] || 0) / tot * 100 : 0) : (+r[k.key] || 0); });
+    return o;
+  });
+  const st = d3.stack().keys(keys.map((k) => k.key))(data);
+  const x = d3.scaleBand().domain(data.map((d) => d.aar)).range([m.l, W - m.r]).padding(0.22);
+  const ymax = mode === 'andel' ? 100 : d3.max(data, (d) => d3.sum(keys, (k) => d[k.key])) * 1.08;
+  const y = d3.scaleLinear().domain([0, ymax]).nice().range([H - m.b, m.t]);
+  const fmt = mode === 'andel' ? (v) => Math.round(v) + ' %' : (v) => window.luFmt(Math.round(v));
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', opts.label || 'Søjlediagram');
+  const every = Math.ceil(data.length / Math.max(3, Math.floor((W - m.l - m.r) / 40)));
+  svg.append('g').attr('class', 'grid').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickSize(-(W - m.l - m.r)).tickFormat(''));
+  svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).tickValues(x.domain().filter((d, i) => i % every === 0)));
+  svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).ticks(4).tickFormat(fmt));
+  const sy = window.luS.year;
+  const hasSel = data.some((d) => d.aar === sy);
+  const tip = window.luTip(el);
+  const next = {};
+  st.forEach((layer, i) => {
+    const k = keys[i];
+    svg.append('g').selectAll('rect').data(layer).join('rect')
+      .attr('x', (d) => x(d.data.aar)).attr('width', x.bandwidth())
+      .attr('y', (d) => { const p = prev[k.key + d.data.aar]; return p ? y(p[1]) : y(0); })
+      .attr('height', (d) => { const p = prev[k.key + d.data.aar]; return p ? Math.max(0, y(p[0]) - y(p[1])) : 0; })
+      .attr('rx', 2)
+      .style('fill', (d) => d.data.aar === sy ? (k.hi || window.luC[k.color]) : window.luC[k.color])
+      .style('opacity', (d) => !hasSel || d.data.aar === sy ? 1 : 0.55).style('cursor', 'pointer')
+      .on('pointermove', (ev, d) => tip.show(x(d.data.aar) + x.bandwidth() / 2, y(d[1]), String(d.data.aar), keys.map((kk) => kk.label + ': ' + fmt(d.data[kk.key]))))
+      .on('pointerleave', () => tip.hide())
+      .on('click', (ev, d) => { if (d.data.aar >= 2015 && d.data.aar <= 2026) window.luPick(d.data.aar); })
+      .transition().duration(window.luDur).delay((d, j) => prev.__done ? 0 : j * 35).ease(d3.easeCubicOut)
+      .attr('y', (d) => y(d[1])).attr('height', (d) => Math.max(0, y(d[0]) - y(d[1])));
+    layer.forEach((d) => { next[k.key + d.data.aar] = [d[0], d[1]]; });
+  });
+  next.__done = true;
+  el.__prev = next;
+  const sel = data.find((d) => d.aar === sy);
+  if (sel) {
+    const top = d3.sum(keys, (k) => sel[k.key]);
+    const lbl = mode === 'andel' ? fmt(sel[keys[keys.length - 1].key]) : fmt(top);
+    svg.append('text').attr('x', x(sy) + x.bandwidth() / 2).attr('y', y(top) - 7).attr('text-anchor', 'middle')
+      .style('fill', '#222222').style('font-size', '13px').style('font-weight', '700').style('opacity', 0).text(lbl)
+      .transition().delay(window.luDur * 0.6).duration(250).style('opacity', 1);
+  }
+};
+
+window.luDonut = (el, items, center, sub) => {
+  const prev = el.__prev || {};
+  el.replaceChildren();
+  const W = el.clientWidth || 300;
+  const size = Math.min(220, W);
+  const wrap = document.createElement('div'); wrap.className = 'lu-donut-wrap'; el.appendChild(wrap);
+  const R = size / 2, r0 = R * 0.6;
+  const svg = d3.select(wrap).append('svg').attr('width', size).attr('height', size).attr('role', 'img')
+    .attr('aria-label', items.map((d) => d.name + ' ' + window.luFmt(d.value)).join(', '));
+  const g = svg.append('g').attr('transform', `translate(${R},${R})`);
+  const tot = d3.sum(items, (d) => d.value);
+  const pie = d3.pie().sort(null).value((d) => d.value).padAngle(0.012);
+  const arc = d3.arc().innerRadius(r0).outerRadius(R - 2).cornerRadius(3);
+  const arcs = pie(items);
+  const tip = window.luTip(el);
+  const next = {};
+  g.selectAll('path').data(arcs).join('path')
+    .style('fill', (d) => d.data.color)
+    .style('cursor', 'default')
+    .on('pointermove', (ev, d) => { const [px, py] = d3.pointer(ev, el); tip.show(px, py, d.data.name, [window.luFmt(d.data.value) + ' elever, ' + Math.round(d.data.value / tot * 100) + ' %']); })
+    .on('pointerleave', () => tip.hide())
+    .transition().duration(window.luDur).ease(d3.easeCubicOut)
+    .attrTween('d', (d) => {
+      const p = prev[d.data.name] || { startAngle: 0, endAngle: 0 };
+      const i = d3.interpolate({ startAngle: p.startAngle, endAngle: p.endAngle }, { startAngle: d.startAngle, endAngle: d.endAngle });
+      return (t) => arc(i(t));
+    });
+  arcs.forEach((d) => { next[d.data.name] = { startAngle: d.startAngle, endAngle: d.endAngle }; });
+  el.__prev = next;
+  const prevTot = el.__tot || 0;
+  el.__tot = tot;
+  const ct = g.append('text').attr('text-anchor', 'middle').attr('dy', '0.1em').style('font-size', Math.round(R * 0.32) + 'px').style('font-weight', '700').style('fill', '#222222').text(window.luFmt(prevTot));
+  ct.transition().duration(window.luDur).tween('text', () => { const i = d3.interpolateNumber(prevTot, tot); return (t) => { ct.text(window.luFmt(Math.round(i(t)))); }; });
+  g.append('text').attr('text-anchor', 'middle').attr('dy', '1.6em').style('font-size', '12px').style('fill', '#595959').text(sub || 'elever');
+  const ul = document.createElement('ul'); ul.className = 'lu-dleg'; wrap.appendChild(ul);
+  items.forEach((d) => {
+    const li = document.createElement('li');
+    const sw = document.createElement('i'); sw.className = 'lu-sw'; sw.style.background = d.color;
+    const nm = document.createElement('span'); nm.textContent = d.name;
+    const v = document.createElement('span');
+    const b = document.createElement('b'); b.textContent = (tot ? Math.round(d.value / tot * 100) : 0) + ' %';
+    v.append(b, ' ' + window.luFmt(d.value));
+    li.append(sw, nm, v); ul.appendChild(li);
+  });
+};
+
+window.luRadar = (el, axes, base, cur, maxes) => {
+  const prev = el.__prev;
+  el.replaceChildren();
+  const W = el.clientWidth || 320;
+  const H = Math.min(320, Math.max(260, W * 0.8));
+  const cx = W / 2, cy = H / 2 + 6, R = Math.min(W / 2 - (W < 420 ? 62 : 80), H / 2 - 34);
+  const n = axes.length;
+  const ang = (i) => -Math.PI / 2 + i * 2 * Math.PI / n;
+  const pt = (i, v) => [cx + Math.cos(ang(i)) * R * v, cy + Math.sin(ang(i)) * R * v];
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', H).attr('role', 'img').attr('aria-label', 'Spindelvæv over forløb, valgt år mod 2015');
+  [0.25, 0.5, 0.75, 1].forEach((f) => {
+    svg.append('polygon').attr('points', axes.map((a, i) => pt(i, f).join(',')).join(' '))
+      .style('fill', f === 1 ? '#F4F1EA' : 'none').style('stroke', '#D6D9DC');
+  });
+  axes.forEach((a, i) => {
+    const [x2, y2] = pt(i, 1);
+    svg.append('line').attr('x1', cx).attr('y1', cy).attr('x2', x2).attr('y2', y2).style('stroke', '#D6D9DC');
+    const [lx, ly] = pt(i, 1.14);
+    const c = Math.cos(ang(i));
+    const words = a.split(' ');
+    const lines = words.length > 2 ? [words[0], words.slice(1).join(' ')] : [a];
+    const tx = svg.append('text').attr('x', lx).attr('y', ly - (lines.length - 1) * 7)
+      .attr('text-anchor', Math.abs(c) < 0.2 ? 'middle' : (c > 0 ? 'start' : 'end'))
+      .style('font-size', '12px').style('fill', '#222222');
+    lines.forEach((ln, k) => tx.append('tspan').attr('x', lx).attr('dy', k ? '1.15em' : '0.35em').text(ln));
+  });
+  const norm = (vals) => axes.map((a, i) => maxes[i] ? Math.min(1, (vals[i] || 0) / maxes[i]) : 0);
+  const b = norm(base), c = norm(cur);
+  svg.append('polygon').attr('points', b.map((v, i) => pt(i, v).join(',')).join(' '))
+    .style('fill', 'none').style('stroke', window.luC[1]).attr('stroke-width', 2).attr('stroke-dasharray', '6 4');
+  const from = prev || axes.map(() => 0);
+  const poly = svg.append('polygon').style('fill', window.luC[2]).style('fill-opacity', 0.35).style('stroke', window.luC[2]).attr('stroke-width', 2.5)
+    .attr('points', from.map((v, i) => pt(i, v).join(',')).join(' '));
+  poly.transition().duration(window.luDur).ease(d3.easeCubicOut).attrTween('points', () => {
+    const it = d3.interpolateArray(from, c);
+    return (t) => it(t).map((v, i) => pt(i, v).join(',')).join(' ');
+  });
+  const tip = window.luTip(el);
+  c.forEach((v, i) => {
+    const [x, y] = pt(i, v);
+    svg.append('circle').attr('cx', pt(i, from[i])[0]).attr('cy', pt(i, from[i])[1]).attr('r', 5).style('fill', window.luC[2]).style('stroke', '#FFFFFF').attr('stroke-width', 2)
+      .on('pointermove', () => tip.show(x, y, axes[i], [window.luS.year + ': ' + window.luFmt(cur[i] || 0) + ' elever', '2015: ' + window.luFmt(base[i] || 0) + ' elever', Math.round(v * 100) + ' % af højeste år']))
+      .on('pointerleave', () => tip.hide())
+      .transition().duration(window.luDur).ease(d3.easeCubicOut).attr('cx', x).attr('cy', y);
+  });
+  el.__prev = c;
+};
+
+window.luWaffle = (el, pct) => {
+  const prevN = el.__prev || 0;
+  el.replaceChildren();
+  const W = Math.min(el.clientWidth || 260, 260);
+  const gap = 3, cell = (W - gap * 9) / 10;
+  const svg = d3.select(el).append('svg').attr('width', W).attr('height', W).attr('role', 'img').attr('aria-label', pct + ' ud af 100 er EUX-elever');
+  const n = Math.round(pct || 0);
+  svg.selectAll('rect').data(d3.range(100)).join('rect')
+    .attr('x', (i) => (i % 10) * (cell + gap)).attr('y', (i) => (9 - Math.floor(i / 10)) * (cell + gap))
+    .attr('width', cell).attr('height', cell).attr('rx', 2)
+    .style('fill', (i) => i < prevN ? '#4F5638' : '#E4E7DB')
+    .transition().duration(220).delay((i) => {
+      if ((i < n) === (i < prevN)) return 0;
+      return Math.abs(i - Math.min(n, prevN)) * 18;
+    })
+    .style('fill', (i) => i < n ? '#4F5638' : '#E4E7DB');
+  el.__prev = n;
+};
+</script>
+
+<script>
+const nfmt = (v) => window.luFmt(Math.round(v));
+const pctfmt = (v) => Math.round(v) + ' %';
+
+dash.draw('chart_elevtal', (el) => {
+  const s = dash.data('elevtal');
+  if (!window.luOk(el, s)) return;
+  const rows = s.data.map((d) => ({ aar: +d.aar, eksisterende: +d.elevtal_uden_nye_skoler, nye: window.luS.skoler === 'uden' ? 0 : +d.elevtal - +d.elevtal_uden_nye_skoler }));
+  window.luYearBars(el, rows, [
+    { key: 'eksisterende', label: 'De eksisterende skoler', color: 0, hi: '#4F5638' },
+    { key: 'nye', label: 'De to nye skoler', color: 3, hi: '#A08662' }
+  ], { label: 'Elevtal pr. år fra 2010 til 2026', h: 300 });
+});
+
+const luDonutItems = (rows) => window.luCats.map((c, i) => ({ name: c, value: rows[c] || 0, color: window.luC[i] }));
+
+dash.draw('donut_overblik', (el) => {
+  const s = dash.data('forloeb_aar');
+  if (!window.luOk(el, s)) return;
+  const r = s.data.find((d) => +d.aar === window.luS.year);
+  if (!r) { el.textContent = 'Ingen tal for ' + window.luS.year + '.'; return; }
+  window.luDonut(el, luDonutItems(r), null, 'elever i ' + window.luS.year);
+});
+
+dash.draw('waffle_eux', (el) => {
+  const s = dash.data('eux_andel');
+  if (!window.luOk(el, s)) return;
+  const r = s.data.find((d) => +d.aar === window.luS.year);
+  window.luWaffle(el, r ? r.andel_pct : 0);
+});
+
+dash.draw('waffle_txt', (el) => {
+  const s = dash.data('eux_andel');
+  if (s.status !== 'ok') { el.textContent = '—'; return; }
+  const y = window.luS.year;
+  const r = s.data.find((d) => +d.aar === y);
+  el.setAttribute('data-where', 'aar=' + y);
+  el.replaceChildren();
+  if (!r) { el.textContent = 'Ingen EUX-tal for ' + y + '.'; return; }
+  const b = document.createElement('b'); b.textContent = r.andel_pct + ' %';
+  el.append(b, ' valgte EUX i ' + y);
+});
+
+dash.draw('chart_radar', (el) => {
+  const s = dash.data('forloeb_aar');
+  if (!window.luOk(el, s)) return;
+  const cats = window.luCats;
+  const maxes = cats.map((c) => d3.max(s.data, (d) => +d[c] || 0));
+  const base = s.data.find((d) => +d.aar === 2015) || {};
+  const cur = s.data.find((d) => +d.aar === window.luS.year) || {};
+  window.luRadar(el, cats, cats.map((c) => +base[c] || 0), cats.map((c) => +cur[c] || 0), maxes);
+});
+
+dash.draw('chart_forloeb', (el) => {
+  const s = dash.data('forloeb_aar');
+  if (!window.luOk(el, s)) return;
+  window.luYearBars(el, s.data, window.luCats.map((c, i) => ({ key: c, label: c, color: i })), { mode: window.luS.forloeb_vis, label: 'Elever pr. forløb fra 2015 til 2026' });
+});
+
+dash.draw('chart_aaret', (el) => {
+  const s = dash.data('forloeb');
+  if (!window.luOk(el, s)) return;
+  const y = window.luS.year, t = window.luS.termin;
+  const items = window.luCats.map((c, i) => ({
+    name: c, color: window.luC[i],
+    value: d3.sum(s.data.filter((d) => +d.aar === y && d.kategori === c && (t === 'begge' || d.termin === t)), (d) => +d.elever)
+  }));
+  window.luDonut(el, items, null, t === 'begge' ? 'elever i ' + y : 'elever, ' + t.toLowerCase() + ' ' + y);
+});
+
+dash.draw('chart_eux', (el) => {
+  const s = dash.data('eux_andel');
+  if (!window.luOk(el, s)) return;
+  window.luBars(el, s.data, 'aar', 'andel_pct', 'EUX-andel', pctfmt);
+});
+
+dash.draw('chart_speciale', (el) => {
+  const s = dash.data('uddannede');
+  if (!window.luOk(el, s)) return;
+  const andel = window.luS.speciale_vis === 'andel';
+  window.luYearBars(el, s.data, [
+    { key: 'husdyr', label: 'Husdyr', color: 1 },
+    { key: 'planter', label: 'Planter', color: 0, hi: '#4F5638' }
+  ], { mode: andel ? 'andel' : 'antal', label: 'Uddannede pr. speciale fra 2012 til 2020' });
+});
+
+dash.draw('chart_soegning', (el) => {
+  const s = dash.data('soegning');
+  if (!window.luOk(el, s)) return;
+  window.luYearBars(el, s.data, [{ key: 'soegende_fra_9_og_10_klasse', label: 'Søgende fra 9./10. klasse', color: 0, hi: '#4F5638' }], { h: 230, label: 'Søgende fra 9. og 10. klasse fra 2013 til 2020' });
+});
+
+dash.draw('chart_praktik', (el) => {
+  const s = dash.data('praktiksteder');
+  if (!window.luOk(el, s)) return;
+  window.luDonut(el, s.data.map((d, i) => ({ name: d.speciale, value: +d.godkendte_praktiksteder, color: window.luC[i] })), null, 'praktiksteder');
+});
+</script>
+
+</div></body>
+</html>
