@@ -1,8 +1,8 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-12-07T09:53',
-  updatedNote: 'Nyt 4/12: Malin fra Nordiska Kök spørger til næste skridt, da de planlægger køkkener til levering i starten af februar. Adamson Byg meddeler, at deres mailadresse har været ude af drift siden 27/11, så mails sendt dertil skal videresendes til deres midlertidige adresse. Lyubomir går på barsel mandag 7/12, og overtagelsen er stadig uafklaret. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
+  updated: '2026-12-08T09:53',
+  updatedNote: 'Nyt 7/12: Anders har skrevet til Bashar hos Nordpil og bedt om et opkald om overtagelsen under barslen og om overslaget fra Murer Martin. Melanie har fået tre anbefalinger på advokater med erfaring i entrepriseret og rådgiveransvar. Overslaget fra Murer Martin er endnu ikke kommet, så kontrakt i uge 50 er presset. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
   frame: 1700000,
 
   tasks: [
@@ -31,10 +31,11 @@ window.SAG = {
   ],
 
   actions: [
-    {id:'A23',t:'Aftal med Nordpil, hvem der overtager sagen under Lyubomirs barsel',s:'Lyubomir holder barsel 7/12 2026 til 12/2 2027, midt i kontrakt og byggestart. Spurgt på mail 3/12, endnu ikke besvaret. Barslen starter mandag 7/12, så afklar det med Nordpil (Bashar eller Kim) hurtigst muligt',who:'Anders og Melanie',status:'Åben',due:'2026-12-07'},
+    {id:'A23',t:'Aftal med Nordpil, hvem der overtager sagen under Lyubomirs barsel',s:'Lyubomir holder barsel 7/12 2026 til 12/2 2027, midt i kontrakt og byggestart. Spurgt på mail 3/12. Anders ringede og skrev til Bashar 7/12 og bad om et opkald 7/12 eller 8/12. Afventer svar',who:'Anders og Melanie',status:'Åben',due:'2026-12-08'},
     {id:'A25',t:'Bed Nordpil om MUFF Bygs tilbud og tilbudsliste',s:'Mailen om økonomien og overtagelse blev sendt 3/12. Ønsket om MUFF Bygs tilbudsliste er endnu ikke sendt',who:'Anders og Melanie',status:'Åben',due:'2026-12-04'},
+    {id:'A29',t:'Tag stilling til juridisk sparring om rådgivningen',s:'Melanie fik 7/12 tre anbefalinger via Gjensidiges koncernjuridiske afdeling: Casper Kowalczyk (Mazanti-Andersen), Kristian Svith (Grosen & Svith) og Mikael Delin (Aumento). Alle har erfaring med entrepriseret',who:'Anders og Melanie',status:'Åben',due:'2026-12-11'},
     {id:'A28',t:'Giv Nordiska Kök en status på køkkenet',s:'Malin spurgte 4/12 til næste skridt. De planlægger køkkener til levering i starten af februar og vil gerne have besked før jul',who:'Anders og Melanie',status:'Åben',due:'2026-12-11'},
-    {id:'A27',t:'Murer Martin: overslagspris på projektet',s:'Kender projektet og rammen på 1,7 mio. kr. inkl. moms. Lyubomir 4/12: afvent overslaget før der presses på prisen; ligger det tæt på rammen, ses der på besparelser og på at få køkkenet med',who:'Nordpil og Murer Martin',status:'Afventer andre',due:'2026-12-07'},
+    {id:'A27',t:'Murer Martin: overslagspris på projektet',s:'Kender projektet og rammen på 1,7 mio. kr. inkl. moms. Lyubomir 4/12: afvent overslaget før der presses på prisen; ligger det tæt på rammen, ses der på besparelser og på at få køkkenet med. Endnu ikke modtaget 8/12; Anders har bedt Bashar om en status',who:'Nordpil og Murer Martin',status:'Afventer andre',due:'2026-12-11'},
     {id:'A26',t:'Tag stilling til VIP Byg som ny bydende',s:'Afklaret 2/12: VIP Byg kan ikke udføre projektet og har henvist til deres murermester',who:'Anders og Melanie',status:'Afsluttet',due:'2026-12-07'},
     {id:'A24',t:'MUFF Byg: tilbud og tilbudsliste skal videresendes',s:'Lyubomir fortalte 1/12, at MUFF Bygs tilbud er kommet, og at den samlede pris ligger højt. I har brug for tilbudslisten for at sammenligne posterne',who:'Nordpil',status:'Afventer andre',due:'2026-12-04'},
     {id:'A22',t:'Giv Lyubomir jeres syn på Adamsons tilbud',s:'Givet i telefonsamtalen med Lyubomir 1/12',who:'Anders og Melanie',status:'Afsluttet',due:'2026-11-30'},
@@ -77,6 +78,8 @@ window.SAG = {
   ],
 
   log: [
+    {d:'2026-12-07',who:'Melanie',txt:'Har fået tre anbefalinger på advokater med erfaring i entrepriseret og rådgiveransvar via Gjensidiges koncernjuridiske afdeling, til brug hvis der bliver behov for juridisk sparring om rådgivningen.',vis:true},
+    {d:'2026-12-07',who:'Anders',txt:'Ringede til Bashar uden at komme igennem og skrev derefter: ønsker afklaring på, hvem der overtager under Lyubomirs barsel, og hvad der kan forventes med overslaget fra Murer Martin. Bad om et opkald 7/12 eller 8/12.',vis:true},
     {d:'2026-12-04',who:'Malin, Nordiska Kök',txt:'Spørger til status og næste skridt for køkkenet. De planlægger køkkener til levering i starten af februar og tilbyder at gennemgå projektet igen.',vis:true},
     {d:'2026-12-04',who:'Adamson Byg (Cihan)',txt:'Deres mailadresse kontakt@adamsonbyg.dk har været ude af drift siden 27/11. Mails sendt dertil siden da bør videresendes til deres midlertidige adresse, eller de kan ringes op.',vis:true},
     {d:'2026-12-04',who:'Lyubomir, Nordpil',txt:'Murer Martin kender rammen på 1,7 mio. kr. inkl. moms. Nordpil afventer hans overslag; ligger det tæt på rammen, ses der på besparelser og på, om køkkenet kan komme med. Lyubomir vil ikke presse prisen nu.',vis:true},
@@ -148,6 +151,9 @@ window.SAG = {
   ],
 
   feed: [
+    {d:'2026-12-08',who:'Claude',txt:'Ny aktion: juridisk sparring. Frist for Murer Martins overslag flyttet til 11/12.'},
+    {d:'2026-12-07',who:'Melanie',txt:'Tre advokatanbefalinger med erfaring i entrepriseret modtaget.'},
+    {d:'2026-12-07',who:'Anders',txt:'Skrev til Bashar om overtagelsen under barslen og Martins overslag.'},
     {d:'2026-12-05',who:'Claude',txt:'Ny aktion: giv Nordiska Kök en status. Fristen for overtagelse under barslen flyttet til 7/12.'},
     {d:'2026-12-04',who:'Nordiska Kök',txt:'Malin spørger til næste skridt. Levering muligt i starten af februar.'},
     {d:'2026-12-04',who:'Adamson Byg',txt:'Mailadressen har været nede siden 27/11. Midlertidig adresse i brug.'},
