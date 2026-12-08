@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Hvad Claude kunne finde frem på nettet på 5 min</title>
+<link rel="icon" href="/favicon.svg">
+<script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
+<script defer src="/_vercel/insights/script.js"></script>
+<style>body{margin:0;background:#fff}
+
+#dash-root { --dash-gutter: 0; }
+.lu { --o:#7C865A; --od:#4F5638; --li:#A3C858; --wh:#A08662; --cr:#F4F1EA; --pa:#FFFFFF; --ink:#222222; --mu:#595959; --ru:#D6D9DC;
+  background: var(--pa); color: var(--ink); font-family: Arial, 'Helvetica Neue', Helvetica, sans-serif; display: flex; flex-direction: column; padding-bottom: 40px; }
+.lu-hero { background: var(--o); padding: 36px 32px 28px; display: flex; flex-direction: column; gap: 10px; }
+.lu-eyebrow { margin: 0 0 6px; color: var(--pa); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+.lu-eyebrow span { color: var(--li); }
+.lu-strip { align-self: flex-start; margin: 0; background: var(--pa); color: var(--ink); font-weight: 700; text-transform: uppercase; font-size: clamp(20px, 5.2vw, 44px); line-height: 1.15; padding: 2px 14px 0; }
+.lu-strip.lu-off { margin-left: clamp(16px, 6vw, 72px); }
+.lu-take { color: var(--pa); font-size: 17px; line-height: 1.5; margin: 12px 0 0; max-width: 64ch; }
+.lu-take b { color: var(--pa); background: var(--od); padding: 0 6px; font-variant-numeric: tabular-nums; }
+
+/* control bar: tabs + year slider */
+.lu-bar { position: sticky; top: 0; z-index: 5; background: var(--od); color: var(--pa); padding: 12px 32px; display: flex; flex-wrap: wrap; align-items: center; gap: 12px 28px; }
+.lu-tabs { display: flex; flex-wrap: wrap; gap: 4px; }
+.lu-tab { appearance: none; border: 0; background: transparent; color: var(--pa); font: 700 13px Arial, sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 9px 12px; cursor: pointer; border-bottom: 3px solid transparent; }
+.lu-tab[aria-selected="true"] { border-bottom-color: var(--li); color: var(--li); }
+.lu-tab:focus-visible, .lu-seg button:focus-visible, .lu-play:focus-visible, .lu-range:focus-visible { outline: 2px solid var(--li); outline-offset: 2px; }
+.lu-year { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 260px; }
+.lu-year[hidden] { display: none; }
+.lu-year-num { font-weight: 700; font-size: 28px; font-variant-numeric: tabular-nums; min-width: 2.6em; color: var(--pa); }
+.lu-range { flex: 1; accent-color: var(--li); min-width: 120px; }
+.lu-play { appearance: none; border: 2px solid var(--li); background: transparent; color: var(--li); font: 700 12px Arial, sans-serif; text-transform: uppercase; letter-spacing: .1em; padding: 7px 12px; cursor: pointer; }
+.lu-play[aria-pressed="true"] { background: var(--li); color: var(--ink); }
+
+.lu-view { display: flex; flex-direction: column; gap: 28px; padding: 28px 32px 0; }
+.lu-view[hidden] { display: none; }
+.lu-view-intro { margin: 0; font-size: 16px; color: var(--mu); max-width: 70ch; line-height: 1.5; }
+.lu-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; }
+.lu-card { background: var(--cr); padding: 20px; display: flex; flex-direction: column; gap: 6px; min-width: 0; border-top: 4px solid var(--o); }
+.lu-card-label { font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: var(--od); font-weight: 700; margin: 0; }
+.lu-card-value { font-weight: 700; font-size: 34px; color: var(--ink); font-variant-numeric: tabular-nums; margin: 0; line-height: 1.1; }
+.lu-card-note { font-size: 13px; color: var(--mu); margin: 0; }
+.lu-card-note b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.lu-up { color: #3F6B2A; } .lu-down { color: #9A4A1F; }
+.lu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(330px, 1fr)); gap: 24px; }
+.lu-panel { background: var(--pa); border: 1px solid var(--ru); border-top: 4px solid var(--o); padding: 20px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.lu-panel-wide { grid-column: 1 / -1; }
+.lu-grid-2 { grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+.lu-panel-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.lu-panel h2 { font-size: 20px; font-weight: 400; text-transform: uppercase; letter-spacing: .02em; margin: 0; color: var(--ink); }
+.lu-panel p { margin: 0; font-size: 15px; color: var(--mu); line-height: 1.45; }
+.lu-seg { display: inline-flex; border: 1px solid var(--o); }
+.lu-seg button { appearance: none; border: 0; background: var(--pa); color: var(--od); font: 700 11px Arial, sans-serif; letter-spacing: .08em; text-transform: uppercase; padding: 7px 10px; cursor: pointer; }
+.lu-seg button + button { border-left: 1px solid var(--o); }
+.lu-seg button[aria-pressed="true"] { background: var(--o); color: var(--pa); }
+.lu-chart { position: relative; min-height: 260px; width: 100%; }
+.lu-chart-sm { min-height: 200px; }
+.lu-chart svg { display: block; overflow: visible; }
+.lu-chart .tick text { fill: var(--mu); font-size: 12px; font-family: Arial, sans-serif; }
+.lu-chart .domain, .lu-chart .tick line { stroke: var(--ru); }
+.lu-chart .grid line { stroke: #EBEDE6; }
+.lu-chart .grid .domain { display: none; }
+.lu-legend { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; color: var(--mu); margin: 0; }
+.lu-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.lu-sw { width: 12px; height: 12px; display: inline-block; }
+.lu-sw-dash { width: 16px; height: 0; border-top: 3px dashed; }
+.lu-tip { position: absolute; pointer-events: none; background: var(--pa); border: 1px solid var(--ru); box-shadow: 0 4px 14px rgba(0,0,0,.12); padding: 6px 10px; font-size: 12px; white-space: nowrap; z-index: 3; color: var(--ink); }
+.lu-tip-muted { color: var(--mu); }
+.lu-err { color: #B3261E; font-size: 13px; }
+.lu-note { font-size: 13px; color: var(--mu); }
+.lu-sel { font-size: 15px; color: var(--ink); margin: 0; }
+.lu-sel b { font-variant-numeric: tabular-nums; }
+.lu-donut-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; }
+.lu-dleg { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 150px; }
+.lu-dleg li { display: grid; grid-template-columns: 12px 1fr auto; gap: 8px; align-items: center; font-size: 13px; color: var(--ink); }
+.lu-dleg li span:last-child { font-variant-numeric: tabular-nums; color: var(--mu); }
+.lu-dleg li b { font-variant-numeric: tabular-nums; color: var(--ink); }
+.lu-big { font-size: 15px; color: var(--ink); margin: 0; }
+.lu-big b { font-size: 26px; font-variant-numeric: tabular-nums; color: var(--od); }
+.lu-gap { background: var(--cr); padding: 20px; }
+.lu-gap h2 { font-size: 20px; font-weight: 400; text-transform: uppercase; margin: 0 0 10px; }
+.lu-gap ul { margin: 0; padding-left: 1.2em; line-height: 1.6; }
+.lu details { padding: 0 32px; }
+.lu details summary { cursor: pointer; font-weight: 700; text-transform: uppercase; font-size: 13px; letter-spacing: .1em; color: var(--od); padding-top: 24px; }
+.lu details ul { line-height: 1.6; color: var(--mu); }
+@media (max-width: 560px) { .lu-hero, .lu-bar, .lu-view, .lu details { padding-left: 16px; padding-right: 16px; } }
+@media print { .lu-bar { position: static; } .lu-play, .lu-range { display: none; } .lu-view { break-before: page; } }
+
+.lu-v{display:inline-block;background:var(--li);color:var(--ink);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:4px 10px;margin-top:6px}
+.lu-time{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.lu-ev{background:var(--cr);padding:18px 20px;border-left:4px solid var(--o);display:flex;flex-direction:column;gap:6px}
+.lu-panel .lu-ev-when{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--od);font-weight:700;margin:0}
+.lu-panel .lu-ev-big{font-size:30px;font-weight:700;margin:0;font-variant-numeric:tabular-nums}
+.lu-panel .lu-ev p{margin:0;font-size:14px;color:var(--mu);line-height:1.45}
+.lu-src{font-size:13px;color:var(--mu);line-height:1.6;padding-left:1.2em;margin:0}
+.lu-src a{color:var(--od)}
+.lu-wrap{display:flex;flex-direction:column;gap:28px;padding:28px 32px 0}
+.lu-chart svg text{font-family:Arial,sans-serif}
+@media (max-width:560px){.lu-wrap{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<div class="lu">
+<header class="lu-hero">
+<p class="lu-eyebrow">Hvad Claude kunne finde frem <span>på nettet på 5 min</span></p>
+<h1 class="lu-strip">Landbrugsuddannelsen</h1>
+<p class="lu-strip lu-off">i offentlige tal</p>
+<span class="lu-v">Version 0.1</span>
+<p class="lu-take">Første udkast, bygget før Danske Landbrugsskoler sendte deres egne tal. Alt her er fundet i offentlige kilder: ministeriets statistik, et folketingssvar og pressemeddelelser gengivet i LandbrugsAvisen.</p>
+</header>
+
+<main class="lu-wrap">
+<div class="lu-kpis">
+<div class="lu-card"><p class="lu-card-label">Startede i januar 2024</p><p class="lu-card-value">829</p><p class="lu-card-note"><b>+7 %</b> på et år, femte år i træk med vækst</p></div>
+<div class="lu-card"><p class="lu-card-label">Valgte EUX, august 2023</p><p class="lu-card-value">35 %</p><p class="lu-card-note">af de nye elever på grundforløbet</p></div>
+<div class="lu-card"><p class="lu-card-label">Faglærte landmænd 2020</p><p class="lu-card-value">849</p><p class="lu-card-note">fuldførte landbrugsuddannelser</p></div>
+<div class="lu-card"><p class="lu-card-label">Søgte EUD efter 9./10. kl.</p><p class="lu-card-value">19 %</p><p class="lu-card-note">af ansøgerne i 2026, alle erhvervsuddannelser</p></div>
+</div>
+
+<div class="lu-grid">
+<section class="lu-panel lu-panel-wide">
+<h2>Faglærte landmænd hvert år</h2>
+<p>Fuldførte landbrugsuddannelser 2011 til 2020. Nyere tal har vi ikke fundet i en færdig tabel.</p>
+<div class="lu-chart" id="c-fuld"></div>
+</section>
+
+<section class="lu-panel lu-panel-wide">
+<h2>Optaget, som det er fortalt i pressen</h2>
+<p>Der findes ingen samlet offentlig tidsserie for optaget. Her er de nedslag, Danske Landbrugsskoler selv har meldt ud.</p>
+<div class="lu-time">
+<div class="lu-ev"><p class="lu-ev-when">2015 til 2016</p><p class="lu-ev-big">1.472 → 1.679</p><p>elever på skolerne i alt</p></div>
+<div class="lu-ev"><p class="lu-ev-when">Forår 2022</p><p class="lu-ev-big">673</p><p>startede på grundforløb 2, 11,2 % flere end året før</p></div>
+<div class="lu-ev"><p class="lu-ev-when">August 2023</p><p class="lu-ev-big">747</p><p>nye elever, 15 % flere. 35 % valgte EUX. 1.620 elever i alt</p></div>
+<div class="lu-ev"><p class="lu-ev-when">Januar 2024</p><p class="lu-ev-big">829</p><p>startede, 7 % flere. 24 % flere end tre år før. Ca. 80 % kom direkte fra 9. eller 10. klasse</p></div>
+</div>
+</section>
+
+<section class="lu-panel">
+<h2>Søgningen til erhvervsuddannelser</h2>
+<p>Førsteprioritetsansøgninger fra 9. og 10. klasse til alle erhvervsuddannelser, ikke kun landbrug.</p>
+<div class="lu-chart lu-chart-sm" id="c-soeg"></div>
+</section>
+
+<section class="lu-panel">
+<h2>Lederuddannelserne, 2018</h2>
+<p>Elever under uddannelse. Det seneste tal, vi kunne finde.</p>
+<div class="lu-chart lu-chart-sm" id="c-leder"></div>
+</section>
+</div>
+
+<section class="lu-gap">
+<h2>Det kunne nettet ikke give os</h2>
+<ul>
+<li>En samlet tidsserie for optaget på landbrugsskolerne. Kun enkelte år i pressen.</li>
+<li>Tal fordelt på forløb, EUX år for år, praktikaftaler og specialer.</li>
+<li>Kilderne bruger forskellige opgørelser, så tallene kan ikke lægges sammen eller sammenlignes direkte.</li>
+<li>Ministeriets database rummer mere, men kræver manuelt arbejde at trække ud.</li>
+</ul>
+</section>
+
+<section>
+<h2 style="font-size:20px;font-weight:400;text-transform:uppercase;margin:0 0 8px">Kilder</h2>
+<ul class="lu-src">
+<li>Fuldførte landbrugsuddannelser 2011-2020: <a href="https://ft.dk/samling/20201/almdel/buu/spm/411/svar/1801803/2432908.pdf">Børne- og Undervisningsministeriet, svar på BUU spm. 411</a></li>
+<li>Søgning 2022-2025: <a href="https://ft.dk/samling/20241/almdel/BUU/bilag/125/2998141.pdf">Faktaark om ansøgninger til ungdomsuddannelser 2025</a>. Andelen i 2026: <a href="https://www.altinget.dk/uddannelse/artikel/store-kommunale-forskelle-paa-uddannelsesvalg-foraeldrebaggrund-slaar-igennem-vurderer-eksperter">Altinget</a></li>
+<li>2015-2016: <a href="https://landbrugsavisen.dk/flere-unge-vil-arbejde-i-landbruget-100638">LandbrugsAvisen</a>. Forår 2022: <a href="https://landbrugsavisen.dk/flere-unge-stroemmer-til-landbrugsskolerne-187556">LandbrugsAvisen, 30. januar 2022</a></li>
+<li>August 2023: <a href="https://landbrugsavisen.dk/formand-har-svaert-ved-at-faa-armene-ned-for-tredje-aar-stiger-optaget-paa-danske-landbrugsskoler-208144">LandbrugsAvisen, 22. august 2023</a>. Januar 2024: <a href="https://landbrugsavisen.dk/nye-tal-fortaeller-om-stor-soegning-til-landbrugsskolerne-214727">LandbrugsAvisen, 5. februar 2024</a></li>
+<li>Lederuddannelser: <a href="https://landbrugsavisen.dk/landbrugsskoler-raaber-op-omkring-manglende-ledere-er-hele-landbrugets-problem-127092">LandbrugsAvisen, 1. juni 2018</a></li>
+</ul>
+</section>
+</main>
+</div>
+
+<script>
+(function () {
+  var fmt = function (n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.'); };
+  var NS = 'http://www.w3.org/2000/svg';
+  function el(t, a, p) { var e = document.createElementNS(NS, t); for (var k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+  function bars(id, data, opts) {
+    var box = document.getElementById(id); if (!box) return;
+    box.innerHTML = '';
+    var W = box.clientWidth || 320, H = opts.h || 260, m = { t: 26, r: 8, b: 30, l: 8 };
+    var max = Math.max.apply(null, data.map(function (d) { return d[1]; })) * 1.1;
+    var svg = el('svg', { width: W, height: H, viewBox: '0 0 ' + W + ' ' + H, role: 'img', 'aria-label': opts.label }, box);
+    var n = data.length, gap = Math.max(4, (W - m.l - m.r) * 0.04), bw = ((W - m.l - m.r) - gap * (n - 1)) / n;
+    el('line', { x1: m.l, x2: W - m.r, y1: H - m.b, y2: H - m.b, stroke: '#D6D9DC' }, svg);
+    data.forEach(function (d, i) {
+      var h = (H - m.t - m.b) * d[1] / max, x = m.l + i * (bw + gap), y = H - m.b - h;
+      var hi = opts.hi && opts.hi(d, i);
+      var r = el('rect', { x: x, y: H - m.b, width: bw, height: 0, rx: 3, fill: hi ? '#4F5638' : (opts.color || '#7C865A') }, svg);
+      r.style.transition = 'y .7s cubic-bezier(.2,.8,.2,1) ' + (i * 0.05) + 's, height .7s cubic-bezier(.2,.8,.2,1) ' + (i * 0.05) + 's';
+      requestAnimationFrame(function () { requestAnimationFrame(function () { r.setAttribute('y', y); r.setAttribute('height', h); }); });
+      var showVal = opts.allValues || hi || bw > 40;
+      if (showVal) { var tv = el('text', { x: x + bw / 2, y: y - 7, 'text-anchor': 'middle', 'font-size': W < 420 ? 11 : 13, 'font-weight': 700, fill: '#222' }, svg); tv.textContent = fmt(d[1]); }
+      var lbl = String(d[0]); if (W < 420 && opts.short) lbl = "'" + lbl.slice(2);
+      var tl = el('text', { x: x + bw / 2, y: H - m.b + 20, 'text-anchor': 'middle', 'font-size': 12, fill: '#595959' }, svg); tl.textContent = lbl;
+    });
+  }
+  function draw() {
+    bars('c-fuld', [[2011,763],[2012,796],[2013,854],[2014,896],[2015,848],[2016,1057],[2017,1029],[2018,1071],[2019,908],[2020,849]], { label: 'Fuldførte landbrugsuddannelser 2011 til 2020', short: true, h: 280, hi: function (d) { return d[0] === 2018; } });
+    bars('c-soeg', [[2022,13287],[2023,12338],[2024,12787],[2025,12729]], { label: 'Ansøgninger til erhvervsuddannelser 2022 til 2025', h: 220, allValues: true, color: '#A08662' });
+    bars('c-leder', [['Produktionsledere',179],['Agrarøkonomer',96]], { label: 'Elever på lederuddannelserne i 2018', h: 220, allValues: true, color: '#7C865A' });
+  }
+  draw();
+  var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(draw, 200); });
+})();
+</script>
+</body>
+</html>
