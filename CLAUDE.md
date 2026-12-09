@@ -32,7 +32,7 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 | `/projects/sosterstjerner/` | Forklaringsside om Søsterstjerner | en | Work-kortet linker hertil, og siden linker videre til spillet. Pigerne nævnes uden navne. Screenshots i `img/` |
 | `/sitefellow/` | Software-idé til håndværkere | en | Egen stil |
 | `/coffeebuddies/` | Kaffe-rating-app | en | Egen Supabase-instans, egen stil |
-| `/eagles/` | Dragør Eagles' check-in (tirsdag 20:00) | en | Holdets egen side. Tabeller `hoops_*`, SQL i `eagles/setup.sql` |
+| `/eagles/` | Dragør Eagles' check-in (tirsdag 20:00) | en | Holdets egen side. Tabeller `hoops_*`, SQL i `eagles/setup.sql`. Enkelte tirsdage med andet tidspunkt eller arrangement lægges i `SPECIAL` i scriptet: giver banner, starttid og nedtælling og skjuler sig selv bagefter |
 | `/talons/` | Offentlig demo-klon af Eagles | en | Det er den, Work linker til. Tabeller `talons_*` |
 | `/selskabet/` | Forsikringsspil i 80'erne, en gave til Melanie | da | Egen stil i tre epoker. Må ikke linkes fra andre sider. `noindex`. Logik i `engine.js`, tekster i `content.js`, skærme i `ui.js`. Gemmer kun i localStorage |
 | `/blindet/` | RTSM-spil om et klinisk studie i et moderne system, til kolleger i Clinical Supplies | en | Søster til Selskabet, egen stil med lys og mørk tilstand. Alt, spilleren ser, er på engelsk. Må ikke linkes fra andre sider. `noindex`. Logik i `engine.js` (kan køres i Node), begrebskort i `content.js`, skærme i `ui.js`. Gemmer kun i localStorage |

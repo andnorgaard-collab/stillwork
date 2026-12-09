@@ -206,6 +206,13 @@
   .hurtbox .me-row { margin-top: 10px; }
   .hurtbox .status { font-family: var(--narrow); font-weight: 700; margin-bottom: 8px; }
   .hurtbox label.l { font-family: var(--narrow); font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; width: 100%; }
+  /* Special runs: one-off time change or event, see SPECIAL in the script */
+  .heads-up { position: relative; margin-top: 30px; background: var(--gold); color: var(--black); border: 4px solid var(--black); box-shadow: 10px 10px 0 var(--black), 10px 10px 0 4px var(--red); padding: 20px 20px 22px; transform: rotate(-.6deg); }
+  .heads-up .kicker { color: var(--black); }
+  .heads-up h2 { font-family: var(--display); font-size: clamp(22px, 6vw, 34px); line-height: 1.05; color: var(--purple); text-transform: uppercase; }
+  .heads-up h2 s { color: var(--red); text-decoration-thickness: 4px; }
+  .heads-up p { margin-top: 10px; font-family: var(--narrow); font-weight: 700; font-size: 17px; line-height: 1.35; }
+  .heads-up .beer { position: absolute; right: -10px; top: -18px; font-size: 40px; transform: rotate(14deg); }
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -245,6 +252,7 @@
     <div class="tagline"><span class="sticker">Tuesdays · 20:00</span><span class="sticker">Check in or check out</span><span class="sticker">No ghosts</span></div>
   </header>
 
+  <div id="special"></div>
   <div id="notice"></div>
 
   <section class="panel stripes" aria-labelledby="next-h">
@@ -327,6 +335,17 @@
   const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
   const pretty = (s, opts = { weekday: 'short', day: 'numeric', month: 'short' }) => parse(s).toLocaleDateString('en-GB', opts);
 
+  // One-off changes to a single Tuesday: earlier start, an outing afterwards. Add an entry, remove it when it's past (it hides itself anyway).
+  const SPECIAL = {
+    '2026-12-15': {
+      time: '19:30',
+      kicker: 'Heads up · Christmas run',
+      title: 'Tip-off <s>20:00</s> 19:30',
+      text: 'We start half an hour early on Tuesday 15 Dec. After the run we head out for a Christmas beer at a bar. Bring your thirst and a jacket. 🎄'
+    }
+  };
+  const timeFor = (date) => (SPECIAL[date] && SPECIAL[date].time) || '20:00';
+
   // Tuesday 20:00 is game time; the current game stays "next" until 22:00 that evening.
   function nextGame(now = new Date()) {
     const d = new Date(now); d.setHours(0, 0, 0, 0);
@@ -346,6 +365,10 @@
   let sb = null, players = [], checkins = [], injuries = [], meId = null, hurtForm = false;
   try { meId = localStorage.getItem(ME_KEY); } catch (e) {}
   const GAME = nextGame();
+  { // the heads-up shows straight away, even if the database is slow or down
+    const sp = SPECIAL[GAME];
+    if (sp) document.getElementById('special').innerHTML = `<section class="heads-up" aria-labelledby="sp-h"><span class="beer" aria-hidden="true">🍻</span><div class="kicker">${esc(sp.kicker)}</div><h2 id="sp-h">${sp.title}</h2><p>${esc(sp.text)}</p></section>`;
+  }
 
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800); }
 
@@ -373,7 +396,7 @@
   const statusFor = (pid, date) => (checkins.find(c => c.player_id === pid && c.game_date === date) || {}).status;
 
   function render() {
-    $('#gameDate').innerHTML = `${esc(pretty(GAME, { weekday: 'long' }))}<br><span>${esc(pretty(GAME, { day: 'numeric', month: 'short' }))} · 20:00</span>`;
+    $('#gameDate').innerHTML = `${esc(pretty(GAME, { weekday: 'long' }))}<br><span>${esc(pretty(GAME, { day: 'numeric', month: 'short' }))} · ${timeFor(GAME)}</span>`;
     const ins = players.filter(p => statusFor(p.id, GAME) === 'in');
     $('#countIn').textContent = ins.length;
     const v = $('#verdict');
@@ -526,7 +549,8 @@
   function tick() {
     const el = $('#countdown'); if (!el) return;
     const [y, m, d] = GAME.split('-').map(Number);
-    const tip = new Date(y, m - 1, d, 20, 0, 0), ms = tip - new Date();
+    const [th, tm] = timeFor(GAME).split(':').map(Number);
+    const tip = new Date(y, m - 1, d, th, tm, 0), ms = tip - new Date();
     if (ms <= 0) { el.className = 'countdown live'; el.innerHTML = 'Game time! 🏀<small>Get to the court</small>'; return; }
     const sec = Math.floor(ms / 1000), dd = Math.floor(sec / 86400), hh = Math.floor(sec % 86400 / 3600), mm = Math.floor(sec % 3600 / 60), ss = sec % 60;
     const pad = n => String(n).padStart(2, '0');
