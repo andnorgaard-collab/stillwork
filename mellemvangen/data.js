@@ -1,7 +1,7 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-12-10T09:52',
+  updated: '2026-12-11T09:52',
   updatedNote: 'Nyt 9/12 og 10/12: Samtalen med advokat Casper Kowalczyk er fastlagt fredag 11/12 kl. 9 på Teams, og hans aftalebrev er modtaget. Melanie har sendt ham rådgiveraftalen, mailkorrespondancen med Nordpil og de to fakturaer og bedt om, at den indledende vurdering højst tager to timer. Advokatudgiften er tilføjet under Uden for rammen. Fra Bashar og Murer Martin er der stadig intet nyt. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
   frame: 1700000,
 
