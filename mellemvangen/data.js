@@ -1,8 +1,8 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-12-11T09:52',
-  updatedNote: 'Nyt 9/12 og 10/12: Samtalen med advokat Casper Kowalczyk er fastlagt fredag 11/12 kl. 9 på Teams, og hans aftalebrev er modtaget. Melanie har sendt ham rådgiveraftalen, mailkorrespondancen med Nordpil og de to fakturaer og bedt om, at den indledende vurdering højst tager to timer. Advokatudgiften er tilføjet under Uden for rammen. Fra Bashar og Murer Martin er der stadig intet nyt. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
+  updated: '2026-12-11T10:40',
+  updatedNote: 'Nyt 11/12: Samtalen med advokat Casper Kowalczyk er holdt. Han har sendt en voldgiftskendelse om rådgiverens ansvar for budgetoverskridelser (pkt. 6.1). Nordpil har lovet Anders et løsningsforslag senest mandag 14/12, og I taler med Casper mandag eftermiddag eller tirsdag formiddag, hvorefter han skriver udkast til brev til Nordpil. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
   frame: 1700000,
 
   tasks: [
@@ -33,7 +33,9 @@ window.SAG = {
   actions: [
     {id:'A23',t:'Aftal med Nordpil, hvem der overtager sagen under Lyubomirs barsel',s:'Lyubomir holder barsel 7/12 2026 til 12/2 2027, midt i kontrakt og byggestart. Spurgt på mail 3/12. Anders ringede og skrev til Bashar 7/12 og bad om et opkald 7/12 eller 8/12. Intet svar pr. 10/12',who:'Anders og Melanie',status:'Åben',due:'2026-12-08'},
     {id:'A25',t:'Bed Nordpil om MUFF Bygs tilbud og tilbudsliste',s:'Mailen om økonomien og overtagelse blev sendt 3/12. Ønsket om MUFF Bygs tilbudsliste er endnu ikke sendt',who:'Anders og Melanie',status:'Åben',due:'2026-12-04'},
-    {id:'A30',t:'Samtale med advokat Casper Kowalczyk fredag 11/12 kl. 9 (Teams)',s:'Indledende vurdering af grundlaget for at reklamere over rådgivningen og kræve honorar tilbage. Rådgiveraftale, mails og fakturaer sendt 10/12. Afklar også aftalebrevet og brug af retshjælpsdækningen hos Gjensidige',who:'Anders og Melanie',status:'Åben',due:'2026-12-11'},
+    {id:'A32',t:'Tal med Casper Kowalczyk mandag eftermiddag eller tirsdag formiddag',s:'Status på Nordpils løsningsforslag. Derefter skriver Casper udkast til brev til Nordpil',who:'Anders og Melanie',status:'Åben',due:'2026-12-15'},
+    {id:'A31',t:'Nordpil: forslag til en løsning',s:'Nordpil har lovet Anders at vende tilbage med et forslag til en løsning senest mandag 14/12',who:'Nordpil',status:'Afventer andre',due:'2026-12-14'},
+    {id:'A30',t:'Samtale med advokat Casper Kowalczyk fredag 11/12 kl. 9 (Teams)',s:'Holdt 11/12. Casper har sendt en voldgiftskendelse om rådgiverens ansvar for budgetoverskridelser',who:'Anders og Melanie',status:'Afsluttet',due:'2026-12-11'},
     {id:'A29',t:'Aftal tidspunkt for samtale med advokat Casper Kowalczyk',s:'Aftalt 9/12: fredag 11/12 kl. 9 via Teams. Aftalebrev med timetakster modtaget samme dag',who:'Anders og Melanie',status:'Afsluttet',due:'2026-12-10'},
     {id:'A28',t:'Giv Nordiska Kök en status på køkkenet',s:'Malin spurgte 4/12 til næste skridt. De planlægger køkkener til levering i starten af februar og vil gerne have besked før jul',who:'Anders og Melanie',status:'Åben',due:'2026-12-11'},
     {id:'A27',t:'Murer Martin: overslagspris på projektet',s:'Kender projektet og rammen på 1,7 mio. kr. inkl. moms. Lyubomir 4/12: afvent overslaget før der presses på prisen; ligger det tæt på rammen, ses der på besparelser og på at få køkkenet med. Endnu ikke modtaget 10/12; Anders har bedt Bashar om en status',who:'Nordpil og Murer Martin',status:'Afventer andre',due:'2026-12-11'},
@@ -79,6 +81,7 @@ window.SAG = {
   ],
 
   log: [
+    {d:'2026-12-11',who:'Casper Kowalczyk, Mazanti-Andersen',txt:'Opfølgning på mødet: budgetoverskridelser er som udgangspunkt en bygherrerisiko, medmindre rådgiveren har handlet ansvarspådragende, især hvis rådgiveren vidste eller burde vide, at budgettet ville blive overskredet. Overskridelsen her er forholdsvis stor, og grundlaget for VIP Bygs overslag er uklart. Nordpil har lovet Anders et løsningsforslag senest mandag; derefter tales I ved, og Casper skriver udkast til brev til Nordpil.',vis:true},
     {d:'2026-12-10',who:'Melanie og Anders',txt:'Sendte Casper Kowalczyk rådgiveraftalen, mailkorrespondancen med Nordpil og de to fakturaer med et kort resumé af forløbet. Bad om, at den indledende vurdering højst omfatter to timer inkl. mødet.',vis:true},
     {d:'2026-12-09',who:'Casper Kowalczyk, Mazanti-Andersen',txt:'Bekræfter samtale fredag 11/12 kl. 9 via Teams og sender aftalebrev med timetakster. Forventer, at den indledende afklaring tager 1 til 2 timer inkl. mødet.',vis:true},
     {d:'2026-12-08',who:'Casper Kowalczyk, Mazanti-Andersen',txt:'Bekræfter efter konfliktkontrol, at han kan påtage sig sagen om rådgivningen, og foreslår en samtale med Melanie og Anders fredag 11/12.',vis:true},
@@ -156,6 +159,8 @@ window.SAG = {
   ],
 
   feed: [
+    {d:'2026-12-11',who:'Mazanti-Andersen',txt:'Opfølgning på advokatmødet med voldgiftskendelse om rådgiveransvar.'},
+    {d:'2026-12-11',who:'Claude',txt:'Advokatmødet lukket. Nye punkter: Nordpils løsningsforslag senest 14/12 og opfølgning med Casper.'},
     {d:'2026-12-10',who:'Claude',txt:'Aktion om advokatsamtalen lukket. Ny aktion: samtalen fredag kl. 9. Advokatudgift tilføjet uden for rammen.'},
     {d:'2026-12-10',who:'Melanie og Anders',txt:'Rådgiveraftale, mails og fakturaer sendt til advokaten.'},
     {d:'2026-12-09',who:'Mazanti-Andersen',txt:'Samtale fredag kl. 9 på Teams. Aftalebrev modtaget.'},
