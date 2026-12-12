@@ -1,8 +1,7 @@
 /* Ophelias oplæsning.
    Alle replikker står her. Hver replik findes i flere varianter, så spillet ikke siger det samme hver gang.
-   Sætningerne er indtalt på forhånd med Piper (dansk stemme, CC0) og ligger som mp3 i assets/tale/.
-   tale/index.json slår en sætning op og giver filnavnet. Findes en sætning ikke dér, bruges enhedens egen
-   danske talesyntese som reserve. Nye sætninger indtales med tools/lav-tale.sh. */
+   Oplæsningen bruger enhedens danske stemme og vælger en forbedret stemme (fx "Sara (forbedret)" på iPad),
+   hvis den er hentet. Hver sætning siges for sig med en lille pause imellem. */
 
 const TAL = ["nul","én","to","tre","fire","fem","seks","syv","otte","ni","ti","elleve","tolv","tretten","fjorten","femten","seksten","sytten","atten","nitten","tyve"];
 const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
@@ -56,28 +55,18 @@ const SAY = {
 const pick = list => list[Math.floor(Math.random() * list.length)];
 function line(key, ...args) { return pick(SAY[key])(...args); }
 
-/* En replik deles i sætninger, og hver sætning afspilles for sig med en lille pause imellem.
-   Navnet staves, som det udtales, ellers siger stemmen "Op-helia". */
+/* En replik deles i sætninger, og hver sætning siges for sig med en lille pause imellem. */
 function sentences(parts) {
   return (Array.isArray(parts) ? parts : [parts])
     .flatMap(p => String(p).match(/[^.!?]+[.!?]*/g) || [])
-    .map(p => p.trim().replace(/Ophelia/g, "Ofélia")).filter(Boolean);
+    .map(p => p.trim()).filter(Boolean);
 }
 
 if (typeof window !== "undefined") {
-  var taleIndex = {};
-  var taleAudio = new Audio();
   var taleQueue = [];
   var taleTimer = null;
+  var taleTurn = 0;
   var daVoice = null;
-  /* Piper-filerne er slået fra: stemmen lød forkert i tonen. Sæt BRUG_FILER til true for at bruge dem igen. */
-  var BRUG_FILER = false;
-  if (BRUG_FILER) fetch("assets/tale/index.json").then(r => r.ok ? r.json() : {}).then(j => { taleIndex = j; }).catch(() => {});
-
-  /* iPad og iPhone afspiller kun lyd, der er startet fra et tryk. Første tryk låser lyden op. */
-  const unlock = () => { if (taleQueue.length || taleAudio.src) return; taleAudio.src = "assets/tale/stille.mp3"; taleAudio.play().catch(() => {}); };
-  document.addEventListener("pointerdown", unlock, { once:true });
-
   var findVoice = function () {
     try {
       const hints = [/premium|enhanced|forbedret|natural|neural/i, /online|google/i, /sara|christel|naja|helle|magnus/i];
@@ -104,20 +93,13 @@ if (typeof window !== "undefined") {
     clearTimeout(taleTimer);
     const text = taleQueue.shift();
     if (!text) return;
-    const next = () => { taleTimer = setTimeout(playNext, 140); };
-    const file = taleIndex[text];
-    if (file) {
-      taleAudio.onended = next;
-      taleAudio.onerror = () => speakFallback(text, next);
-      taleAudio.src = `assets/tale/${file}`;
-      taleAudio.play().catch(() => speakFallback(text, next));
-    } else speakFallback(text, next);
+    const turn = taleTurn;
+    const next = () => { if (turn === taleTurn) taleTimer = setTimeout(playNext, 140); };
+    speakFallback(text, next);
   };
 
   var hush = function () {
-    taleQueue = []; clearTimeout(taleTimer);
-    taleAudio.onended = taleAudio.onerror = null;
-    try { taleAudio.pause(); } catch {}
+    taleTurn += 1; taleQueue = []; clearTimeout(taleTimer);
     try { speechSynthesis.cancel(); } catch {}
   };
 
