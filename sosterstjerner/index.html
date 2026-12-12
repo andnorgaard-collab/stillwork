@@ -9,6 +9,7 @@
   <title>Søsterstjerner · Charlies tasteeventyr</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='28' fill='%235b54d6'/%3E%3Ctext x='50' y='70' font-size='60' text-anchor='middle' fill='%23ffc940'%3E★%3C/text%3E%3C/svg%3E">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="svom.css">
   <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
   <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -70,6 +71,13 @@
         </div>
         <div class="streak-record"><small>REKORD</small><strong id="bestStreakValue">0</strong><small>dage</small></div>
       </section>
+
+
+      <button class="swim-entry" id="swimEntry">
+        <img src="assets/sprites/c-swim.webp" alt="">
+        <div><span class="kicker">SVØMMEREGNING</span><h2>Stævnedagen</h2><p>Regn med tider, baner og holdkap. <span id="swimEntryMedals"></span></p></div>
+        <b>→</b>
+      </button>
 
       <section class="section-block">
         <div class="section-heading">
@@ -198,6 +206,61 @@
         <button class="secondary-button" id="oHomeBtn">Færdig for nu</button>
       </div>
     </section>
+
+    <section id="swimView" class="view swim-view">
+      <div class="s-top">
+        <button class="back-button" id="sBack">← <span>Tilbage</span></button>
+        <span class="s-level-chip" id="sLevelChip">NIVEAU 1</span>
+      </div>
+
+      <div class="s-home" id="sHome">
+        <div class="s-hero">
+          <img class="s-hero-swimmer" src="assets/sprites/c-swim.webp" alt="Charlie svømmer">
+          <div class="s-hero-copy">
+            <span class="eyebrow">SVØMMEREGNING</span>
+            <h1>Stævnedagen</h1>
+            <p>Otte opgaver fra bussen holder, til holdkappet er slut. Regn med tider, baner og sekunder, og svøm efter medaljen.</p>
+            <button class="primary-button teal" id="sStart"><span>Start stævnet</span><b>→</b></button>
+          </div>
+        </div>
+        <div class="s-levels" id="sLevels"></div>
+        <article class="o-album">
+          <div class="card-title"><div class="icon-orb teal">🏅</div><div><span class="kicker">DIN MEDALJEKASSE</span><h2>Medaljer</h2></div></div>
+          <div class="s-medal-count" id="sMedalCount"></div>
+        </article>
+        <article class="o-album">
+          <div class="card-title"><div class="icon-orb coral">⏱</div><div><span class="kicker">MINE RIGTIGE TIDER</span><h2>Dine bedste tider</h2></div></div>
+          <p class="o-album-note">Skriv dine egne tider fra stævner, så kommer de med i opgaverne. Skriv fx 52 eller 1:05.</p>
+          <div class="s-mine" id="sMine"></div>
+          <p class="o-album-note" id="sMineSaved"></p>
+        </article>
+      </div>
+
+      <div class="s-play" id="sPlay" hidden>
+        <div class="s-pool" id="sPool">
+          <div class="s-rope" aria-hidden="true"></div>
+          <img class="s-swimmer" src="assets/sprites/c-swim.webp" alt="">
+          <div class="s-pool-marks" id="sPoolMarks"></div>
+        </div>
+        <div class="s-card" id="sCard">
+          <span class="kicker" id="sKicker"></span>
+          <div class="s-story" id="sStory"></div>
+          <p class="s-question" id="sQuestion"></p>
+          <div class="s-answer" id="sAnswer"><span id="sTyped">?</span><small id="sUnit"></small></div>
+          <div class="s-feedback" id="sFeedback" aria-live="polite"></div>
+        </div>
+        <div class="s-pad" id="sPad"></div>
+      </div>
+
+      <div class="s-done" id="sDone" hidden>
+        <div class="s-done-medal" id="sDoneMedal">🥇</div>
+        <h2 id="sDoneTitle">Guld til Charlie!</h2>
+        <p id="sDoneText"></p>
+        <p class="s-done-next" id="sDoneNext"></p>
+        <button class="primary-button teal" id="sAgain"><span>Nyt stævne</span><b>↻</b></button>
+        <button class="secondary-button" id="sDoneHome">Færdig for nu</button>
+      </div>
+    </section>
   </main>
 
   <div class="modal-layer" id="resultModal" aria-hidden="true">
@@ -250,5 +313,6 @@
   <script src="tale.js"></script>
   <script src="ophelia.js"></script>
   <script src="tal.js"></script>
+  <script src="svom.js"></script>
 </body>
 </html>

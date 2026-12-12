@@ -1,0 +1,138 @@
+/* Charlies svømmeregning (Stævnedagen). Bygger på farverne i styles.css. */
+
+.swim-entry { width:100%; margin-top:22px; border:0; border-radius:25px; padding:14px 18px 14px 8px; display:grid; grid-template-columns:150px 1fr auto; align-items:center; gap:14px; text-align:left; cursor:pointer; background:linear-gradient(120deg,#c9f1ec 0%,#9fe0de 55%,#7fd0e4 100%); box-shadow:0 12px 32px rgba(34,184,174,.18); transition:transform .2s; }
+.swim-entry:hover { transform:translateY(-3px); }
+.swim-entry img { width:150px; height:auto; display:block; filter:drop-shadow(0 6px 8px rgba(0,60,80,.18)); animation:sBob 2.4s ease-in-out infinite; }
+.swim-entry .kicker { color:#0f6f69; }
+.swim-entry h2 { margin:3px 0 4px; font-size:26px; letter-spacing:-.03em; }
+.swim-entry p { margin:0; font-weight:800; font-size:14px; color:#245e62; line-height:1.4; }
+.swim-entry p span { display:block; margin-top:3px; color:#0f6f69; }
+.swim-entry > b { width:44px; height:44px; border-radius:15px; display:grid; place-items:center; background:var(--teal); color:white; font-size:22px; box-shadow:0 5px 0 #178a82; }
+@keyframes sBob { 50% { transform:translateY(-5px) rotate(-1.5deg); } }
+
+.swim-view { max-width:900px; margin:0 auto; }
+.s-top { display:flex; align-items:center; justify-content:space-between; gap:12px; margin:4px 0 18px; }
+.s-level-chip { font-size:11px; font-weight:900; letter-spacing:.12em; color:#0f6f69; background:#d9f5f2; padding:8px 12px; border-radius:20px; }
+
+.s-hero { position:relative; min-height:360px; border-radius:34px; overflow:hidden; background:#57bde4 url("assets/scenes/bg-swim.webp") center 60% / cover; box-shadow:var(--shadow); isolation:isolate; }
+.s-hero::before { content:""; position:absolute; inset:0; z-index:-1; background:linear-gradient(90deg,rgba(13,52,74,.78) 0%,rgba(13,52,74,.45) 45%,transparent 75%); }
+.s-hero-swimmer { position:absolute; right:3%; bottom:8%; width:min(44%,330px); filter:drop-shadow(0 10px 12px rgba(0,40,60,.25)); animation:sBob 2.4s ease-in-out infinite; }
+.s-hero-copy { position:relative; padding:42px 38px; width:min(470px,62%); color:white; text-shadow:0 2px 10px rgba(0,0,0,.18); }
+.s-hero-copy h1 { margin:0; font-size:clamp(40px,6vw,62px); line-height:.95; letter-spacing:-.045em; }
+.s-hero-copy p { font-weight:700; font-size:16px; line-height:1.5; margin:14px 0 22px; }
+
+.s-levels { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:18px; }
+.s-level { border:2px solid transparent; border-radius:20px; background:white; padding:12px 10px; display:grid; justify-items:center; gap:2px; cursor:pointer; box-shadow:0 6px 0 #dceff0, 0 10px 22px rgba(34,184,174,.08); }
+.s-level strong { width:36px; height:36px; border-radius:12px; display:grid; place-items:center; background:#d9f5f2; color:#0f6f69; font-size:18px; }
+.s-level span { font-weight:900; font-size:15px; }
+.s-level small { font-size:11px; font-weight:800; color:var(--muted); text-align:center; }
+.s-level.on { border-color:var(--teal); }
+.s-level.on strong { background:var(--teal); color:white; }
+.s-level:disabled { cursor:default; opacity:.6; }
+
+.s-medal-count { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px; }
+.s-medal-count div { background:#eefaf8; border-radius:18px; padding:12px 6px; display:grid; justify-items:center; gap:2px; }
+.s-medal-count span { font-size:28px; }
+.s-medal-count strong { font-size:24px; line-height:1.1; }
+.s-medal-count small { font-size:9px; font-weight:900; letter-spacing:.08em; color:var(--muted); }
+
+.s-mine { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:10px; margin-top:14px; }
+.s-mine label { display:grid; gap:5px; background:#fff5ef; border-radius:16px; padding:10px 12px; }
+.s-mine span { font-size:12px; font-weight:900; color:#8d5a3e; }
+.s-mine input { width:100%; border:2px solid #f1dccf; border-radius:12px; padding:8px 10px; font-size:18px; font-weight:900; color:var(--ink); background:white; }
+.s-mine input:focus { outline:none; border-color:var(--coral); }
+.s-mine input.bad { border-color:var(--coral); background:#ffe9e4; }
+#sMineSaved { color:#0f6f69; min-height:1em; }
+
+/* Bassinet: Charlie svømmer en bane frem for hver opgave. */
+.s-pool { --p:0; position:relative; height:74px; border-radius:22px; margin-bottom:14px; overflow:hidden; background:linear-gradient(180deg,#5fd0e6,#2fb2d0); box-shadow:inset 0 -6px 0 rgba(0,0,0,.08), 0 10px 24px rgba(34,140,180,.18); }
+.s-pool::after { content:""; position:absolute; right:0; top:0; bottom:0; width:12px; background:repeating-linear-gradient(180deg,#fff 0 8px,#ff725f 8px 16px); }
+.s-rope { position:absolute; left:0; right:0; top:6px; height:6px; background:repeating-linear-gradient(90deg,#fff 0 10px,#ff725f 10px 20px,#fff 20px 30px,#5b54d6 30px 40px); border-radius:4px; opacity:.85; }
+.s-swimmer { position:absolute; top:14px; width:84px; left:calc(6px + (100% - 110px) * var(--p)); transition:left 1s cubic-bezier(.3,1.2,.5,1); filter:drop-shadow(0 4px 4px rgba(0,40,60,.2)); }
+.s-pool-marks { position:absolute; left:20px; right:24px; bottom:7px; display:flex; justify-content:space-between; }
+.s-pool-marks i { width:10px; height:10px; border-radius:50%; background:rgba(255,255,255,.4); }
+.s-pool-marks i.done { background:var(--yellow); }
+.s-pool-marks i.now { background:white; box-shadow:0 0 0 3px rgba(255,255,255,.4); }
+
+.s-card { position:relative; border-radius:30px; background:white; box-shadow:var(--shadow); padding:22px 22px 18px; }
+.s-card.pop { animation:sPop .4s ease; }
+@keyframes sPop { from { opacity:.3; transform:translateY(8px) scale(.98); } }
+.s-card.shake { animation:sShake .35s; }
+@keyframes sShake { 25% { transform:translateX(-7px); } 75% { transform:translateX(7px); } }
+.s-card .kicker { color:#0f8f86; }
+.s-story { margin:8px 0 10px; font-size:18px; font-weight:700; line-height:1.5; }
+.s-story b { color:var(--purple-dark); white-space:nowrap; }
+.s-question { margin:0; font-size:22px; font-weight:900; line-height:1.3; letter-spacing:-.01em; }
+
+.s-board { margin-top:12px; border-radius:16px; overflow:hidden; background:#16304a; color:white; font-family:ui-monospace,"SF Mono",Menlo,monospace; }
+.s-board-head, .s-board-row { display:flex; justify-content:space-between; align-items:center; padding:8px 14px; }
+.s-board-head { font-size:11px; font-weight:900; letter-spacing:.1em; color:#ffc940; background:#0f2236; }
+.s-board-row { font-size:17px; border-top:1px solid rgba(255,255,255,.08); }
+.s-board-row i { font-style:normal; display:inline-grid; place-items:center; width:24px; height:24px; border-radius:7px; background:rgba(255,255,255,.12); margin-right:10px; font-size:13px; }
+.s-board-row b { color:#9ff0e6; }
+.s-board-row.me { background:rgba(255,114,95,.22); }
+
+.s-relay { display:grid; grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); gap:8px; margin-top:12px; }
+.s-relay div { background:#eefaf8; border-radius:16px; padding:10px; display:grid; gap:1px; }
+.s-relay div.me { background:#ffe9e4; }
+.s-relay small { font-size:9px; font-weight:900; letter-spacing:.08em; color:var(--muted); }
+.s-relay strong { font-size:16px; }
+.s-relay b { font-size:20px; color:var(--purple-dark); }
+
+.s-answer { margin:14px 0 4px; display:flex; align-items:baseline; justify-content:center; gap:8px; min-height:64px; padding:6px 14px; border-radius:18px; background:#f3f1fb; border:3px dashed #d6d1ef; }
+.s-answer[hidden] { display:none; }
+.s-answer span { font-size:46px; font-weight:900; line-height:1.1; letter-spacing:.02em; }
+.s-answer span.empty { color:#c4bfdc; }
+.s-answer small { font-size:18px; font-weight:900; color:var(--muted); }
+.s-card.right .s-answer { background:#e3f6e3; border-color:var(--green); border-style:solid; }
+.s-card.right .s-answer span { color:#3d8a40; }
+
+.s-feedback { min-height:0; margin-top:10px; font-size:15px; font-weight:700; line-height:1.45; border-radius:16px; }
+.s-feedback:empty { display:none; }
+.s-feedback.good { padding:10px 14px; background:#e3f6e3; color:#2f6e32; font-size:18px; }
+.s-feedback.tip { padding:10px 14px; background:#fff3c4; color:#5a4510; }
+.s-feedback.help { padding:10px 14px; background:#e9f5ff; color:#1f4f6e; }
+.s-feedback em { display:block; margin-top:4px; font-style:normal; font-weight:900; }
+
+.s-pad { margin-top:14px; }
+.s-keys { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; max-width:420px; margin:0 auto; }
+.s-key { height:64px; border:0; border-radius:20px; background:white; font-size:30px; font-weight:900; cursor:pointer; box-shadow:0 5px 0 #d8d5e5, 0 8px 16px rgba(60,50,120,.06); touch-action:manipulation; }
+.s-key:active { transform:translateY(3px); box-shadow:0 2px 0 #d8d5e5; }
+.s-key.fn { color:var(--muted); font-size:24px; }
+.s-key.ok { background:var(--teal); color:white; font-size:22px; box-shadow:0 5px 0 #178a82; }
+.s-choices { display:grid; grid-template-columns:repeat(2,1fr); gap:10px; max-width:520px; margin:0 auto; }
+.s-choice { min-height:64px; border:0; border-radius:20px; background:white; font-size:22px; font-weight:900; cursor:pointer; box-shadow:0 5px 0 #d8d5e5; }
+.s-choice.wrong { background:#ffe1dc; color:var(--coral); }
+.s-choice.right { background:var(--green); color:white; box-shadow:0 5px 0 #4e9d51; }
+
+.s-done { text-align:center; border-radius:34px; background:white; box-shadow:var(--shadow); padding:30px 20px 34px; }
+.s-done-medal { font-size:96px; line-height:1; animation:reward .6s ease infinite alternate; }
+.s-done h2 { font-size:38px; margin:12px 0 6px; letter-spacing:-.03em; }
+.s-done p { font-weight:800; color:var(--muted); font-size:17px; margin:0 auto 8px; max-width:440px; line-height:1.45; }
+.s-done .s-done-next { color:#0f6f69; margin-bottom:22px; }
+.s-done .secondary-button { display:block; margin:14px auto 0; }
+
+@media (max-width:620px) {
+  .swim-entry { grid-template-columns:96px 1fr auto; padding:12px 14px 12px 4px; gap:8px; margin-top:18px; }
+  .swim-entry img { width:96px; }
+  .swim-entry h2 { font-size:22px; }
+  .swim-entry p { font-size:13px; }
+  .s-hero { min-height:430px; background-position:30% 60%; }
+  .s-hero::before { background:linear-gradient(180deg,rgba(13,52,74,.8) 0%,rgba(13,52,74,.5) 55%,transparent 85%); }
+  .s-hero-copy { width:100%; padding:28px 22px; }
+  .s-hero-copy p { font-size:15px; }
+  .s-hero-swimmer { width:62%; right:4%; bottom:4%; }
+  .s-levels { gap:7px; }
+  .s-level { padding:10px 4px; }
+  .s-level span { font-size:13px; }
+  .s-level small { font-size:10px; }
+  .s-medal-count { gap:6px; }
+  .s-card { padding:18px 16px 14px; border-radius:26px; }
+  .s-story { font-size:16px; }
+  .s-question { font-size:19px; }
+  .s-board-row { font-size:15px; padding:7px 12px; }
+  .s-answer span { font-size:40px; }
+  .s-key { height:58px; }
+  .s-pool { height:64px; }
+  .s-swimmer { width:70px; top:13px; left:calc(4px + (100% - 90px) * var(--p)); }
+}
