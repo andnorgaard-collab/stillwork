@@ -70,7 +70,9 @@ if (typeof window !== "undefined") {
   var taleQueue = [];
   var taleTimer = null;
   var daVoice = null;
-  fetch("assets/tale/index.json").then(r => r.ok ? r.json() : {}).then(j => { taleIndex = j; }).catch(() => {});
+  /* Piper-filerne er slået fra: stemmen lød forkert i tonen. Sæt BRUG_FILER til true for at bruge dem igen. */
+  var BRUG_FILER = false;
+  if (BRUG_FILER) fetch("assets/tale/index.json").then(r => r.ok ? r.json() : {}).then(j => { taleIndex = j; }).catch(() => {});
 
   /* iPad og iPhone afspiller kun lyd, der er startet fra et tryk. Første tryk låser lyden op. */
   const unlock = () => { if (taleQueue.length || taleAudio.src) return; taleAudio.src = "assets/tale/stille.mp3"; taleAudio.play().catch(() => {}); };
