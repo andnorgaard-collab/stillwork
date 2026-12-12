@@ -41,7 +41,7 @@
         <button class="pick-card ophelia" data-player="ophelia">
           <img src="assets/sprites/o-cheer.webp" alt="">
           <strong>Ophelia</strong>
-          <span>Bogstavjagten</span>
+          <span>Bogstaver og tal</span>
         </button>
       </div>
     </section>
@@ -145,16 +145,24 @@
         <div class="o-hello">
           <img src="assets/sprites/o-cheer.webp" alt="Ophelia">
           <div>
-            <span class="kicker">OPHELIAS BOGSTAVJAGT</span>
+            <span class="kicker">OPHELIAS SPIL</span>
             <h1>Hej Ophelia!</h1>
-            <p>Se billedet, og find det første bogstav på tastaturet.</p>
-            <button class="primary-button" id="oStart"><span>Start jagten</span><b>→</b></button>
-            <label class="o-toggle"><input type="checkbox" id="oHard"> Skjul det første bogstav (svær)</label>
+            <p>Vil du jage bogstaver eller køre med taltoget?</p>
+            <div class="o-games">
+              <button class="primary-button" id="oStart"><span>Bogstavjagt</span><b>ABC</b></button>
+              <button class="primary-button teal" id="nStart"><span>Taltoget</span><b>123</b></button>
+            </div>
+            <label class="o-toggle"><input type="checkbox" id="oHard"> Bogstavjagt: skjul det første bogstav (svær)</label>
           </div>
         </div>
         <article class="o-album">
           <div class="card-title"><div class="icon-orb purple">Aa</div><div><span class="kicker">DIT BOGSTAVALBUM</span><h2 id="oAlbumTitle">Bogstaver fundet</h2></div></div>
           <div class="o-letters" id="oAlbum"></div>
+        </article>
+        <article class="o-album">
+          <div class="card-title"><div class="icon-orb teal">12</div><div><span class="kicker">DIN TALRÆKKE</span><h2 id="nAlbumTitle">Tal kendt</h2></div></div>
+          <p class="o-album-note">Tryk på et tal for at høre det. Nye tal kommer med, når de første sidder fast.</p>
+          <div class="o-letters n-album" id="nAlbum"></div>
         </article>
       </div>
 
@@ -168,6 +176,17 @@
           <img class="o-buddy" id="oBuddy" src="assets/sprites/o-stand.webp" alt="">
         </div>
         <div class="o-keyboard" id="oKeyboard"></div>
+      </div>
+
+      <div class="o-play n-play" id="nPlay" hidden>
+        <div class="o-progress" id="nProgress"></div>
+        <div class="o-card n-card" id="nCard">
+          <button class="o-speak" id="nSpeak" aria-label="Hør spørgsmålet">🔊</button>
+          <div class="n-stage" id="nStage"></div>
+          <p class="o-hint" id="nHint"></p>
+          <img class="o-buddy" id="nBuddy" src="assets/sprites/o-stand.webp" alt="">
+        </div>
+        <div class="n-options" id="nOptions"></div>
       </div>
 
       <div class="o-done" id="oDone" hidden>
@@ -229,5 +248,6 @@
   <div class="toast" id="toast" role="status"></div>
   <script src="app.js"></script>
   <script src="ophelia.js"></script>
+  <script src="tal.js"></script>
 </body>
 </html>

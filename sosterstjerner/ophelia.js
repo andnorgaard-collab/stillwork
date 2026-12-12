@@ -35,6 +35,7 @@ const O_KEY = "sisterStarsOphelia";
 
 let oState = oLoad();
 let oRound = null;
+let oGame = "letters";
 
 const oEl = id => document.getElementById(id);
 function oLoad() { try { return { ...O_DEFAULT, ...JSON.parse(localStorage.getItem(O_KEY)) }; } catch { return { ...O_DEFAULT }; } }
@@ -79,6 +80,7 @@ function pickPlayer(player) {
 function openPicker() {
   if (session) exitGame();
   oRound = null;
+  if (typeof nRound !== "undefined") nRound = null;
   showView("pickView");
 }
 
@@ -92,11 +94,13 @@ function letterTiles(letters, found) {
 }
 function oShowHome() {
   oRound = null;
-  oEl("oHome").hidden = false; oEl("oPlay").hidden = true; oEl("oDone").hidden = true;
+  if (typeof nRound !== "undefined") nRound = null;
+  oEl("oHome").hidden = false; oEl("oPlay").hidden = true; oEl("oDone").hidden = true; oEl("nPlay").hidden = true;
   const count = O_LETTERS.filter(l => oState.found[l]).length;
   oEl("oAlbumTitle").textContent = `${count} af ${O_LETTERS.length} bogstaver fundet`;
   oEl("oAlbum").innerHTML = letterTiles(O_LETTERS, oState.found);
   oEl("oHard").checked = !!oState.hard;
+  if (typeof nRenderHome === "function") nRenderHome();
   oRenderPills();
 }
 
@@ -118,6 +122,7 @@ function oPickWords() {
 }
 
 function oStartRound() {
+  oGame = "letters";
   oRound = { words:oPickWords(), index:0, tries:0, firstTry:0, letters:[], locked:false };
   oEl("oHome").hidden = true; oEl("oPlay").hidden = false; oEl("oDone").hidden = true;
   oRenderKeyboard();
@@ -216,7 +221,7 @@ document.querySelectorAll(".pick-card").forEach(card => card.addEventListener("c
 oEl("switchButton").addEventListener("click", openPicker);
 oEl("oSwitch").addEventListener("click", openPicker);
 oEl("oStart").addEventListener("click", oStartRound);
-oEl("oAgain").addEventListener("click", oStartRound);
+oEl("oAgain").addEventListener("click", () => oGame === "numbers" ? nStartRound() : oStartRound());
 oEl("oHomeBtn").addEventListener("click", oShowHome);
 oEl("oSpeak").addEventListener("click", () => { if (oRound) { const [w] = oCurrent(); say(`${w}. Hvad starter ${w} med?`); } });
 oEl("oHard").addEventListener("change", e => { oState.hard = e.target.checked; oSave(); });

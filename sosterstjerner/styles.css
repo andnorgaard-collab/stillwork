@@ -373,3 +373,53 @@ body.ophelia-mode .topbar { display:none; }
 .brand-mark { white-space:nowrap; font-size:15px; letter-spacing:-.02em; line-height:1; }
 .brand-mark span { margin:0 1px; }
 .brand-mark { display:flex; align-items:center; justify-content:center; }
+
+/* Ophelias taltog */
+.o-games { display:flex; flex-wrap:wrap; gap:12px; }
+.primary-button.teal { background:var(--teal); box-shadow:0 8px 0 #178a82, 0 14px 30px rgba(42,24,67,.25); }
+.primary-button b { font-size:15px; letter-spacing:.04em; }
+.icon-orb.teal { background:var(--teal); font-size:18px; font-weight:900; }
+.o-album-note { margin:10px 0 0; font-size:13px; font-weight:700; color:var(--muted); }
+.n-tile { width:48px; height:48px; border:3px solid white; border-radius:14px; font:inherit; font-size:22px; font-weight:900; cursor:pointer; background:#e6f7f5; color:#178a82; }
+.n-tile.found { background:var(--teal); color:white; box-shadow:0 4px 0 #178a82; }
+.n-tile.locked { background:#f0eef7; color:#d4d1e0; cursor:default; border-style:dashed; border-color:#e2dfee; }
+.n-tile.said { animation:popin .45s cubic-bezier(.2,1.6,.5,1); }
+.n-stage { min-height:200px; display:grid; place-items:center; padding:30px 0 0; }
+.n-card.pop .n-stage { animation:popin .45s cubic-bezier(.2,1.6,.5,1); }
+.n-things { display:grid; gap:10px; justify-items:center; }
+.n-row { display:flex; gap:10px; }
+.n-thing { position:relative; width:64px; height:64px; border:0; border-radius:20px; background:#f5f3fc; font-size:40px; line-height:1; cursor:pointer; transition:transform .15s, background .2s; }
+.n-thing:active { transform:scale(.92); }
+.n-thing.counted { background:#e6f7f5; }
+.n-thing b { position:absolute; right:-6px; top:-8px; min-width:26px; height:26px; padding:0 4px; border-radius:13px; display:grid; place-items:center; font-size:15px; color:white; background:var(--teal); border:2px solid white; transform:scale(0); transition:transform .25s cubic-bezier(.2,1.6,.5,1); }
+.n-thing.counted b { transform:scale(1); }
+.n-ear { display:grid; justify-items:center; gap:4px; font-size:80px; line-height:1; }
+.n-ear span { font-size:34px; font-weight:900; color:var(--purple); }
+.n-train { display:flex; align-items:flex-end; gap:6px; padding-bottom:10px; border-bottom:5px solid #c9c2e8; transition:transform 1.6s ease-in; }
+.n-engine { font-size:62px; line-height:1; }
+.n-car { width:62px; height:62px; border-radius:14px 14px 8px 8px; display:grid; place-items:center; font-size:32px; font-weight:900; color:white; background:var(--purple); box-shadow:0 5px 0 var(--purple-dark); position:relative; cursor:pointer; }
+.n-car::after { content:""; position:absolute; left:10px; right:10px; bottom:-14px; height:12px; background:radial-gradient(circle at 25% 50%, #3b3566 5px, transparent 6px), radial-gradient(circle at 75% 50%, #3b3566 5px, transparent 6px); }
+.n-car.gap { background:white; color:var(--purple); border:3px dashed var(--purple); box-shadow:none; animation:nudge 1.4s ease-in-out infinite; }
+.n-car.filled { background:var(--green); box-shadow:0 5px 0 #4e9d51; animation:popin .45s cubic-bezier(.2,1.6,.5,1); }
+.n-card.drive .n-train { transform:translateX(-140%); }
+.n-options { margin-top:18px; display:flex; justify-content:center; gap:14px; }
+.nkey { width:96px; height:96px; border:0; border-radius:24px; background:white; font:inherit; font-size:52px; font-weight:900; color:var(--ink); cursor:pointer; box-shadow:0 6px 0 #d8d5e5, 0 10px 20px rgba(60,50,120,.08); transition:transform .1s; }
+.nkey:active { transform:translateY(4px); box-shadow:0 2px 0 #d8d5e5; }
+.nkey.wrong { background:#ffe1dc; color:var(--coral); animation:wrong .3s; }
+.nkey.glow { background:var(--yellow); color:#4b3b00; box-shadow:0 6px 0 #e0a800, 0 0 0 7px rgba(255,201,64,.35); animation:glowkey 1s ease-in-out infinite; }
+.nkey.right { background:var(--green); color:white; box-shadow:0 6px 0 #4e9d51; animation:none; }
+@media (max-width:620px) {
+  .o-games { justify-content:center; }
+  .o-games .primary-button { gap:14px; padding:0 10px 0 16px; }
+  .n-tile { width:40px; height:40px; font-size:18px; }
+  .n-stage { min-height:170px; padding-top:44px; }
+  .n-thing { width:52px; height:52px; font-size:32px; border-radius:16px; }
+  .n-row { gap:7px; }
+  .n-engine { font-size:40px; }
+  .n-car { width:42px; height:46px; font-size:22px; border-radius:11px 11px 6px 6px; }
+  .n-card[data-kind="train"] .n-stage { justify-items:start; padding-left:4px; }
+  .n-train { gap:4px; }
+  .n-options { gap:10px; }
+  .nkey { width:84px; height:84px; font-size:44px; }
+  .n-options.four .nkey { width:72px; height:76px; font-size:38px; border-radius:20px; }
+}
