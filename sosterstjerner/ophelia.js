@@ -50,20 +50,7 @@ function oRegisterDay() {
   oState.bestStreak = Math.max(oState.bestStreak || 0, oState.streak);
 }
 
-/* Oplæsning på dansk, hvis enheden har en dansk stemme. */
-function say(text) {
-  if (!state.sound || !("speechSynthesis" in window)) return;
-  try {
-    speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    u.lang = "da-DK";
-    u.rate = .85;
-    const voice = speechSynthesis.getVoices().find(v => (v.lang || "").toLowerCase().startsWith("da"));
-    if (voice) u.voice = voice;
-    speechSynthesis.speak(u);
-  } catch {}
-}
-if ("speechSynthesis" in window) { try { speechSynthesis.getVoices(); } catch {} }
+/* Oplæsning og replikker ligger i tale.js. */
 
 /* Visninger */
 function showView(id) {
@@ -144,7 +131,7 @@ function oShowWord() {
   oEl("oCard").classList.add("pop");
   oEl("oKeyboard").querySelectorAll(".okey").forEach(k => k.classList.remove("glow", "right", "wrong"));
   oEl("oProgress").innerHTML = oRound.words.map((_, i) => `<i class="${i < oRound.index ? "done" : i === oRound.index ? "now" : ""}">${i < oRound.index ? "★" : ""}</i>`).join("");
-  setTimeout(() => say(`${word}. Hvad starter ${word} med?`), 250);
+  setTimeout(() => say(line("oAsk", word)), 250);
 }
 
 function oRenderKeyboard() {
@@ -171,7 +158,7 @@ function oPress(letter) {
     oEl("oHint").textContent = `Ja! ${first} som i ${word.toUpperCase()}! +${stars} ★`;
     oSparkle();
     playSuccess();
-    say(`Ja! ${first}, som i ${word}!`);
+    say(line("oRight", word, first));
     oSave(); oRenderPills();
     setTimeout(() => { oRound.index += 1; if (oRound.index >= oRound.words.length) oFinish(); else oShowWord(); }, 1900);
   } else {
@@ -181,11 +168,11 @@ function oPress(letter) {
     playTone(200, .1, "triangle");
     if (oRound.tries >= 2) {
       oEl("oKeyboard").querySelector(`[data-l="${first}"]`)?.classList.add("glow");
-      oEl("oHint").textContent = `${word.toUpperCase()} starter med ${first}. Find den, der lyser!`;
-      say(`${word} starter med ${first}. Find den, der lyser!`);
+      oEl("oHint").textContent = `${word.toUpperCase()} starter med ${first}. Find den, der lyser.`;
+      say(line("oHelp", word, first));
     } else {
-      oEl("oHint").textContent = `Det var ${letter}. Prøv igen!`;
-      say(`Det var ${letter}. Prøv igen!`);
+      oEl("oHint").textContent = `Det er ${letter}. Prøv igen!`;
+      say(line("oWrong", word, letter));
     }
     oSave();
   }
@@ -208,12 +195,12 @@ function oFinish() {
   oSave(); oRenderPills();
   oEl("oPlay").hidden = true; oEl("oDone").hidden = false;
   const perfect = oRound.firstTry === oRound.words.length;
-  oEl("oDoneTitle").textContent = perfect ? "Alle i første forsøg!" : "Flot, Ophelia!";
+  oEl("oDoneTitle").textContent = perfect ? "Alle i første forsøg!" : "Godt gået, Ophelia!";
   oEl("oDoneText").textContent = `Du fandt ${oRound.words.length} bogstaver. ${oState.streak > 1 ? `Det er ${oState.streak} dage i træk! 🔥` : "Ilden er tændt i dag! 🔥"}`;
   oEl("oDoneLetters").innerHTML = oRound.letters.map(l => `<span class="found">${l}</span>`).join("");
   launchConfetti();
   playFanfare();
-  say(perfect ? "Alle i første forsøg! Sådan, Ophelia!" : "Flot, Ophelia! Du fandt alle bogstaverne!");
+  say(line(perfect ? "oDonePerfect" : "oDone"));
 }
 
 /* Hændelser */
@@ -223,7 +210,7 @@ oEl("oSwitch").addEventListener("click", openPicker);
 oEl("oStart").addEventListener("click", oStartRound);
 oEl("oAgain").addEventListener("click", () => oGame === "numbers" ? nStartRound() : oStartRound());
 oEl("oHomeBtn").addEventListener("click", oShowHome);
-oEl("oSpeak").addEventListener("click", () => { if (oRound) { const [w] = oCurrent(); say(`${w}. Hvad starter ${w} med?`); } });
+oEl("oSpeak").addEventListener("click", () => { if (oRound) { const [w] = oCurrent(); say(line("oAsk", w)); } });
 oEl("oHard").addEventListener("change", e => { oState.hard = e.target.checked; oSave(); });
 oEl("oKeyboard").addEventListener("click", e => { const k = e.target.closest(".okey"); if (k) oPress(k.dataset.l); });
 document.addEventListener("keydown", e => {

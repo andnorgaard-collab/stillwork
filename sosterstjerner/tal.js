@@ -2,7 +2,7 @@
    Kobler det, hun allerede kan (at tælle højt), til hvordan tallene ser ud og står i rækkefølge.
    Bruger oState, oSave, say, playSuccess m.fl. fra app.js og ophelia.js. Gemmer i samme nøgle som bogstavjagten. */
 
-const N_WORDS = ["nul","en","to","tre","fire","fem","seks","syv","otte","ni","ti","elleve","tolv","tretten","fjorten","femten","seksten","sytten","atten","nitten","tyve"];
+const N_WORDS = TAL; /* talordene står i tale.js */
 const N_TOP = 20;
 const N_ROUND = 8;
 const N_STEP = 5;
@@ -122,8 +122,9 @@ function nShowTask() {
 
 function nSayQuestion() {
   const task = nTask();
-  if (task.kind === "train") say(`Tøf tøf! ${task.cars.map(n => n === task.answer ? "hmm" : N_WORDS[n]).join(", ")}. Hvilket tal mangler?`);
-  else say(nQuestion(task));
+  if (task.kind === "train") say(line("nAskTrain", task.cars, task.answer));
+  else if (task.kind === "count") say(line("nAskCount", task.thing[1]));
+  else say(line("nAskFind", task.answer));
 }
 
 /* Tæl ved at trykke: hver ting får sit tal og bliver sagt højt. */
@@ -133,8 +134,8 @@ function nTapThing(btn) {
   btn.classList.add("counted");
   btn.querySelector("b").textContent = nRound.counted;
   playTone(400 + nRound.counted * 30, .08, "triangle");
-  say(N_WORDS[nRound.counted]);
-  if (nRound.counted === nTask().answer) setTimeout(() => { if (!nRound.locked) { oEl("nHint").textContent = `Der er ${nRound.counted}. Find tallet ${nRound.counted}!`; say(`Der er ${N_WORDS[nRound.counted]}. Find tallet.`); } }, 700);
+  say(line("nNumber", nRound.counted));
+  if (nRound.counted === nTask().answer) setTimeout(() => { if (!nRound.locked) { oEl("nHint").textContent = `Der er ${nRound.counted}. Find tallet ${nRound.counted}!`; say(line("nCounted", nRound.counted)); } }, 700);
 }
 
 /* Hjælp efter to forkerte: Ophelia tæller op til tallet, og den rigtige knap lyser. */
@@ -146,17 +147,18 @@ function nHelp() {
     things.forEach(t => { t.classList.remove("counted"); t.querySelector("b").textContent = ""; });
     nRound.counted = 0;
     oEl("nHint").textContent = "Vi tæller sammen!";
-    say(things.map((_, i) => N_WORDS[i + 1]).join(", "));
-    things.forEach((t, i) => setTimeout(() => { if (nRound && !nRound.locked) { t.classList.add("counted"); t.querySelector("b").textContent = i + 1; nRound.counted = i + 1; } }, 500 + i * 650));
-    setTimeout(() => { if (nRound && !nRound.locked) { glow(); oEl("nHint").textContent = `Der er ${task.answer}. Find den, der lyser!`; } }, 600 + things.length * 650);
+    say(line("nCountAlong"));
+    const step = 950;
+    things.forEach((t, i) => setTimeout(() => { if (nRound && !nRound.locked) { t.classList.add("counted"); t.querySelector("b").textContent = i + 1; nRound.counted = i + 1; say(line("nNumber", i + 1)); } }, 1300 + i * step));
+    setTimeout(() => { if (nRound && !nRound.locked) { glow(); oEl("nHint").textContent = `Der er ${task.answer}. Find den, der lyser!`; say(line("nHelpCount", task.answer)); } }, 1500 + things.length * step);
   } else if (task.kind === "train") {
     const upto = task.cars.filter(n => n <= task.answer);
     oEl("nHint").textContent = `Tæl med: ${upto.join(", ")}`;
-    say(`${upto.map(n => N_WORDS[n]).join(", ")}. Det mangler ${N_WORDS[task.answer]}. Find den, der lyser!`);
+    say(line("nHelpTrain", task.cars, task.answer));
     glow();
   } else {
-    oEl("nHint").textContent = `${N_WORDS[task.answer]} ser sådan ud: ${task.answer}`;
-    say(`${N_WORDS[task.answer]}. Find den, der lyser!`);
+    oEl("nHint").textContent = `Sådan ser ${N_WORDS[task.answer]} ud: ${task.answer}`;
+    say(line("nHelpFind", task.answer));
     glow();
   }
 }
@@ -185,7 +187,7 @@ function nPress(n) {
     oEl("nHint").textContent = `Ja! Det er ${n}! +${stars} ★`;
     oSparkleIn(card);
     playSuccess();
-    say(task.kind === "train" ? `Ja! ${task.cars.map(c => N_WORDS[c]).join(", ")}!` : `Ja! ${N_WORDS[n]}!`);
+    say(task.kind === "train" ? line("nRightTrain", task.cars) : line("nRight", n));
     oSave(); oRenderPills();
     setTimeout(() => { nRound.index += 1; if (nRound.index >= nRound.tasks.length) nFinish(); else nShowTask(); }, task.kind === "train" ? 2600 : 1900);
   } else {
@@ -195,8 +197,8 @@ function nPress(n) {
     playTone(200, .1, "triangle");
     if (nRound.tries >= 2) nHelp();
     else {
-      oEl("nHint").textContent = `Det var ${n}. Prøv igen!`;
-      say(`Det var ${N_WORDS[n]}. Prøv igen!`);
+      oEl("nHint").textContent = `Det er ${n}. Prøv igen!`;
+      say(line("nWrong", n));
     }
     oSave();
   }
@@ -219,21 +221,21 @@ function nFinish() {
   oSave(); oRenderPills();
   oEl("nPlay").hidden = true; oEl("oDone").hidden = false;
   const perfect = nRound.firstTry === nRound.tasks.length;
-  oEl("oDoneTitle").textContent = levelUp ? "Nye tal i toget!" : perfect ? "Alle i første forsøg!" : "Flot, Ophelia!";
+  oEl("oDoneTitle").textContent = levelUp ? "Nye tal i toget!" : perfect ? "Alle i første forsøg!" : "Godt gået, Ophelia!";
   const streak = oState.streak > 1 ? `Det er ${oState.streak} dage i træk! 🔥` : "Ilden er tændt i dag! 🔥";
   oEl("oDoneText").textContent = levelUp ? `Nu kører toget helt til ${oState.numMax}. ${streak}` : `Du klarede ${nRound.tasks.length} tal. ${streak}`;
   oEl("oDoneLetters").innerHTML = [...new Set(nRound.done)].sort((a, b) => a - b).map(n => `<span class="found">${n}</span>`).join("");
   launchConfetti();
   playFanfare();
-  say(levelUp ? `Sådan, Ophelia! Nu kan toget køre helt til ${N_WORDS[oState.numMax]}!` : perfect ? "Alle i første forsøg! Sådan, Ophelia!" : "Flot, Ophelia! Du klarede alle tallene!");
+  say(levelUp ? line("nLevelUp", oState.numMax) : line(perfect ? "nDonePerfect" : "nDone"));
 }
 
 /* Hændelser */
 oEl("nStart").addEventListener("click", nStartRound);
-oEl("nStage").addEventListener("click", e => { const t = e.target.closest(".n-thing"); if (t) nTapThing(t); const c = e.target.closest(".n-car:not(.gap)"); if (c) say(N_WORDS[+c.dataset.n]); });
+oEl("nStage").addEventListener("click", e => { const t = e.target.closest(".n-thing"); if (t) nTapThing(t); const c = e.target.closest(".n-car:not(.gap)"); if (c) say(line("nNumber", +c.dataset.n)); });
 oEl("nOptions").addEventListener("click", e => { const k = e.target.closest(".nkey"); if (k) nPress(+k.dataset.n); });
 oEl("nSpeak").addEventListener("click", () => { if (nRound) nSayQuestion(); });
-oEl("nAlbum").addEventListener("click", e => { const t = e.target.closest(".n-tile"); if (t && !t.disabled) { say(N_WORDS[+t.dataset.n]); t.classList.remove("said"); void t.offsetWidth; t.classList.add("said"); } });
+oEl("nAlbum").addEventListener("click", e => { const t = e.target.closest(".n-tile"); if (t && !t.disabled) { say(line("nNumber", +t.dataset.n)); t.classList.remove("said"); void t.offsetWidth; t.classList.add("said"); } });
 document.addEventListener("keydown", e => {
   if (!document.body.classList.contains("ophelia-mode") || !nRound || oEl("nPlay").hidden) return;
   if (e.metaKey || e.ctrlKey || e.altKey || !/^[0-9]$/.test(e.key)) return;
