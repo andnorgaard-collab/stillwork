@@ -1,0 +1,66 @@
+<section id="prompt" data-transition="fade">
+<p class="label">Så nemt er det</p>
+<h2 style="margin-top:32px">Prompting er dødt. <span class="hl">Sig bare, hvad du vil have.</span></h2>
+<x-embed style="position:absolute;left:128px;top:440px;width:1664px;height:480px"><!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:transparent;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.win{box-sizing:border-box;height:100%;background:#1d1c19;border:2px solid #2b2a26;border-radius:22px;padding:26px 40px;display:flex;flex-direction:column;gap:14px}
+.who{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:#a09a8f;margin:0 0 8px}
+.me{align-self:flex-start;max-width:1180px}
+.bub{background:#2b2a26;color:#efebe2;border-radius:18px 18px 18px 4px;padding:18px 24px;font-size:28px;line-height:1.4;min-height:39px}
+.um{color:#a09a8f;font-style:italic}
+.mic{display:inline-flex;align-items:center;gap:16px;vertical-align:middle}
+.mic{zoom:1.5}
+.btn{position:relative;width:48px;height:48px;border-radius:50%;background:#3a3833;display:inline-flex;align-items:center;justify-content:center;transition:background .2s,transform .15s}
+.btn.live{background:#ff7a52}
+.btn.press{transform:scale(.86)}
+.cap{width:12px;height:20px;border-radius:6px;background:#efebe2;position:relative;top:-3px}
+.cap:after{content:"";position:absolute;left:-5px;top:12px;width:18px;height:10px;border:2.5px solid #efebe2;border-top:none;border-radius:0 0 12px 12px}
+.btn.live .cap,.btn.live .cap:after{background:#121210;border-color:#121210}
+.btn.live .cap:after{background:none}
+.ring{position:absolute;inset:0;border-radius:50%;border:3px solid #ff7a52;opacity:0}
+.btn.live .ring{animation:ring 1.4s ease-out infinite}
+@keyframes ring{from{transform:scale(1);opacity:.8}to{transform:scale(1.9);opacity:0}}
+.wave{display:none;align-items:center;gap:5px;height:30px;vertical-align:middle;margin-left:10px}
+.wave.on{display:inline-flex}
+.wave i{display:block;width:5px;height:8px;border-radius:3px;background:#ff7a52;animation:wv .7s ease-in-out infinite alternate}
+.wave i:nth-child(2){animation-delay:.1s}.wave i:nth-child(3){animation-delay:.25s}.wave i:nth-child(4){animation-delay:.05s}.wave i:nth-child(5){animation-delay:.3s}.wave i:nth-child(6){animation-delay:.15s}
+@keyframes wv{from{height:6px}to{height:28px}}
+.lbl{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:22px;letter-spacing:.14em;text-transform:uppercase;color:#a09a8f}
+.ai{align-self:flex-end;max-width:1340px;opacity:0;transition:opacity .5s}
+.ai.on{opacity:1}
+.ai .who{text-align:right}
+.txt{color:#efebe2;font-size:28px;line-height:1.4;margin:0}
+.dots span{display:inline-block;width:12px;height:12px;border-radius:50%;background:#a09a8f;margin-right:8px;animation:dt 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes dt{0%,100%{opacity:.25}50%{opacity:1}}
+.chips{display:flex;align-items:center;gap:14px;margin-top:16px;opacity:0;transition:opacity .6s}
+.chips.on{opacity:1}
+.chip{font-size:24px;padding:10px 20px;border-radius:999px;border:2px solid #2b2a26;color:#efebe2}
+.card{display:flex;align-items:center;gap:16px;background:#2b2a26;border-radius:14px;padding:12px 22px;color:#efebe2;font-size:24px;line-height:1.3}
+.cdot{width:16px;height:16px;border-radius:50%;background:#ff7a52;flex:none}
+.csub{color:#a09a8f}
+.go{background:#ff7a52;border-color:#ff7a52;color:#121210;font-weight:600}
+</style></head><body>
+<div class="win">
+<div class="me"><p class="who">Anders</p><div class="bub" id="bub"></div></div>
+<div class="ai" id="ai"><p class="who">Claude</p><div id="body"></div>
+<div class="chips" id="chips"><span class="card"><span class="cdot"></span><span><b>Fremmøde</b><br><span class="csub">Webapp · tjek ind, point, streak, topliste</span></span></span><span class="chip go">Åbn</span><span class="chip">Publicer</span></div></div>
+</div>
+<script>
+const said=["Halløj gamle jas..","jeg har en basketklub,","og","*øhh…*","jeg vil gerne have en lille side,","hvor folk kan tjekke ind,","når de kommer til træning.","Det skal være sjovt,","så måske point og en topliste?","Og den skal virke på telefonen."];
+const reply="Klart! Jeg har lavet en webapp med tjek ind, point for hvert fremmøde, en streak og en topliste for måneden. Den ligger her. Sig til, hvis jeg skal publicere den, så I kan tage den i brug.";
+const U=document.getElementById("bub"),AI=document.getElementById("ai"),B=document.getElementById("body"),C=document.getElementById("chips");
+const w=ms=>new Promise(r=>setTimeout(r,ms));
+async function run(){
+ AI.classList.remove("on");C.classList.remove("on");
+ B.innerHTML='<div class="dots"><span></span><span></span><span></span></div>';
+ U.innerHTML='<span class="mic"><span class="btn" id="btn"><span class="ring"></span><span class="cap"></span></span><span class="lbl" id="lbl">Tryk for at tale</span></span>';
+ const btn=document.getElementById("btn"),lbl=document.getElementById("lbl");
+ await w(700);btn.classList.add("press");await w(160);btn.classList.remove("press");btn.classList.add("live");lbl.textContent="Lytter…";
+ return;
+}
+run();
+</script></body></html></x-embed>
+<aside>“Sådan byggede jeg det. Ikke med kode og ikke med smarte prompt-formler. Jeg sagde det bare højt, som jeg ville sige det til en kollega, med øhh og det hele. Mange af mine prompts taler jeg.” Mikrofonen trykkes ned og står og lytter, men der sker ikke mere, før du klikker. Klik, når du er klar: så skifter du til næste slide, og ordene begynder at komme. Ca. 30 sekunder.</aside>
+</section>

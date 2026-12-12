@@ -1,0 +1,47 @@
+<section id="interview" data-transition="fade">
+<p class="label">Kom godt i gang</p>
+<h2 style="margin-top:32px">Ved ikke, hvad I skal sige? <span class="hl">Lad den spørge.</span></h2>
+<x-embed style="position:absolute;left:128px;top:380px;width:1664px;height:560px"><!doctype html>
+<html><head><meta charset="utf-8"><style>
+html,body{margin:0;height:100%;background:transparent;font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif}
+.win{box-sizing:border-box;height:100%;background:#1d1c19;border:2px solid #2b2a26;border-radius:22px;padding:28px 40px;display:flex;flex-direction:column;gap:18px;overflow:hidden}
+.who{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:20px;letter-spacing:.14em;text-transform:uppercase;color:#a09a8f;margin:0 0 8px}
+.msg{opacity:0;transform:translateY(12px);transition:opacity .5s,transform .5s}
+.msg.on{opacity:1;transform:none}
+.me{align-self:flex-start;max-width:1250px}
+.bub{background:#2b2a26;color:#efebe2;border-radius:18px 18px 18px 4px;padding:16px 24px;font-size:28px;line-height:1.4}
+.ai{align-self:flex-end;max-width:1300px}
+.ai .who{text-align:right}
+.txt{color:#efebe2;font-size:28px;line-height:1.45;margin:0}
+.q{color:#efebe2;font-size:28px;line-height:1.45;margin:6px 0 0;opacity:0;transition:opacity .4s}
+.q.on{opacity:1}
+.q b{color:#ff7a52;font-weight:600;margin-right:10px}
+.chip{display:inline-flex;align-items:center;gap:14px;margin-top:14px;font-size:24px;padding:10px 22px;border-radius:999px;border:2px solid #ff7a52;color:#efebe2;opacity:0;transition:opacity .5s}
+.chip.on{opacity:1}
+.dot{width:14px;height:14px;border-radius:50%;background:#ff7a52}
+</style></head><body><div class="win" id="win"></div>
+<script>
+const W=document.getElementById("win"),w=ms=>new Promise(r=>setTimeout(r,ms));
+function add(cls,who,html){const d=document.createElement("div");d.className="msg "+cls;d.innerHTML='<p class="who">'+who+'</p>'+html;W.appendChild(d);requestAnimationFrame(()=>requestAnimationFrame(()=>d.classList.add("on")));return d}
+async function type(el,s,ms){for(const wd of s.split(" ")){el.textContent+=(el.textContent?" ":"")+wd;await w(ms)}}
+async function run(){
+ W.innerHTML="";
+ const a=add("me","Forstanderen",'<div class="bub"></div>');
+ await w(500);await type(a.querySelector(".bub"),"Jeg er ny med AI. Stil mig de spørgsmål, du har brug for, for at lære mig at kende. Og husk svarene.",90);
+ await w(900);
+ const b=add("ai","AI",'<p class="txt">Godt. Tre spørgsmål til at starte med:</p><p class="q"><b>1</b>Hvad er din rolle, og hvor arbejder du?</p><p class="q"><b>2</b>Hvad fylder mest i din kalender lige nu?</p><p class="q"><b>3</b>Vil du have svar korte og direkte eller grundige?</p>');
+ for(const q of b.querySelectorAll(".q")){await w(900);q.classList.add("on")}
+ await w(3500);
+ W.innerHTML="";
+ const c=add("me","Forstanderen",'<div class="bub"></div>');
+ await w(400);await type(c.querySelector(".bub"),"Forstander på en landbrugsskole med 300 elever. Lige nu fylder budget og et bestyrelsesmøde. Kort og direkte, tak.",90);
+ await w(900);
+ const d=add("ai","AI",'<p class="txt">Tak. Fremover får du korte svar, og jeg tager højde for, at du leder en landbrugsskole. Skal jeg kigge på bilagene til bestyrelsesmødet?</p><span class="chip"><span class="dot"></span>Hukommelse opdateret</span>');
+ await w(1200);d.querySelector(".chip").classList.add("on");
+ await w(9000);run();
+}
+run();
+</script></body></html></x-embed>
+<div class="footer"><p class="foot">Virker i ChatGPT, Claude og Copilot</p><div class="pg"></div></div>
+<aside>“Mange sidder og tænker: hvad skal jeg overhovedet fortælle den? Så vend det om. Bed den om at interviewe jer.” Lad animationen køre: forstanderen beder AI'en stille spørgsmål og huske svarene, AI'en spørger til rolle, kalender og svarstil, og til sidst er hukommelsen opdateret. “Det tager fem minutter at komme i gang. Fra næste samtale ved den, hvem den taler med. Og så bygger I videre på det, hver gang I bruger den.” Tilbyd at de kan prøve det med det samme, på telefonen, efter oplægget. Animationen starter forfra efter cirka et halvt minut. Ca. 2 minutter.</aside>
+</section>

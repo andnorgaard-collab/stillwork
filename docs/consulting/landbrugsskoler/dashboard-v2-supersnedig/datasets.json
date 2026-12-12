@@ -1,0 +1,13 @@
+{
+  "titel": "Christian Schultz' supersnedige dashboard",
+  "kilde": "Danske Landbrugsskolers elevtal, sendt af sekretariatet 7. december 2026",
+  "datasaet": {
+    "elevtal": "Elever pr. år (forår + efterår), med og uden Morsø og Landbrugsskolen Sjælland fra 2024.",
+    "eux": "Grundforløbselever hvert efterår fra 2015, delt i EUX og EUD (GF1, GF2 og mesterlære).",
+    "forloeb": "Elever pr. forår og efterår 2015 til 2026, lagt sammen i fem forløbstyper fra linjerne i regnearket.",
+    "praktik": "Elever og elever med uddannelsesaftale, EUD og EUX, seneste opgørelse.",
+    "praktiksteder": "Antal godkendte praktiksteder pr. speciale.",
+    "soegning": "Ansøgere direkte fra 9. og 10. klasse, 2013 til 2020.",
+    "uddannede": "Udstedte uddannelsesbeviser som landmand husdyr og planter, 2012 til 2020."
+  }
+}

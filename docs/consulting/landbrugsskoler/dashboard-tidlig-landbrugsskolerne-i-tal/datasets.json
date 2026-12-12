@@ -1,0 +1,14 @@
+{
+  "titel": "Landbrugsskolerne i tal",
+  "kilde": "Offentlige tal, hentet 5. december 2026",
+  "datasaet": {
+    "landbrugsskoler": {"beskrivelse": "Årselever på landbrugsuddannelsen i 2024 og skøn for 2035, afrundet, tabel 6 i ministeriets talmateriale på institutionsniveau (6.2.2026).", "link": "https://uvm.dk/media/l3zazzuo/talmateriale_-institutionsniveau-nordjylland_060226.pdf"},
+    "dalum_aarselever": {"beskrivelse": "Årselever i alt, tilskudsfinansieret og indtægtsdækket, Dalums årsrapport 2025.", "link": "https://dalumls.dk/wp-content/uploads/2026/04/Aarsrapport_2025-endelig.pdf"},
+    "dalum_forloeb": {"beskrivelse": "Årselever på grundforløb, hovedforløb og EUX 2020–2024, Dalums årsrapport 2024.", "link": "https://dalumls.dk/wp-content/uploads/2025/05/Aarsrapport-2024.pdf"},
+    "dalum_frafald": {"beskrivelse": "Frafald i procent på GF1 og GF2, 2019–2023, Dalums årsrapport 2024.", "link": "https://dalumls.dk/wp-content/uploads/2025/05/Aarsrapport-2024.pdf"},
+    "dalum_personale": {"beskrivelse": "Årsværk, årselever og årsværk pr. 100 årselever 2020–2025, Dalums årsrapporter 2024 og 2025.", "link": "https://dalumls.dk/wp-content/uploads/2026/04/Aarsrapport_2025-endelig.pdf"},
+    "dalum_taxameter": {"beskrivelse": "Statstilskud fordelt på taxametre og tilskudsårselever 2023–2025, note 1 i årsrapporterne 2024 og 2025.", "link": "https://dalumls.dk/wp-content/uploads/2026/04/Aarsrapport_2025-endelig.pdf"},
+    "skole_personale": {"beskrivelse": "Årselever, årsværk og undervisningsårsværk pr. 100 årselever for Dalum, Gråsten og Kold College, årsrapporter 2024 og 2025."}
+  },
+  "visninger": ["Årselever pr. årsværk for valgt skole og sammenligning", "Årselever på landbrugsuddannelsen pr. skole med filtre (region, type, mål)", "Dybere tal for Dalum: forløb, frafald, taxameter pr. årselev"]
+}
