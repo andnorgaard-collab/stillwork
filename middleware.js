@@ -1,17 +1,20 @@
-// Basic auth for the private renovation dashboard at /mellemvangen.
-// Credentials are set as Vercel environment variables:
+// Basic auth for the private pages:
+//   /mellemvangen  the renovation dashboard
+//   /besog         the visits dashboard and its data at /api/besog
+// Credentials are Vercel environment variables:
 //   MELLEMVANGEN_USER and MELLEMVANGEN_PASS
+//   BESOG_USER and BESOG_PASS (optional; without them /besog uses the Mellemvangen login)
 // If they are missing, the page stays locked.
 
 export const config = {
-  matcher: ['/mellemvangen', '/mellemvangen/:path*'],
+  matcher: ['/mellemvangen', '/mellemvangen/:path*', '/besog', '/besog/:path*', '/api/besog'],
 };
 
-function deny(message) {
+function deny(message, realm) {
   return new Response(message, {
     status: 401,
     headers: {
-      'WWW-Authenticate': 'Basic realm="Mellemvangen", charset="UTF-8"',
+      'WWW-Authenticate': `Basic realm="${realm}", charset="UTF-8"`,
       'Cache-Control': 'no-store',
       'X-Robots-Tag': 'noindex, nofollow, noarchive',
       'Content-Type': 'text/plain; charset=utf-8',
@@ -27,24 +30,27 @@ function safeEqual(a, b) {
 }
 
 export default function middleware(request) {
-  const user = process.env.MELLEMVANGEN_USER;
-  const pass = process.env.MELLEMVANGEN_PASS;
-  if (!user || !pass) return deny('Locked.');
+  const path = new URL(request.url).pathname;
+  const besog = path.startsWith('/besog') || path.startsWith('/api/besog');
+  const realm = besog ? 'Stillwork besog' : 'Mellemvangen';
+  const user = (besog && process.env.BESOG_USER) || process.env.MELLEMVANGEN_USER;
+  const pass = (besog && process.env.BESOG_PASS) || process.env.MELLEMVANGEN_PASS;
+  if (!user || !pass) return deny('Locked.', realm);
 
   const header = request.headers.get('authorization') || '';
   const [scheme, encoded] = header.split(' ');
-  if (scheme !== 'Basic' || !encoded) return deny('Login required.');
+  if (scheme !== 'Basic' || !encoded) return deny('Login required.', realm);
 
   let decoded = '';
   try {
     decoded = atob(encoded);
   } catch {
-    return deny('Login required.');
+    return deny('Login required.', realm);
   }
   const i = decoded.indexOf(':');
   const u = decoded.slice(0, i);
   const p = decoded.slice(i + 1);
-  if (i < 0 || !safeEqual(u, user) || !safeEqual(p, pass)) return deny('Login required.');
+  if (i < 0 || !safeEqual(u, user) || !safeEqual(p, pass)) return deny('Login required.', realm);
 
-  // Authorized: let the request continue to the static files.
+  // Authorized: let the request continue.
 }

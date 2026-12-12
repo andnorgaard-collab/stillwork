@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="da">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive">
+<title>Besøg · Stillwork</title>
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+<!-- No analytics script here on purpose: looking at the numbers should not add to them. -->
+<style>
+body { min-height: 100vh; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px var(--gutter) 64px; }
+.top { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.top a.home { font-family: var(--serif); font-size: 26px; color: var(--ink); text-decoration: none; letter-spacing: -.01em; }
+.stamp { font-family: var(--mono); font-size: 12px; color: var(--graphite); }
+h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(34px, 7vw, 54px); line-height: 1.05; letter-spacing: -.015em; margin: 36px 0 12px; text-wrap: balance; }
+h1 em { font-style: italic; color: var(--ember); }
+.lede { color: var(--graphite); font-size: 17px; max-width: 40em; }
+h2 { font-family: var(--serif); font-weight: 400; font-size: 28px; margin: 48px 0 14px; }
+.panel { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 18px; }
+.num { font-family: var(--mono); font-variant-numeric: tabular-nums; }
+.demo { display: inline-block; margin-top: 14px; font-family: var(--mono); font-size: 12px; color: var(--graphite); border: 1px dashed var(--pencil); border-radius: 6px; padding: 4px 8px; }
+
+/* Daily chart */
+.chart { position: relative; margin-top: 26px; }
+.chart svg { display: block; width: 100%; height: 150px; overflow: visible; }
+.chart .bar { fill: var(--ember); }
+.chart .bar.old { fill: var(--pencil); }
+.chart .hit { fill: transparent; cursor: default; }
+.chart .base { stroke: var(--rule); stroke-width: 1; }
+.chart-axis { display: flex; justify-content: space-between; font-family: var(--mono); font-size: 11px; color: var(--graphite); margin-top: 6px; }
+.tip { position: absolute; pointer-events: none; background: var(--ink); color: var(--paper); font-size: 13px; padding: 6px 9px; border-radius: 8px; white-space: nowrap; transform: translate(-50%, -100%); opacity: 0; transition: opacity .12s; }
+.tip.on { opacity: 1; }
+.legend { display: flex; gap: 16px; font-size: 13px; color: var(--graphite); margin-top: 10px; }
+.legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; vertical-align: -1px; }
+
+/* Cards */
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 12px; }
+.card { background: var(--surface); border: 1px solid var(--rule); border-radius: var(--radius); padding: 16px 16px 14px; display: flex; flex-direction: column; gap: 8px; }
+.card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; }
+.card h3 { font-family: var(--sans); font-weight: 600; font-size: 16px; }
+.card .what { font-size: 13px; color: var(--graphite); }
+.big { font-family: var(--serif); font-size: 40px; line-height: 1; }
+.big small { font-family: var(--sans); font-size: 13px; color: var(--graphite); margin-left: 6px; }
+.trend { font-size: 13px; }
+.trend.up { color: var(--moss); }
+.trend.down { color: var(--ember); }
+.trend.flat { color: var(--graphite); }
+.lede .trend { font-size: inherit; }
+.mini { display: block; width: 100%; height: 34px; }
+.mini rect { fill: var(--ink); opacity: .75; }
+.mini rect.zero { fill: var(--rule); opacity: 1; }
+.meta { display: flex; justify-content: space-between; gap: 10px; font-size: 12px; color: var(--graphite); flex-wrap: wrap; }
+.parts { font-size: 13px; color: var(--graphite); border-top: 1px solid var(--rule); padding-top: 8px; display: grid; gap: 2px; }
+.parts div { display: flex; justify-content: space-between; }
+.note { font-size: 13px; background: var(--paper-deep); border-radius: 8px; padding: 7px 9px; }
+.quiet { margin-top: 14px; color: var(--graphite); font-size: 14px; }
+
+/* Lists */
+.cols { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+.cols h3 { font-family: var(--sans); font-weight: 600; font-size: 15px; margin-bottom: 10px; }
+.row { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 10px; align-items: center; font-size: 14px; padding: 5px 0; }
+.row .lbl { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.row .track { grid-column: 1 / -1; height: 6px; background: var(--paper-deep); border-radius: 3px; overflow: hidden; }
+.row .fill { height: 100%; background: var(--cobalt); border-radius: 3px; }
+.split { display: flex; height: 14px; border-radius: 4px; overflow: hidden; gap: 2px; margin: 4px 0 10px; }
+.split span:nth-child(1) { background: var(--cobalt); }
+.split span:nth-child(2) { background: var(--moss); }
+.split span:nth-child(3) { background: var(--pencil); }
+.split-legend { display: grid; gap: 4px; font-size: 14px; }
+.split-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 7px; }
+
+.fine { margin-top: 48px; font-size: 13px; color: var(--graphite); max-width: 44em; display: grid; gap: 6px; }
+.setup ol { margin: 10px 0 0 20px; display: grid; gap: 8px; }
+.setup code { font-family: var(--mono); font-size: 13px; background: var(--paper-deep); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="home" href="/">Stillwork</a>
+    <span class="stamp" id="stamp">Henter tal …</span>
+  </div>
+  <main id="app"><h1>Besøg</h1><p class="lede">Et øjeblik …</p></main>
+</div>
+<script>
+(() => {
+  // What Anders builds, and which addresses belong to each. Longest matching prefix wins.
+  const GROUPS = [
+    { id: 'sos', name: 'Søsterstjerner', what: 'Pigernes spil', parts: [['Spillet', ['/sosterstjerner']], ['Forklaringen på Work', ['/projects/sosterstjerner']]] },
+    { id: 'consulting', name: 'Consulting', what: 'Konsulentsiden', parts: [['Siden', ['/consulting']]], mark: { day: '2026-12-15', label: 'Efter oplægget 15. dec.' } },
+    { id: 'foremind', name: 'Foremind', what: 'Den skjulte salgsside', parts: [['Siden', ['/foremind']]] },
+    { id: 'eagles', name: 'Eagles', what: 'Holdets check-in', parts: [['Siden', ['/eagles']]] },
+    { id: 'talons', name: 'Talons', what: 'Demoen fra Work', parts: [['Siden', ['/talons']]] },
+    { id: 'coffee', name: 'CoffeeBuddies', what: 'Kaffe-appen', parts: [['Siden', ['/coffeebuddies']]] },
+    { id: 'sitefellow', name: 'Sitefellow', what: 'Idéen til håndværkere', parts: [['Siden', ['/sitefellow']]] },
+    { id: 'mellem', name: 'Mellemvangen', what: 'Byggesagen', parts: [['Siden', ['/mellemvangen']]] },
+    { id: 'skoler', name: 'Landbrugsskolerne', what: 'Dashboardene til bestyrelsen', parts: [['Dashboardet', ['/christianschultzsupersnedigedashboard']], ['Version 0.1', ['/hvadclaudekunnefindepaa5min']]] },
+    { id: 'selskabet', name: 'Selskabet', what: 'Gaven til Melanie', parts: [['Spillet', ['/selskabet']]] },
+    { id: 'blindet', name: 'Blindet', what: 'Spillet til kollegerne', parts: [['Spillet', ['/blindet']]] },
+    { id: 'stillwork', name: 'Stillwork selv', what: 'Forside, About, Work, Contact', parts: [['Forsiden', ['=/']], ['About', ['/about']], ['Work', ['/work']], ['Contact', ['/contact']], ['Brand', ['/brand']]] },
+    { id: 'old', name: 'Tidligere projekter', what: 'Holdånd, Madtruck', parts: [['Siderne', ['/projects', '/madtruck']]] },
+  ];
+  const OTHER = { id: 'other', name: 'Andet', what: 'Adresser uden for listen', parts: [['Andet', []]] };
+
+  const $ = s => document.querySelector(s);
+  const app = $('#app');
+  const fmt = n => n.toLocaleString('da-DK');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+  const DAY = 864e5;
+  const dayKey = d => d.toISOString().slice(0, 10);
+  const dayName = (k, opts) => new Date(k + 'T12:00:00Z').toLocaleDateString('da-DK', opts || { weekday: 'long', day: 'numeric', month: 'long' });
+
+  function norm(p) {
+    p = String(p || '').toLowerCase().split('?')[0].split('#')[0];
+    if (p.length > 1) p = p.replace(/\/+$/, '').replace(/\/index\.html$/, '');
+    return p || '/';
+  }
+  // path -> [group, part index]
+  function locate(path) {
+    const p = norm(path);
+    let best = null, len = -1;
+    for (const g of GROUPS) g.parts.forEach(([, pres], i) => {
+      for (const pre of pres) {
+        if (pre.startsWith('=')) { if (p === pre.slice(1) && pre.length > len) { best = [g, i]; len = pre.length; } }
+        else if ((p === pre || p.startsWith(pre + '/')) && pre.length > len) { best = [g, i]; len = pre.length; }
+      }
+    });
+    return best || [OTHER, 0];
+  }
+
+  function trendWords(now, before) {
+    if (now === 0 && before === 0) return ['flat', 'Stille begge uger'];
+    if (before === 0) return ['up', 'Nyt liv i denne uge'];
+    if (now === 0) return ['down', `Stille i denne uge (${fmt(before)} ugen før)`];
+    const ch = (now - before) / before;
+    if (Math.abs(now - before) < 3 || Math.abs(ch) < .2) return ['flat', `Som ugen før (${fmt(before)})`];
+    return ch > 0 ? ['up', `Flere end ugen før (${fmt(before)})`] : ['down', `Færre end ugen før (${fmt(before)})`];
+  }
+  function lastSeen(days, keys) {
+    for (let i = days.length - 1; i >= 0; i--) if (days[i] > 0) {
+      const ago = days.length - 1 - i;
+      return ago === 0 ? 'Senest i dag' : ago === 1 ? 'Senest i går' : `Senest for ${ago} dage siden`;
+    }
+    return 'Ingen besøg i 30 dage';
+  }
+  function friendlyRef(h) {
+    h = (h || '').toLowerCase().replace(/^www\./, '');
+    if (!h) return 'Direkte (link i en besked, bogmærke, skrevet ind)';
+    if (h === 'others') return 'Andre steder';
+    if (/(^|\.)google\./.test(h)) return 'Google';
+    if (/linkedin|lnkd\.in/.test(h)) return 'LinkedIn';
+    if (/facebook|fb\.com|fb\.me/.test(h)) return 'Facebook';
+    if (/instagram/.test(h)) return 'Instagram';
+    if (h === 't.co' || h === 'x.com' || h === 'twitter.com') return 'X';
+    if (/bing\./.test(h)) return 'Bing';
+    if (/duckduckgo/.test(h)) return 'DuckDuckGo';
+    if (/chatgpt|openai/.test(h)) return 'ChatGPT';
+    if (/claude\.ai/.test(h)) return 'Claude';
+    if (/teams\.microsoft|statics\.teams/.test(h)) return 'Teams';
+    if (/mail\.|outlook/.test(h)) return 'E-mail';
+    return h;
+  }
+  const regionNames = (() => { try { return new Intl.DisplayNames(['da'], { type: 'region' }); } catch { return null; } })();
+  const countryName = c => !c ? 'Ukendt' : c.toLowerCase() === 'others' ? 'Andre lande' : (regionNames?.of(c.toUpperCase()) || c);
+  const deviceName = d => ({ mobile: 'Telefon', desktop: 'Computer', tablet: 'Tablet' }[(d || '').toLowerCase()] || (d || 'Ukendt'));
+
+  function spark(days, keys) {
+    const max = Math.max(1, ...days), w = 100 / days.length;
+    return `<svg class="mini" viewBox="0 0 100 34" preserveAspectRatio="none" aria-hidden="true">${days.map((v, i) => {
+      const h = v ? Math.max(3, v / max * 32) : 2;
+      return `<rect class="${v ? '' : 'zero'}" x="${(i * w + w * .12).toFixed(2)}" y="${(34 - h).toFixed(2)}" width="${(w * .76).toFixed(2)}" height="${h.toFixed(2)}" rx=".6"><title>${dayName(keys[i], { day: 'numeric', month: 'short' })}: ${v}</title></rect>`;
+    }).join('')}</svg>`;
+  }
+
+  function render(data, demo) {
+    // Thirty day keys, oldest first, ending with the last day in the data.
+    const end = new Date((data.until || dayKey(new Date())) + 'T00:00:00Z');
+    const keys = Array.from({ length: 30 }, (_, i) => dayKey(new Date(end.getTime() - (29 - i) * DAY)));
+    const idx = Object.fromEntries(keys.map((k, i) => [k, i]));
+    const dailyMap = Object.fromEntries((data.daily || []).map(r => [r.day, r.visitors]));
+    const daily = keys.map(k => dailyMap[k] || 0);
+    const hasDays = (data.paths || []).some(r => r.day);
+
+    const all = [...GROUPS, OTHER];
+    const stats = new Map(all.map(g => [g.id, { g, days: Array(30).fill(0), parts: g.parts.map(() => ({ week: 0, month: 0 })), month: 0, since: 0 }]));
+    for (const r of data.paths || []) {
+      const [g, pi] = locate(r.path);
+      const s = stats.get(g.id);
+      const v = r.visitors || 0;
+      s.month += v; s.parts[pi].month += v;
+      if (r.day && idx[r.day] != null) {
+        const i = idx[r.day];
+        s.days[i] += v;
+        if (i >= 23) s.parts[pi].week += v;
+        if (g.mark && r.day >= g.mark.day) s.since += v;
+      }
+    }
+    const sum = (a, from, to) => a.slice(from, to).reduce((x, y) => x + y, 0);
+    for (const s of stats.values()) { s.week = sum(s.days, 23, 30); s.prev = sum(s.days, 16, 23); }
+
+    const week = sum(daily, 23, 30), prev = sum(daily, 16, 23), today = daily[29];
+    const [tk, tw] = trendWords(week, prev);
+    // His projects first, busiest on top. The site's own pages and the rest come last.
+    const tail = id => id === 'stillwork' ? 1 : id === 'other' ? 2 : 0;
+    const ranked = [...stats.values()].filter(s => s.month > 0).sort((a, b) => (tail(a.g.id) - tail(b.g.id)) || (b.week - a.week) || (b.month - a.month));
+    const quiet = all.filter(g => g.id !== 'other' && stats.get(g.id).month === 0).map(g => g.name);
+    const busiest = ranked.filter(s => !tail(s.g.id) && s.week > 0).slice(0, 2).map(s => s.g.name);
+
+    const headline = week === 0
+      ? 'En stille uge <em>på stillwork</em>.'
+      : `<span class="num">${fmt(week)}</span> besøg de sidste 7 dage${busiest.length ? `, mest på <em>${busiest.join('</em> og <em>')}</em>` : ''}.`;
+
+    const card = s => {
+      const g = s.g, [k, w] = trendWords(s.week, s.prev);
+      const parts = g.parts.length > 1 ? `<div class="parts">${g.parts.map(([lbl], i) => `<div><span>${esc(lbl)}</span><span class="num">${fmt(s.parts[i].week)} / ${fmt(s.parts[i].month)}</span></div>`).join('')}<div style="font-size:11px"><span>denne uge / 30 dage</span></div></div>` : '';
+      const mark = g.mark && data.until >= g.mark.day ? `<div class="note">${esc(g.mark.label)}: <b class="num">${fmt(s.since)}</b> besøg</div>` : '';
+      return `<article class="card">
+        <div class="card-head"><div><h3>${esc(g.name)}</h3><div class="what">${esc(g.what)}</div></div></div>
+        <div class="big num">${fmt(s.week)}<small>denne uge</small></div>
+        <div class="trend ${k}">${w}</div>
+        ${hasDays ? spark(s.days, keys) : ''}
+        <div class="meta"><span>${hasDays ? lastSeen(s.days) : ''}</span><span class="num">${fmt(s.month)} på 30 dage</span></div>
+        ${mark}${parts}
+      </article>`;
+    };
+
+    const listRows = (rows, label, max) => {
+      const total = rows.reduce((a, r) => a + r.visitors, 0) || 1;
+      const top = Math.max(1, ...rows.map(r => r.visitors));
+      return rows.length ? rows.map(r => `<div class="row"><span class="lbl">${esc(label(r.key))}</span><span class="num">${Math.round(r.visitors / total * 100)} %</span><span class="track"><span class="fill" style="display:block;width:${(r.visitors / top * 100).toFixed(1)}%"></span></span></div>`).join('') : '<p class="what">Ingen tal endnu.</p>';
+    };
+    // Merge referrers that read the same in plain words, and leave out stillwork itself.
+    const refMap = new Map();
+    for (const r of data.referrers || []) {
+      if (/stillwork\.dk$/.test((r.key || '').toLowerCase())) continue;
+      const k = friendlyRef(r.key);
+      refMap.set(k, (refMap.get(k) || 0) + r.visitors);
+    }
+    const refs = [...refMap].map(([key, visitors]) => ({ key, visitors })).sort((a, b) => b.visitors - a.visitors).slice(0, 7);
+    const countries = (data.countries || []).slice().sort((a, b) => b.visitors - a.visitors).slice(0, 6);
+    const devices = (data.devices || []).slice().sort((a, b) => b.visitors - a.visitors);
+    const devTotal = devices.reduce((a, r) => a + r.visitors, 0) || 1;
+
+    const max = Math.max(1, ...daily);
+    const bw = 100 / 30;
+    const bars = daily.map((v, i) => {
+      const h = v ? Math.max(1.5, v / max * 100) : 0;
+      return `<rect class="bar ${i < 23 ? 'old' : ''}" x="${(i * bw + bw * .14).toFixed(2)}" y="${(100 - h).toFixed(2)}" width="${(bw * .72).toFixed(2)}" height="${h.toFixed(2)}" rx=".8"/>` +
+        `<rect class="hit" data-i="${i}" x="${(i * bw).toFixed(2)}" y="0" width="${bw.toFixed(2)}" height="100"/>`;
+    }).join('');
+
+    app.innerHTML = `
+      <h1>${headline}</h1>
+      <p class="lede"><span class="trend ${tk}">${tw}.</span> ${today ? `I dag indtil nu: <span class="num">${fmt(today)}</span>.` : 'Ingen besøg i dag endnu.'}</p>
+      ${demo ? '<span class="demo">Eksempeldata, ikke rigtige tal</span>' : ''}
+      <div class="chart" id="chart">
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" role="img" aria-label="Besøg pr. dag de sidste 30 dage">${bars}<line class="base" x1="0" y1="100" x2="100" y2="100" vector-effect="non-scaling-stroke"/></svg>
+        <div class="chart-axis"><span>${dayName(keys[0], { day: 'numeric', month: 'short' })}</span><span>${dayName(keys[15], { day: 'numeric', month: 'short' })}</span><span>i dag</span></div>
+        <div class="legend"><span><i style="background:var(--ember)"></i>De sidste 7 dage</span><span><i style="background:var(--pencil)"></i>Før</span></div>
+        <div class="tip" id="tip"></div>
+      </div>
+
+      <h2>Dine ting</h2>
+      <div class="cards">${ranked.map(card).join('')}</div>
+      ${quiet.length ? `<p class="quiet">Ingen besøg de sidste 30 dage: ${quiet.map(esc).join(', ')}.</p>` : ''}
+
+      <h2>Hvem kigger forbi</h2>
+      <div class="cols">
+        <div class="panel"><h3>Hvor de kommer fra</h3>${listRows(refs, k => k)}</div>
+        <div class="panel"><h3>Lande</h3>${listRows(countries, countryName)}</div>
+        <div class="panel"><h3>Telefon eller computer</h3>
+          <div class="split">${devices.slice(0, 3).map(d => `<span style="width:${(d.visitors / devTotal * 100).toFixed(1)}%"></span>`).join('')}</div>
+          <div class="split-legend">${devices.slice(0, 3).map((d, i) => `<div><i style="background:${['var(--cobalt)', 'var(--moss)', 'var(--pencil)'][i]}"></i>${esc(deviceName(d.key))} <span class="num">${Math.round(d.visitors / devTotal * 100)} %</span></div>`).join('') || '<p class="what">Ingen tal endnu.</p>'}</div>
+        </div>
+      </div>
+
+      <div class="fine">
+        <p>Tallene er fra Vercel Web Analytics og dækker de sidste 30 dage, som er alt, Hobby-planen gemmer. Et besøg er en person på en side en given dag. Dine egne besøg tæller med.</p>
+        <p>Søsterstjerner tæller som én side, så bogstavjagten, Taltoget og Stævnedagen kan ikke skilles ad. Mellemvangen og Foremind tælles fra 12. december 2026.</p>
+      </div>`;
+
+    // Hover and tap on the daily chart.
+    const chart = $('#chart'), tip = $('#tip');
+    chart.querySelectorAll('.hit').forEach(el => {
+      const show = () => {
+        const i = +el.dataset.i, r = el.getBoundingClientRect(), c = chart.getBoundingClientRect();
+        tip.innerHTML = `${dayName(keys[i])}: <b>${fmt(daily[i])}</b>`;
+        const x = Math.min(Math.max(r.left - c.left + r.width / 2, 80), c.width - 80);
+        tip.style.left = x + 'px';
+        tip.style.top = (150 - (daily[i] / max) * 150 - 8) + 'px';
+        tip.classList.add('on');
+      };
+      el.addEventListener('mouseenter', show);
+      el.addEventListener('click', show);
+      el.addEventListener('mouseleave', () => tip.classList.remove('on'));
+    });
+
+    const t = new Date(data.fetchedAt || Date.now());
+    $('#stamp').textContent = `Opdateret ${t.toLocaleTimeString('da-DK', { hour: '2-digit', minute: '2-digit' })}`;
+  }
+
+  function demoData() {
+    // Made-up numbers in the right shape, so the page can be checked without a token.
+    const until = new Date(), keys = Array.from({ length: 30 }, (_, i) => dayKey(new Date(until.getTime() - (29 - i) * DAY)));
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const plan = { '/': 6, '/about/': 3, '/work/': 3, '/contact/': 1, '/consulting/': 2, '/sosterstjerner/': 3, '/projects/sosterstjerner/': .6, '/eagles/': 2.2, '/talons/': .5, '/coffeebuddies/': .4, '/foremind/': .3, '/mellemvangen/': 1, '/christianschultzsupersnedigedashboard/': .8, '/selskabet/': .2 };
+    const paths = [];
+    keys.forEach((k, i) => {
+      const dow = new Date(k).getUTCDay();
+      for (const [p, base] of Object.entries(plan)) {
+        let v = base * (0.4 + rnd() * 1.2) * (i > 22 ? 1.4 : 1);
+        if (p === '/eagles/' && dow !== 2) v *= .2;
+        if (p === '/sosterstjerner/' && (dow === 0 || dow === 6)) v *= 2;
+        v = Math.round(v);
+        if (v) paths.push({ day: k, path: p, visitors: v, pageviews: v + Math.round(rnd() * v) });
+      }
+    });
+    const byDay = {}; paths.forEach(r => byDay[r.day] = (byDay[r.day] || 0) + r.visitors);
+    return {
+      since: keys[0], until: keys[29], fetchedAt: new Date().toISOString(),
+      daily: keys.map(k => ({ day: k, visitors: Math.round((byDay[k] || 0) * .85), pageviews: byDay[k] || 0 })),
+      paths,
+      referrers: [{ key: '', visitors: 210 }, { key: 'www.linkedin.com', visitors: 48 }, { key: 'www.google.com', visitors: 31 }, { key: 'stillwork.dk', visitors: 90 }, { key: 'l.facebook.com', visitors: 9 }, { key: 'Others', visitors: 6 }],
+      countries: [{ key: 'DK', visitors: 260 }, { key: 'SE', visitors: 14 }, { key: 'DE', visitors: 9 }, { key: 'US', visitors: 8 }, { key: 'NO', visitors: 4 }],
+      devices: [{ key: 'mobile', visitors: 190 }, { key: 'desktop', visitors: 120 }, { key: 'tablet', visitors: 28 }],
+    };
+  }
+
+  function problem(kind, detail) {
+    $('#stamp').textContent = '';
+    if (kind === 'missing_token') {
+      app.innerHTML = `<h1>Næsten klar.</h1>
+        <div class="panel setup"><p>Siden mangler en nøgle, så den må læse dine tal hos Vercel. Det tager to minutter:</p>
+        <ol>
+          <li>Lav en token på <a href="https://vercel.com/account/settings/tokens">vercel.com/account/settings/tokens</a>. Kald den "besog", og giv den adgang til det scope, hvor stillwork ligger.</li>
+          <li>Gå til projektet stillwork på Vercel, Settings, Environment Variables, og tilføj <code>VERCEL_ANALYTICS_TOKEN</code> med token'en som værdi.</li>
+          <li>Lav en redeploy (Deployments, de tre prikker, Redeploy), og genindlæs siden her.</li>
+        </ol>
+        <p style="margin-top:12px">Hedder projektet noget andet end "stillwork" hos Vercel, så tilføj også <code>VERCEL_ANALYTICS_PROJECT</code> med navnet.</p></div>
+        <p class="quiet"><a href="?demo">Se siden med eksempeldata</a></p>`;
+    } else {
+      app.innerHTML = `<h1>Vercel svarede ikke som ventet.</h1>
+        <div class="panel"><p>Fejl: <span class="num">${esc(kind)}${detail ? ' · ' + esc(detail) : ''}</span></p>
+        <p class="what" style="margin-top:8px">Tjek, at token'en har adgang til det scope, hvor projektet ligger, og at Web Analytics er slået til.</p></div>
+        <p class="quiet"><a href="?demo">Se siden med eksempeldata</a></p>`;
+    }
+  }
+
+  if (new URLSearchParams(location.search).has('demo')) { render(demoData(), true); return; }
+  fetch('/api/besog', { credentials: 'same-origin' })
+    .then(async r => ({ ok: r.ok, body: await r.json().catch(() => ({})) }))
+    .then(({ ok, body }) => ok ? render(body, false) : problem(body.error || 'ukendt', body.status ? `HTTP ${body.status}${body.detail ? ', ' + body.detail : ''}` : ''))
+    .catch(() => problem('netværk'));
+})();
+</script>
+</body>
+</html>
