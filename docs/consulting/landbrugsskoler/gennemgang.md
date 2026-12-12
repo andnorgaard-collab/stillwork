@@ -26,7 +26,7 @@ Gennemgået 12. december 2026 ud fra `docs/konsulent-metode.md`. Præsentationen
 
 ## Længde og tempo
 
-9. **61 minutter er langt for en bestyrelse.** Spørg Christian, hvor lang tid du har. Hvis det er 45 minutter, kan du spare ca. 15 minutter sådan her:
+9. **61 minutter er for meget til en time.** Anders har en time i alt. Med spørgsmål, snakken to og to og lidt forsinkelse ved start skal talenoterne ned på ca. 45 til 48 minutter. Ca. 15 minutter kan spares sådan her:
    - Læg prompt og prompt2 sammen (de har samme overskrift).
    - Læg halvaar og platform sammen til én slide om, at det ændrer sig hurtigt, og at kompetencen flytter med.
    - Læg kontekst, interview og opgave sammen til to slides: "Fortæl, hvem I er" (med interviewet som demo) og "Giv et ordentligt opdrag".
