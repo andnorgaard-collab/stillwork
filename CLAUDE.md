@@ -28,6 +28,7 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 | `/` | Forside med sloganet | en | Fælles stil |
 | `/about/`, `/work/`, `/contact/` | Kernesider | en | Work viser projekterne |
 | `/brand/` | Stillwork-identiteten | en | |
+| `/consulting/` | Anders' ydelser som AI-konsulent: præsentationer fra egne data, AI i praksis, små værktøjer | en | Fælles stil. Linkes fra About og Contact, ikke fra nav. Casen om landbrugsskole-dashboardet nævnes uden link, fordi dashboardet er skjult |
 | `/projects/`, `/projects/holdaand/`, `/madtruck/` | Tidligere projekter | en | Billeder og video i `img/` og `video/` |
 | `/projects/sosterstjerner/` | Forklaringsside om Søsterstjerner | en | Work-kortet linker hertil, og siden linker videre til spillet. Pigerne nævnes uden navne. Screenshots i `img/` |
 | `/sitefellow/` | Software-idé til håndværkere | en | Egen stil |
