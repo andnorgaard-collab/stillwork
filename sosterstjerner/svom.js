@@ -10,7 +10,10 @@ const S_LEVELS = [null,
   { name:"Mesterskab", text:"Tal op til 1000" }
 ];
 const S_MATES = ["Ida","Freja","Alma","Ella","Maja","Clara","Liva","Nora","Agnes","Emma","Sofie","Karla"];
-const S_MINE = [["50fri","50 m fri"],["50ryg","50 m ryg"],["50bryst","50 m bryst"],["25fly","25 m butterfly"],["100fri","100 m fri"]];
+const S_MINE = [["50fri","50 m fri"],["50ryg","50 m ryg"],["50bryst","50 m bryst"],["25fly","25 m butterfly"],["50fly","50 m butterfly"],["100fri","100 m fri"]];
+/* Charlies egne bedste tider fra stævneresultaterne (25 m bassin, september 2026), afrundet til hele sekunder.
+   Gælder, indtil der skrives en nyere tid under "Dine bedste tider". */
+const S_KNOWN = { "50ryg":52, "50bryst":59, "25fly":25, "50fly":58, "100fri":99 };
 const S_RIGHT = ["Ja! Lige i mål!","Sådan! Det passer!","Plask! Rigtigt!","Flot regnet!","Topsvømmet!","Præcis!"];
 
 const sRnd = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -234,7 +237,7 @@ if (typeof document !== "undefined") (function swimUi() {
   let s = load();
   let meet = null;
 
-  function load() { try { const v = JSON.parse(localStorage.getItem(S_KEY)) || {}; return { ...S_DEFAULT, ...v, medals:{ ...S_DEFAULT.medals, ...(v.medals || {}) }, mine:{ ...(v.mine || {}) } }; } catch { return { ...S_DEFAULT, medals:{ ...S_DEFAULT.medals }, mine:{} }; } }
+  function load() { try { const v = JSON.parse(localStorage.getItem(S_KEY)) || {}; return { ...S_DEFAULT, ...v, medals:{ ...S_DEFAULT.medals, ...(v.medals || {}) }, mine:{ ...S_KNOWN, ...(v.mine || {}) } }; } catch { return { ...S_DEFAULT, medals:{ ...S_DEFAULT.medals }, mine:{ ...S_KNOWN } }; } }
   function save() { try { localStorage.setItem(S_KEY, JSON.stringify(s)); } catch {} }
   function medalLine() { const m = s.medals; return s.meets ? `${m.gold} 🥇 · ${m.silver} 🥈 · ${m.bronze} 🥉` : "Ingen stævner endnu"; }
 
