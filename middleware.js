@@ -3,8 +3,8 @@
 //   /besog         the visits dashboard and its data at /api/besog
 // Credentials are Vercel environment variables:
 //   MELLEMVANGEN_USER and MELLEMVANGEN_PASS
-//   BESOG_USER and BESOG_PASS (optional; without them /besog uses the Mellemvangen login)
-// If they are missing, the page stays locked.
+//   BESOG_USER and BESOG_PASS (optional: without them /besog is open, only hidden by noindex)
+// If the Mellemvangen ones are missing, that page stays locked.
 
 export const config = {
   matcher: ['/mellemvangen', '/mellemvangen/:path*', '/besog', '/besog/:path*', '/api/besog'],
@@ -33,8 +33,9 @@ export default function middleware(request) {
   const path = new URL(request.url).pathname;
   const besog = path.startsWith('/besog') || path.startsWith('/api/besog');
   const realm = besog ? 'Stillwork besog' : 'Mellemvangen';
-  const user = (besog && process.env.BESOG_USER) || process.env.MELLEMVANGEN_USER;
-  const pass = (besog && process.env.BESOG_PASS) || process.env.MELLEMVANGEN_PASS;
+  const user = besog ? process.env.BESOG_USER : process.env.MELLEMVANGEN_USER;
+  const pass = besog ? process.env.BESOG_PASS : process.env.MELLEMVANGEN_PASS;
+  if (besog && (!user || !pass)) return; // Anders asked for /besog without a login.
   if (!user || !pass) return deny('Locked.', realm);
 
   const header = request.headers.get('authorization') || '';
