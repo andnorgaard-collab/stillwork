@@ -1,7 +1,7 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-12-15T09:52',
+  updated: '2026-12-16T09:52',
   updatedNote: 'Nyt 15/12: Nordpil har ikke sendt et løsningsforslag inden fristen mandag 14/12. Anders har skrevet til Casper Kowalczyk, at brevet til Nordpil kan gå afsted i dag som aftalt, og bedt om et opkald først for at tale processen igennem. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
   frame: 1700000,
 
