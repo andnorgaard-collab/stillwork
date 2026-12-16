@@ -14,7 +14,7 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 ## Opbygning
 - Ren statisk HTML, ingen build-step og ingen package.json. Hver side er en mappe med `index.html`.
 - Fælles filer: `style.css` (identitet og design tokens), `site.js` (header, årstal, nav-prik), `favicon.svg`.
-- Kernesiderne bruger det fælles header-markup med SVG-wordmark og nav (About, Work, Contact). Kopiér det fra en eksisterende side, når du laver en ny.
+- Kernesiderne bruger det fælles header-markup med SVG-wordmark og nav (About, Work, Consulting, Contact). Kopiér det fra en eksisterende side, når du laver en ny.
 - `docs/` rummer interne noter, som ikke udgives (står i `.vercelignore`). `docs/konsulent-metode.md` er metoden for konsulentopgaver: læs den, før en ny opgave går i gang. `docs/consulting/landbrugsskoler/` rummer kopier af præsentation og dashboard-data til Danske Landbrugsskoler plus en gennemgang af præsentationen.
 - `vercel.json` sætter `noindex`-headers. `middleware.js` beskytter `/mellemvangen` med Basic Auth via Vercel-miljøvariablerne `MELLEMVANGEN_USER` og `MELLEMVANGEN_PASS`, og `/besog` plus `/api/besog` kun hvis `BESOG_USER`/`BESOG_PASS` er sat. Uden dem er besøgssiden åben, fordi Anders ville have den uden login.
 - `api/` rummer Vercel-funktioner (edge, ingen afhængigheder). `api/besog.js` henter Web Analytics fra Vercels REST API med `VERCEL_ANALYTICS_TOKEN` (valgfrit `VERCEL_ANALYTICS_PROJECT`, standard `stillwork`, og `VERCEL_ANALYTICS_TEAM`).
@@ -30,7 +30,7 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 | `/` | Forside med sloganet | en | Fælles stil |
 | `/about/`, `/work/`, `/contact/` | Kernesider | en | Work viser projekterne |
 | `/brand/` | Stillwork-identiteten | en | |
-| `/consulting/` | Anders' ydelser som AI-konsulent: præsentationer fra egne data, AI i praksis, små værktøjer | en | Fælles stil. Linkes fra About og Contact, ikke fra nav. Casen om landbrugsskole-dashboardet nævnes uden link, fordi dashboardet er skjult. Forløbet på siden følger metoden i `docs/konsulent-metode.md` |
+| `/consulting/` | "Data and AI for boards": bestyrelsespakken (egne tal på én side, kvartalsvis opdatering, AI i praksis). Retningen, stillwork skal pege i | en | Fælles stil. I nav og footer, linkes fra forsiden, About og Contact. Ingen priser på siden. Casen om landbrugsskole-dashboardet nævnes uden link, fordi dashboardet er skjult. Forløbet på siden følger metoden i `docs/konsulent-metode.md` |
 | `/projects/`, `/projects/holdaand/`, `/madtruck/` | Tidligere projekter | en | Billeder og video i `img/` og `video/` |
 | `/projects/sosterstjerner/` | Forklaringsside om Søsterstjerner | en | Work-kortet linker hertil, og siden linker videre til spillet. Pigerne nævnes uden navne. Screenshots i `img/` |
 | `/sitefellow/` | Software-idé til håndværkere | en | Egen stil |

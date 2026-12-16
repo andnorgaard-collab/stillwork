@@ -78,7 +78,7 @@ p { text-wrap: pretty; }
 .site-nav a[aria-current="page"] { color: var(--ink); background: var(--paper-deep); font-weight: 500; }
 /* Nav hint: a small ember dot wanders around the links */
 .site-nav .orbit { position: absolute; left: 0; top: 0; width: 5px; height: 5px; border-radius: 999px; background: var(--ember); pointer-events: none; opacity: .9; }
-@media (max-width: 420px) { .wordmark { width: 104px; } .site-nav a { padding: 6px 10px; } }
+@media (max-width: 540px) { .wordmark { width: 84px; } .head-in { gap: 10px; flex-wrap: wrap; } .site-nav { font-size: 13px; } .site-nav a { padding: 6px 6px; } }
 
 main { flex: 1; }
 
