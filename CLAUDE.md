@@ -30,7 +30,7 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 | `/` | Forside med sloganet | en | Fælles stil |
 | `/about/`, `/work/`, `/contact/` | Kernesider | en | Work viser projekterne |
 | `/brand/` | Stillwork-identiteten | en | |
-| `/consulting/` | "Data and AI for boards": bestyrelsespakken (egne tal på én side, kvartalsvis opdatering, AI i praksis). Retningen, stillwork skal pege i | en | Fælles stil. I nav og footer, linkes fra forsiden, About og Contact. Ingen priser på siden. Casen om landbrugsskole-dashboardet nævnes uden link, fordi dashboardet er skjult. Forløbet på siden følger metoden i `docs/konsulent-metode.md` |
+| `/consulting/` | "Data and AI for boards": bestyrelsespakken (egne tal på én side, kvartalsvis opdatering, strategisession hvor bestyrelsen bruger AI på egne tal). Retningen, stillwork skal pege i | en | Fælles stil. I nav og footer, linkes fra forsiden, About og Contact. Ingen priser på siden. Casen om landbrugsskole-dashboardet nævnes uden link, fordi dashboardet er skjult. Forløbet på siden følger metoden i `docs/konsulent-metode.md` |
 | `/projects/`, `/projects/holdaand/`, `/madtruck/` | Tidligere projekter | en | Billeder og video i `img/` og `video/` |
 | `/projects/sosterstjerner/` | Forklaringsside om Søsterstjerner | en | Work-kortet linker hertil, og siden linker videre til spillet. Pigerne nævnes uden navne. Screenshots i `img/` |
 | `/sitefellow/` | Software-idé til håndværkere | en | Egen stil |
