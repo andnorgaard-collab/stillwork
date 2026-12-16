@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock-up C: Day and evening</title>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700;800&family=Literata:ital,opsz,wght@1,7..72,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --day: #e6ecf0;
+  --day-ink: #10233a;
+  --day-soft: #51637a;
+  --dusk: #8a7aa8;
+  --night: #221d36;
+  --night-ink: #efe8da;
+  --night-soft: #a9a1bd;
+  --lamp: #ffc35a;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Hanken Grotesk", system-ui, sans-serif; font-size: 16px; line-height: 1.55; -webkit-font-smoothing: antialiased; font-variant-numeric: tabular-nums; background: var(--night); }
+a { color: inherit; }
+.day { background: var(--day); color: var(--day-ink); }
+.night { background: var(--night); color: var(--night-ink); }
+.dusk { height: 120px; background: linear-gradient(var(--day), var(--dusk) 45%, var(--night)); position: relative; }
+.dusk span { position: absolute; left: 22px; bottom: 14px; font-weight: 700; font-size: 14px; color: var(--night-ink); }
+.in { padding: 0 22px; max-width: 640px; margin: 0 auto; }
+
+header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+.wm { width: 104px; height: 28px; background: var(--day-ink); -webkit-mask: url(wordmark.svg) left center / contain no-repeat; mask: url(wordmark.svg) left center / contain no-repeat; }
+nav { display: flex; gap: 16px; font-size: 15px; font-weight: 500; }
+nav a { text-decoration: none; color: var(--day-soft); }
+
+h1 { font-weight: 800; font-size: 40px; line-height: 1.04; letter-spacing: -.03em; padding: 36px 0 14px; }
+.intro { font-size: 18px; color: var(--day-soft); max-width: 30em; }
+
+.hours { list-style: none; padding: 34px 0 28px; }
+.hours li { display: grid; grid-template-columns: 84px 1fr; gap: 14px; padding: 14px 0; border-top: 1px solid rgba(16,35,58,.12); }
+.night .hours li { border-top-color: rgba(239,232,218,.12); }
+.hours time { font-weight: 700; font-size: 15px; padding-top: 1px; }
+.night .hours time { color: var(--lamp); }
+.hours b { display: block; font-weight: 700; font-size: 18px; line-height: 1.3; }
+.hours p { color: var(--day-soft); font-size: 15px; margin-top: 3px; }
+.night .hours p { color: var(--night-soft); }
+.hours a.go { display: inline-block; margin-top: 8px; font-weight: 700; font-size: 14px; text-underline-offset: 4px; }
+
+.hire { margin: 10px 0 0; padding: 22px; background: var(--lamp); color: var(--night); border-radius: 18px; }
+.hire time { font-weight: 800; font-size: 14px; }
+.hire h2 { font-weight: 800; font-size: 26px; line-height: 1.1; letter-spacing: -.02em; margin-top: 6px; }
+.hire p { margin-top: 10px; font-size: 15px; }
+.hire a { display: inline-block; margin-top: 14px; font-weight: 800; padding: 11px 18px; background: var(--night); color: var(--lamp); border-radius: 999px; text-decoration: none; }
+
+.end { padding: 56px 0 52px; }
+.end p { font-family: "Literata", serif; font-style: italic; font-size: 26px; line-height: 1.3; color: var(--night-ink); }
+.end small { display: block; margin-top: 18px; color: var(--night-soft); font-size: 14px; }
+</style>
+</head>
+<body>
+<section class="day">
+  <div class="in">
+    <header>
+      <div class="wm" role="img" aria-label="stillwork"></div>
+      <nav><a href="#">Work</a><a href="#">About</a><a href="#">Hire</a></nav>
+    </header>
+    <h1>I'm Anders. I have a day job and an evening job.</h1>
+    <p class="intro">Both are about making messy things work. Only one of them involves trampolines.</p>
+    <ol class="hours">
+      <li><time>08:30</time><div><b>Clinical trial software</b><p>I build and validate RTSM systems in pharma: the software that randomises patients and keeps a trial blind. Everything under GxP.</p></div></li>
+      <li><time>12:00</time><div><b>Lunch, usually with a spreadsheet</b><p>Where the dashboards start. Someone always has ten years of numbers and no way to show them.</p></div></li>
+      <li><time>16:30</time><div><b>Gravel bike home</b><p>Through Copenhagen, thinking about whatever broke today.</p></div></li>
+    </ol>
+  </div>
+</section>
+<div class="dusk"><span>17:00</span></div>
+<section class="night">
+  <div class="in">
+    <ol class="hours">
+      <li><time>18:45</time><div><b>Søsterstjerner</b><p>Typing missions for my eldest, a letter hunt and a number train for the five-year-old.</p><a class="go" href="#">See the games</a></div></li>
+      <li><time>Tue 20:00</time><div><b>Basketball</b><p>So I built the check-in board for it. Streaks, a high score, a ghost of the court.</p><a class="go" href="#">Try Talons</a></div></li>
+      <li><time>21:30</time><div><b>The workbench</b><p>CoffeeBuddies for rating coffee, Sitefellow for people building a house, and an old house that is being renovated slowly.</p><a class="go" href="#">Everything I've made</a></div></li>
+    </ol>
+    <div class="hire">
+      <time>Some evenings</time>
+      <h2>I help organisations make sense of their own numbers.</h2>
+      <p>A presentation or a dashboard built from your data, and a straight talk about where AI helps. I take a few of these a year.</p>
+      <a href="#">Book an evening</a>
+    </div>
+    <div class="end">
+      <p>I like having fun, so I make things that are fun. Every now and then I have to remind myself: this is still work.</p>
+      <small>Before that: a food truck, 2015 to 2017. A culinary school, 2019 to 2023.</small>
+    </div>
+  </div>
+</section>
+</body>
+</html>

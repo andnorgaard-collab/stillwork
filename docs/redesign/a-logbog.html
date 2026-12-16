@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock-up A: The logbook</title>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:ital,wght@0,400;0,500;0,700;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #ffffff;
+  --ink: #18191b;
+  --soft: #66696f;
+  --line: #e4e5e2;
+  --marker: #ffe14d;
+  --green: #1f7a4d;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--bg); color: var(--ink); font: 400 17px/1.55 "Schibsted Grotesk", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+time { font-variant-numeric: tabular-nums; }
+a { color: inherit; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 22px; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 20px 0; }
+.wm { width: 108px; height: 29px; background: var(--ink); -webkit-mask: url(wordmark.svg) left center / contain no-repeat; mask: url(wordmark.svg) left center / contain no-repeat; }
+nav { display: flex; gap: 18px; font-size: 15px; }
+nav a { text-decoration: none; color: var(--soft); }
+nav a:first-child { color: var(--ink); }
+
+.hello { padding: 44px 0 36px; }
+.hello h1 { font-weight: 900; font-size: 44px; line-height: 1.02; letter-spacing: -.035em; }
+.hello p { margin-top: 20px; font-size: 19px; line-height: 1.5; color: var(--soft); max-width: 32em; }
+.hello p b { color: var(--ink); font-weight: 500; }
+
+.now { display: flex; gap: 12px; align-items: baseline; padding: 14px 16px; background: var(--marker); border-radius: 3px; font-size: 15px; line-height: 1.45; }
+.now strong { font-weight: 700; white-space: nowrap; }
+
+.log { margin-top: 40px; border-top: 2px solid var(--ink); }
+.log h2 { font-size: 15px; font-weight: 700; padding: 12px 0; display: flex; justify-content: space-between; }
+.log h2 span { font-weight: 400; color: var(--soft); }
+.entry { display: grid; grid-template-columns: 62px 1fr; gap: 4px 14px; padding: 16px 0; border-top: 1px solid var(--line); }
+.entry time { font-size: 14px; color: var(--soft); padding-top: 2px; }
+.entry h3 { font-size: 19px; font-weight: 700; letter-spacing: -.01em; line-height: 1.3; }
+.entry h3 a { text-decoration: none; }
+.entry p { grid-column: 2; font-size: 16px; color: var(--soft); line-height: 1.5; }
+.entry .who { grid-column: 2; font-size: 13px; color: var(--soft); margin-top: 4px; }
+.entry .who i { font-style: normal; color: var(--green); font-weight: 500; }
+.year { padding: 22px 0 6px; font-weight: 900; font-size: 28px; letter-spacing: -.03em; color: var(--line); }
+
+.hire { margin: 48px 0 0; padding: 26px 0; border-top: 2px solid var(--ink); border-bottom: 2px solid var(--ink); }
+.hire h2 { font-size: 26px; font-weight: 900; letter-spacing: -.025em; line-height: 1.1; }
+.hire p { margin-top: 12px; color: var(--soft); }
+.hire a.mail { display: inline-block; margin-top: 16px; font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+
+footer { padding: 32px 0 48px; font-size: 14px; color: var(--soft); }
+footer em { font-style: italic; color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="wm" role="img" aria-label="stillwork"></div>
+  <nav><a href="#">Log</a><a href="#">About</a><a href="#">Hire me</a></nav>
+</header>
+
+<section class="hello">
+  <h1>Anders Nørgaard-Carlsen makes small things that work.</h1>
+  <p>By day I validate the software that keeps clinical trials blind. The rest of the time I build tools, games for my daughters and the odd dashboard for people who asked nicely. <b>This page is the logbook.</b></p>
+</section>
+
+<div class="now"><strong>Right now</strong><span>Following up after a board presentation, and teaching a five-year-old to count to twenty with a train.</span></div>
+
+<section class="log">
+  <h2>What I've made <span>newest first</span></h2>
+
+  <article class="entry">
+    <time>15 Dec</time>
+    <h3>A dashboard for a board of Danish colleges</h3>
+    <p>Ten years of student numbers in one page, presented to the board in person. Built from their own spreadsheets.</p>
+    <div class="who"><i>For a client</i></div>
+  </article>
+  <article class="entry">
+    <time>12 Dec</time>
+    <h3><a href="#">The number train</a></h3>
+    <p>Count things, find the number, fill the gap in the train. Numbers unlock five at a time.</p>
+    <div class="who"><i>For my daughters</i>, part of Søsterstjerner</div>
+  </article>
+  <article class="entry">
+    <time>12 Dec</time>
+    <h3><a href="#">Swim day maths</a></h3>
+    <p>Third-grade maths about lane times and relays, starting from my eldest's real personal bests.</p>
+    <div class="who"><i>For my daughters</i></div>
+  </article>
+  <article class="entry">
+    <time>12 Dec</time>
+    <h3><a href="#">I started saying yes to consulting</a></h3>
+    <p>Presentations built from an organisation's own data, and practical help putting AI to work.</p>
+    <div class="who"><i>For hire</i></div>
+  </article>
+  <article class="entry">
+    <time>29 Nov</time>
+    <h3><a href="#">Søsterstjerner</a></h3>
+    <p>A typing adventure for one daughter and a letter hunt for the other, with painted scenes and a daily streak.</p>
+    <div class="who"><i>For my daughters</i></div>
+  </article>
+  <article class="entry">
+    <time>Autumn</time>
+    <h3><a href="#">Thursday Talons</a></h3>
+    <p>Check-in board for a pick-up basketball crew. Streaks, a high score and a ghost of the court.</p>
+    <div class="who"><i>Live demo</i></div>
+  </article>
+  <article class="entry">
+    <time>Autumn</time>
+    <h3><a href="#">CoffeeBuddies</a> and <a href="#">Sitefellow</a></h3>
+    <p>Rating coffee on six taste notes, and one timeline for people who build houses together.</p>
+    <div class="who"><i>Live</i> and <i>beta</i></div>
+  </article>
+
+  <div class="year">2023</div>
+  <article class="entry">
+    <time>2019–23</time>
+    <h3><a href="#">Project lead at a culinary school</a></h3>
+    <p>EU-funded projects for young people who needed a way in.</p>
+  </article>
+  <div class="year">2017</div>
+  <article class="entry">
+    <time>2015–17</time>
+    <h3><a href="#">MAD TRUCK</a></h3>
+    <p>A food truck built from an old German postal van, with a 2,200-litre smoker in tow.</p>
+  </article>
+</section>
+
+<section class="hire">
+  <h2>Need something like this for your own organisation?</h2>
+  <p>I take on a few small jobs next to my day job: a presentation from your own numbers, a dashboard your board will actually read, or a half-day on how your team can use AI on Monday.</p>
+  <a class="mail" href="#">Write to me</a>
+</section>
+
+<footer>I like having fun, so I make things that are fun. Every now and then I have to remind myself: <em>this is still work.</em></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock-up B: The contact sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue: #1d33c9;
+  --blue-deep: #14239a;
+  --white: #ffffff;
+  --mist: #b9c2ff;
+  --sun: #ffd23f;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: var(--blue); color: var(--white); font-family: "Archivo", system-ui, sans-serif; font-size: 16px; line-height: 1.5; -webkit-font-smoothing: antialiased; }
+a { color: inherit; }
+header { display: flex; justify-content: space-between; align-items: center; padding: 18px 16px; }
+.wm { width: 104px; height: 28px; background: var(--white); -webkit-mask: url(wordmark.svg) left center / contain no-repeat; mask: url(wordmark.svg) left center / contain no-repeat; }
+nav { display: flex; gap: 16px; font-size: 15px; font-stretch: 100%; }
+nav a { text-decoration: none; }
+
+.title { padding: 26px 16px 20px; }
+.title h1 { font-stretch: 62%; font-weight: 800; font-size: 76px; line-height: .86; letter-spacing: -.01em; text-transform: none; }
+.title p { margin-top: 18px; font-size: 17px; line-height: 1.5; color: var(--mist); max-width: 26em; }
+.title p b { color: var(--white); font-weight: 600; }
+
+.sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; padding: 0 6px; }
+.frame { position: relative; background: var(--blue-deep); overflow: hidden; text-decoration: none; display: block; }
+.frame img { display: block; width: 100%; height: 100%; object-fit: cover; aspect-ratio: 1; }
+.frame.wide { grid-column: span 2; }
+.frame.wide img { aspect-ratio: 3 / 2; }
+.frame figcaption { position: absolute; left: 0; right: 0; bottom: 0; padding: 26px 10px 9px; background: linear-gradient(transparent, rgba(10,16,70,.78)); font-size: 13px; line-height: 1.3; }
+.frame figcaption b { display: block; font-stretch: 75%; font-weight: 800; font-size: 20px; line-height: 1.05; }
+.frame .num { position: absolute; top: 8px; left: 9px; font-size: 12px; font-weight: 600; color: var(--sun); }
+.frame.text { aspect-ratio: 1; padding: 12px 10px; display: flex; flex-direction: column; justify-content: flex-end; background: var(--white); color: var(--blue); }
+.frame.text b { font-stretch: 75%; font-weight: 800; font-size: 26px; line-height: 1; }
+.frame.text span { font-size: 13px; line-height: 1.35; margin-top: 6px; color: #3a3f6b; }
+.frame.text.sun { background: var(--sun); }
+
+.hire { margin: 40px 16px 0; padding: 22px 0 0; border-top: 3px solid var(--white); }
+.hire h2 { font-stretch: 62%; font-weight: 800; font-size: 48px; line-height: .92; }
+.hire ul { list-style: none; margin-top: 18px; }
+.hire li { padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,.25); font-size: 16px; }
+.hire li b { display: block; font-weight: 700; font-size: 18px; }
+.hire li span { color: var(--mist); }
+.hire .btn { display: inline-block; margin-top: 22px; background: var(--sun); color: var(--blue-deep); font-weight: 700; padding: 13px 22px; border-radius: 999px; text-decoration: none; }
+
+footer { padding: 40px 16px 44px; color: var(--mist); font-size: 14px; }
+footer b { color: var(--white); font-stretch: 75%; font-weight: 800; font-size: 22px; display: block; line-height: 1.1; margin-top: 4px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wm" role="img" aria-label="stillwork"></div>
+  <nav><a href="#">Work</a><a href="#">About</a><a href="#">Hire</a></nav>
+</header>
+
+<section class="title">
+  <h1>Things Anders made with his hands and a laptop.</h1>
+  <p>A food truck, a typing game, a basketball board, a dashboard for a board. <b>Some of it pays, most of it doesn't, all of it is real.</b></p>
+</section>
+
+<section class="sheet">
+  <figure class="frame wide">
+    <span class="num">01</span>
+    <img src="/projects/sosterstjerner/img/scene.webp" alt="">
+    <figcaption><b>Søsterstjerner</b>Typing, letters and numbers for my two daughters. 2026</figcaption>
+  </figure>
+  <figure class="frame">
+    <span class="num">02</span>
+    <img src="/madtruck/img/truck.jpg" alt="">
+    <figcaption><b>MAD TRUCK</b>An old postal van, 2015</figcaption>
+  </figure>
+  <figure class="frame">
+    <span class="num">03</span>
+    <img src="/madtruck/img/smoker.jpg" alt="">
+    <figcaption><b>The smoker</b>2,200 litres, towed</figcaption>
+  </figure>
+  <a class="frame text sun" href="#"><b>Board dashboard</b><span>Ten years of student numbers for a group of Danish colleges. Dec 2026</span></a>
+  <a class="frame text" href="#"><b>Thursday Talons</b><span>Who's playing basketball tonight. Live demo</span></a>
+  <figure class="frame wide">
+    <span class="num">06</span>
+    <img src="/projects/img/holdaand-plating.jpg" alt="">
+    <figcaption><b>Holdånd</b>Four years of projects at a culinary school, 2019 to 2023</figcaption>
+  </figure>
+  <a class="frame text" href="#"><b>CoffeeBuddies</b><span>Rate coffee on six taste notes. Live</span></a>
+  <a class="frame text" href="#"><b>Sitefellow</b><span>One timeline for people building a house. Beta</span></a>
+  <figure class="frame">
+    <span class="num">09</span>
+    <img src="/projects/sosterstjerner/img/letters.webp" alt="">
+    <figcaption><b>Letter hunt</b>For the five-year-old</figcaption>
+  </figure>
+  <figure class="frame">
+    <span class="num">10</span>
+    <img src="/madtruck/img/festival.jpg" alt="">
+    <figcaption><b>Festival season</b>MAD TRUCK, 2016</figcaption>
+  </figure>
+</section>
+
+<section class="hire">
+  <h2>I can make one for you too.</h2>
+  <ul>
+    <li><b>A presentation from your own numbers</b><span>For a board, a team or a funder.</span></li>
+    <li><b>A dashboard that gets read</b><span>Built from the spreadsheets you already have.</span></li>
+    <li><b>AI for your team, on Monday</b><span>A half-day on what to actually do with it.</span></li>
+  </ul>
+  <a class="btn" href="#">Ask what it costs</a>
+</section>
+
+<footer>Every now and then I have to remind myself:<b>this is still work.</b></footer>
+</body>
+</html>
