@@ -30,7 +30,7 @@ nav a { text-decoration: none; color: var(--ink); padding: 4px 9px; border-radiu
 nav a:first-child { background: var(--ink); color: #fff; }
 
 /* ---------- 1. The scroll story: spreadsheet chaos becomes one page ---------- */
-.story { height: 340vh; position: relative; }
+.story { height: 480vh; position: relative; }
 .stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .stage .txt { position: absolute; left: 0; right: 0; top: 78px; padding: 0 18px; max-width: 720px; margin: 0 auto; }
 .stage h1 { font-weight: 900; font-size: 38px; line-height: 1.02; letter-spacing: -.035em; }
@@ -48,6 +48,27 @@ nav a:first-child { background: var(--ink); color: #fff; }
 .axis { position: absolute; height: 2px; background: var(--ink); opacity: 0; }
 .finding { position: absolute; left: 18px; right: 18px; font-size: 15px; color: var(--soft); opacity: 0; max-width: 30em; }
 .finding b { color: var(--ink); }
+.why { position: absolute; right: 18px; width: 62%; max-width: 280px; background: #fff3c4; padding: 10px 12px; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 18px -10px rgba(20,26,36,.5); opacity: 0; }
+.why b { display: block; font-size: 12px; color: var(--soft); font-weight: 700; }
+.why::after { content: ""; position: absolute; right: 34px; bottom: -9px; border: 9px solid transparent; border-bottom: 0; border-top-color: #fff3c4; }
+.move { position: absolute; left: 18px; width: 70%; max-width: 300px; background: var(--ink); color: #fff; border-radius: 6px; padding: 12px 14px; font-size: 15px; line-height: 1.4; opacity: 0; box-shadow: 0 14px 26px -14px rgba(20,26,36,.7); }
+.move b { display: block; font-size: 12px; color: var(--mark); font-weight: 800; margin-bottom: 2px; }
+/* The ladder: see, understand, decide */
+.ladder { list-style: none; margin-top: 20px; display: grid; gap: 10px; }
+.ladder li { border-radius: 6px; padding: 14px 14px 14px; position: relative; opacity: 0; transform: translateX(-24px); transition: opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1.2); }
+.ladder.in li { opacity: 1; transform: translateX(0); }
+.ladder li:nth-child(1) { background: #eef5f3; margin-right: 18%; }
+.ladder li:nth-child(2) { background: #fff3c4; margin-left: 9%; margin-right: 9%; transition-delay: .15s; }
+.ladder li:nth-child(3) { background: var(--ink); color: #fff; margin-left: 18%; transition-delay: .3s; }
+.ladder .lv { font-size: 12px; font-weight: 800; color: var(--data); }
+.ladder li:nth-child(2) .lv { color: #8a6500; }
+.ladder li:nth-child(3) .lv { color: var(--mark); }
+.ladder b { display: block; font-weight: 900; font-size: 22px; letter-spacing: -.02em; line-height: 1.1; margin-top: 2px; }
+.ladder p { font-size: 14px; margin-top: 6px; color: var(--soft); }
+.ladder li:nth-child(3) p { color: #c9cfd8; }
+.lever { margin-top: 18px; font-weight: 900; font-size: 22px; line-height: 1.15; letter-spacing: -.02em; }
+.lever span { color: var(--data); }
+@media (prefers-reduced-motion: reduce) { .ladder li { opacity: 1; transform: none; transition: none; } }
 
 /* ---------- Sheets ---------- */
 main { position: relative; z-index: 2; }
@@ -135,10 +156,12 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
   <div class="stage" id="stage">
     <div class="txt">
       <h1>Your board already has the numbers. <span class="b"><mark id="hl">It just can't see them.</mark></span></h1>
-      <div class="steps-mini" id="sm"><span class="on">Spreadsheets</span><span>Tidied</span><span>One page</span></div>
+      <div class="steps-mini" id="sm"><span class="on">Raw</span><span>See</span><span>Understand</span><span>Decide</span></div>
     </div>
     <div class="axis" id="axis"></div>
-    <p class="finding" id="finding"><b>Youth members are up a third since 2020.</b> I'm Anders. I turn an organisation's own spreadsheets into one page a board reads in five minutes.</p>
+    <div class="why" id="why"><b>Why?</b>The growth starts the year the club opened a second U12 team.</div>
+    <div class="move" id="move"><b>Next move</b>A second youth coach before the waiting list grows. Measured on this page next quarter.</div>
+    <p class="finding" id="finding"><b>Youth members are up a third since 2020.</b> I'm Anders. I help boards see their own numbers, understand them, and decide what to do next.</p>
     <div class="scrollhint" id="hint">Scroll<i></i></div>
   </div>
 </section>
@@ -146,7 +169,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
 <main class="wrap">
   <article class="sheet rv">
     <h2>One page. The finding in the headline.</h2>
-    <p class="lede">A board doesn't need forty tabs. It needs to know what changed and what to ask about. I build that page from your own data, and present it at the meeting.</p>
+    <p class="lede">A board doesn't need forty tabs. It needs to know what changed and what to ask about. I build that page from your own data.</p>
     <div class="example rv" id="ex">
       <div class="cap">Example, made-up numbers</div>
       <h3>Youth members are up a third since 2020. Adults have not moved.</h3>
@@ -162,13 +185,24 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
   </article>
 
   <article class="sheet rv">
+    <h2>Seeing the numbers is only the first step.</h2>
+    <p class="lede">The value is in what the board does next. That is where AI earns its place: not as a gadget, but as a lever for running the organisation better.</p>
+    <ol class="ladder rv">
+      <li><span class="lv">See</span><b>One page, finding first</b><p>Your own numbers, cleaned up, with what changed written in the headline.</p></li>
+      <li><span class="lv">Understand</span><b>Learn to read them</b><p>A working session where the board asks why, and uses AI to dig through the data and test explanations in minutes instead of weeks.</p></li>
+      <li><span class="lv">Decide</span><b>Two or three moves</b><p>A short strategy built on what the numbers show, with a way to follow each move on the same page next quarter.</p></li>
+    </ol>
+    <p class="lever">AI does the digging. <span>The board does the judging.</span></p>
+  </article>
+
+  <article class="sheet rv">
     <h2>How it goes</h2>
     <ol class="process" id="process">
       <div class="ink"></div>
       <li data-n="1"><b>A conversation</b><span>What does the board keep asking about? Which spreadsheets exist?</span></li>
       <li data-n="2"><b>Version 0.1 on public numbers</b><span>Before I see anything of yours, so you can tell me if I'm on the right track.</span></li>
       <li data-n="3"><b>Your page, on your own data</b><span>You check every number before anyone else sees it.</span></li>
-      <li data-n="4"><b>45 minutes with the board</b><span>I present it, and show where AI can take over the boring part.</span><br><em class="after">Then a short update every quarter</em></li>
+      <li data-n="4"><b>A working session with the board</b><span>I present the page. Then we work out what it means and what to do about it, with AI at the table.</span><br><em class="after">Then a short update every quarter</em></li>
     </ol>
     <div class="case">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="14" width="5" height="10" fill="#b9dcd4"/><rect x="10.5" y="8" width="5" height="16" fill="#0e6b5c"/><rect x="19" y="3" width="5" height="21" fill="#0e6b5c"/></svg>
@@ -234,7 +268,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
     const bh = Math.min(26, H * .045);
     let i = 0; const chart = [];
     heights.forEach((h, bi) => { for (let k = 0; k < h; k++) chart.push({ x: chartX + bi * (bw + 6), y: base - (k + 1) * (bh + 2), w: bw, h: bh, top: k >= h - youth[bi] }); });
-    const t1 = ease(seg(p, .05, .38)), t2 = ease(seg(p, .45, .78)), t3 = seg(p, .8, .95);
+    const t1 = ease(seg(p, .04, .26)), t2 = ease(seg(p, .30, .52)), t3 = seg(p, .54, .62), t4 = ease(seg(p, .66, .76)), t5 = ease(seg(p, .80, .90));
     cells.forEach((c, i) => {
       const s = scatter[i];
       const sx = 10 + s.x * (W - cw - 20), sy = H * .36 + s.y * (H * .56 - ch);
@@ -254,7 +288,11 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
     finding.style.opacity = t3;
     hl.style.setProperty('--hl', (t3 * 100) + '%');
     stage.classList.toggle('found', t3 > .5);
-    const step = p < .4 ? 0 : p < .78 ? 1 : 2;
+    const chartTop = base - 4 * (bh + 2);
+    const why = document.getElementById('why'), move = document.getElementById('move');
+    why.style.top = (chartTop - 84) + 'px'; why.style.opacity = t4; why.style.transform = `translateY(${(1 - t4) * 14}px) rotate(${1.5 - t4 * .5}deg)`;
+    move.style.top = (chartTop - 84 - 110) + 'px'; move.style.opacity = t5; move.style.transform = `translateX(${(1 - t5) * -30}px) rotate(-1deg)`;
+    const step = p < .28 ? 0 : p < .64 ? 1 : p < .78 ? 2 : 3;
     sm.forEach((s, k) => s.classList.toggle('on', k === step));
     hint.style.opacity = 1 - seg(p, 0, .08);
   }
