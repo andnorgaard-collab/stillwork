@@ -3,48 +3,345 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stillwork</title>
-<meta name="description" content="Stillwork is where Anders Nørgaard-Carlsen keeps the small, useful things he builds.">
+<title>Stillwork: your board's numbers on one page</title>
+<meta name="description" content="Stillwork helps boards see their own numbers, understand them and decide what to do next, with AI as a lever.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e8ebee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Stillwork">
-<meta property="og:description" content="Stillwork is where Anders Nørgaard-Carlsen keeps the small, useful things he builds.">
+<meta property="og:description" content="Your board already has the numbers. Stillwork helps it see them, understand them and decide what to do next.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stillwork">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
-<style>
-main { display: flex; align-items: center; }
-.hero { padding: clamp(32px, 8vh, 96px) 0; }
-.hero .lead { margin-top: 48px; }
-.site-foot { margin-top: 0; padding: 24px 0 28px; }
-.site-foot .foot-base { margin-top: 0; }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;800;900&display=swap" rel="stylesheet">
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
+<style>
+:root {
+  --page: #ffffff;
+  --desk: #e8ebee;
+  --ink: #141a24;
+  --soft: #5b6472;
+  --line: #d9dde3;
+  --data: #0e6b5c;
+  --data-pale: #b9dcd4;
+  --mark: #f4b400;
+  --lilac: #c8bbff;
+  --note: #fff3c4;
+  --note-ink: #8a6500;
+  --tint: #eef5f3;
+  --night: #141a24;
+  --night-soft: #c9cfd8;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #181d24;
+    --desk: #0f1318;
+    --ink: #eef1f5;
+    --soft: #9aa3b0;
+    --line: #2b323c;
+    --data: #4fc1a8;
+    --data-pale: #22504a;
+    --note: #3a3220;
+    --note-ink: #f4c64a;
+    --tint: #18302c;
+    --night: #05070a;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--desk); color: var(--ink); font: 400 16px/1.55 "Public Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+header { position: fixed; inset: 0 0 auto 0; z-index: 10; background: color-mix(in srgb, var(--desk) 85%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; }
+.wm { display: block; color: var(--ink); }
+.wm svg { width: 96px; height: auto; display: block; }
+.wm .dot { fill: var(--mark); }
+nav { display: flex; gap: 4px; font-size: 14px; background: color-mix(in srgb, var(--page) 80%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 6px; padding: 4px; }
+nav a { text-decoration: none; color: var(--ink); padding: 4px 7px; border-radius: 4px; }
+nav a:hover { background: var(--line); }
+
+/* ---------- 1. The scroll story: spreadsheet chaos becomes one page ---------- */
+.story { height: 480vh; position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.stage .txt { position: absolute; left: 0; right: 0; top: 78px; padding: 0 18px; max-width: 720px; margin: 0 auto; }
+.stage h1 { font-weight: 900; font-size: 38px; line-height: 1.02; letter-spacing: -.035em; }
+.stage h1 .b { display: block; color: var(--soft); transition: color .4s; }
+.stage.found h1 .b { color: var(--ink); }
+.stage h1 mark { color: inherit; background: linear-gradient(transparent 60%, var(--mark) 60%, var(--mark) 92%, transparent 92%) no-repeat; background-size: var(--hl, 0%) 100%; }
+.steps-mini { display: flex; gap: 6px; margin-top: 16px; font-size: 13px; font-weight: 500; }
+.steps-mini span { padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--soft); background: var(--page); transition: all .3s; }
+.steps-mini span.on { background: var(--ink); border-color: var(--ink); color: var(--page); }
+.cell { position: absolute; left: 0; top: 0; width: 44px; height: 24px; display: grid; place-items: center; font: 500 11px/1 "Public Sans", sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--page); border: 1px solid var(--line); will-change: transform; }
+.cell.err { color: #d9472b; }
+.scrollhint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 13px; color: var(--soft); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.scrollhint i { width: 2px; height: 22px; background: var(--soft); animation: hint 1.6s ease-in-out infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.axis { position: absolute; height: 2px; background: var(--ink); opacity: 0; }
+.finding { position: absolute; left: 18px; right: 18px; font-size: 15px; color: var(--soft); opacity: 0; max-width: 30em; }
+.finding b { color: var(--ink); }
+.why { position: absolute; right: 18px; width: 62%; max-width: 280px; background: var(--note); color: var(--ink); padding: 10px 12px; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 18px -10px rgba(20,26,36,.5); opacity: 0; }
+.why b { display: block; font-size: 12px; color: var(--soft); font-weight: 700; }
+.why::after { content: ""; position: absolute; right: 34px; bottom: -9px; border: 9px solid transparent; border-bottom: 0; border-top-color: var(--note); }
+.move { position: absolute; left: 18px; width: 70%; max-width: 300px; background: var(--night); color: #fff; border-radius: 6px; padding: 12px 14px; font-size: 15px; line-height: 1.4; opacity: 0; box-shadow: 0 14px 26px -14px rgba(20,26,36,.7); }
+.move b { display: block; font-size: 12px; color: var(--mark); font-weight: 800; margin-bottom: 2px; }
+/* The ladder: see, understand, decide */
+.ladder { list-style: none; margin-top: 20px; display: grid; gap: 10px; }
+.ladder li { border-radius: 6px; padding: 14px 14px 14px; position: relative; opacity: 0; transform: translateX(-24px); transition: opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1.2); }
+.ladder.in li { opacity: 1; transform: translateX(0); }
+.ladder li:nth-child(1) { background: var(--tint); margin-right: 18%; }
+.ladder li:nth-child(2) { background: var(--note); margin-left: 9%; margin-right: 9%; transition-delay: .15s; }
+.ladder li:nth-child(3) { background: var(--night); color: #fff; margin-left: 18%; transition-delay: .3s; }
+.ladder .lv { font-size: 12px; font-weight: 800; color: var(--data); }
+.ladder li:nth-child(2) .lv { color: var(--note-ink); }
+.ladder li:nth-child(3) .lv { color: var(--mark); }
+.ladder b { display: block; font-weight: 900; font-size: 22px; letter-spacing: -.02em; line-height: 1.1; margin-top: 2px; }
+.ladder p { font-size: 14px; margin-top: 6px; color: var(--soft); }
+.ladder li:nth-child(3) p { color: var(--night-soft); }
+.lever { margin-top: 18px; font-weight: 900; font-size: 22px; line-height: 1.15; letter-spacing: -.02em; }
+.lever span { color: var(--data); }
+@media (prefers-color-scheme: dark) {
+  .stage h1 mark { background-image: linear-gradient(transparent 86%, var(--mark) 86%, var(--mark) 96%, transparent 96%); }
+}
+@media (prefers-reduced-motion: reduce) { .ladder li { opacity: 1; transform: none; transition: none; } }
+
+/* ---------- Sheets ---------- */
+main { position: relative; z-index: 2; }
+.sheet { background: var(--page); border-radius: 6px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(20,26,36,.45); padding: 24px 20px 26px; margin-top: 16px; }
+.sheet h2 { font-weight: 900; font-size: 28px; line-height: 1.08; letter-spacing: -.03em; }
+.sheet .lede { margin-top: 10px; color: var(--soft); font-size: 16px; }
+.rv { opacity: 0; transform: translateY(18px) rotate(-.6deg); transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+
+/* Example page */
+.example { margin-top: 18px; border: 1px solid var(--line); border-radius: 4px; padding: 14px 14px 12px; }
+.example .cap { font-size: 12px; color: var(--soft); }
+.example h3 { font-size: 18px; font-weight: 800; line-height: 1.25; margin-top: 4px; letter-spacing: -.01em; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; font-variant-numeric: tabular-nums; }
+.kpis div { border-top: 2px solid var(--line); padding-top: 6px; }
+.kpis div.up { border-top-color: var(--data); }
+.kpis b { display: block; font-size: 24px; font-weight: 900; letter-spacing: -.03em; }
+.kpis .up b { color: var(--data); }
+.kpis span { font-size: 12px; color: var(--soft); line-height: 1.3; display: block; }
+.bars { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; align-items: end; height: 120px; margin-top: 14px; border-bottom: 2px solid var(--ink); }
+.bars div { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.bars i { display: block; transform: scaleY(0); transform-origin: bottom; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+.bars i.y { background: var(--data); }
+.bars i.a { background: var(--data-pale); }
+.example.in .bars i { transform: scaleY(1); }
+.years { display: flex; justify-content: space-between; font-size: 11px; color: var(--soft); margin-top: 4px; }
+.note { font-size: 13px; color: var(--soft); margin-top: 10px; }
+
+/* Steps with a line drawn by scrolling */
+.process { position: relative; margin-top: 18px; list-style: none; padding-left: 34px; }
+.process::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.process .ink { position: absolute; left: 11px; top: 6px; width: 2px; height: calc(var(--p, 0) * (100% - 12px)); background: var(--data); }
+.process li { position: relative; padding: 0 0 20px; }
+.process li::before { content: attr(data-n); position: absolute; left: -34px; top: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--page); border: 2px solid var(--line); color: var(--soft); transition: all .3s; }
+.process li.done::before { background: var(--data); border-color: var(--data); color: #fff; }
+.process b { display: block; font-weight: 800; font-size: 17px; }
+.process span { color: var(--soft); font-size: 15px; }
+.process .after { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: #141a24; background: var(--mark); padding: 2px 8px; border-radius: 3px; }
+.case { padding: 14px; background: var(--tint); border-radius: 4px; font-size: 15px; display: flex; gap: 12px; align-items: flex-start; }
+.case svg { flex: none; }
+.cta { display: inline-flex; gap: 10px; align-items: center; margin-top: 18px; background: var(--night); color: #fff; text-decoration: none; font-weight: 800; padding: 14px 20px; border-radius: 6px; transition: transform .2s; }
+.cta:active { transform: scale(.97); }
+.cta svg { transition: transform .3s; }
+.cta:hover svg { transform: rotate(-8deg) translateY(-2px); }
+.cta-note { font-size: 13px; color: var(--soft); margin-top: 8px; }
+
+/* Also made here: a strip you can swipe */
+.behind .links { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.behind .links a { text-decoration: none; font-weight: 700; font-size: 15px; padding: 9px 14px; border-radius: 6px; border: 2px solid var(--ink); }
+.behind .links a:last-child { border-color: var(--line); }
+footer { padding: 30px 18px 48px; max-width: 720px; margin: 0 auto; }
+footer p { font-weight: 900; font-size: 26px; line-height: 1.1; letter-spacing: -.03em; color: var(--soft); }
+footer p span { color: var(--ink); }
+footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .bars i { transform: none; transition: none; }
+  .scrollhint i { animation: none; }
+}
+</style>
 </head>
 <body>
-<header class="site-head">
-  <div class="wrap head-in">
-    <a href="/" aria-label="stillwork, home"><svg class="wordmark" role="img" aria-label="stillwork" xmlns="http://www.w3.org/2000/svg" viewBox="-30 -770 3064 809"><g transform="scale(1,-1)" fill="currentColor"><path transform="translate(0,0)" d="M131 -9Q108 -9 82.0 -3.5Q56 2 40 10Q31 15 31 27L28 139Q28 156 41 156Q52 156 56 140Q73 69 97.5 43.0Q122 17 157 17Q186 17 205.0 39.5Q224 62 224 102Q224 142 202.0 173.0Q180 204 128 241Q76 276 52.0 311.5Q28 347 28 389Q28 446 68.0 481.0Q108 516 174 516Q194 516 213.0 511.5Q232 507 247 497Q256 491 256 481L258 371Q258 356 246 356Q239 356 236.0 360.5Q233 365 231 372Q211 437 191.0 462.5Q171 488 142 488Q116 488 99.0 470.0Q82 452 82 425Q82 390 103.0 364.0Q124 338 179 300Q229 264 254.5 222.5Q280 181 280 132Q280 68 239.0 29.5Q198 -9 131 -9Z"/><path transform="translate(308,0)" d="M147 -9Q112 -9 89.5 15.5Q67 40 67 96V470Q67 482 55 482H26Q10 482 10 494Q10 502 19 508Q52 531 72.0 557.5Q92 584 107 630Q114 651 124 651Q135 651 135 635V524Q135 510 149 510H214Q230 510 230 496Q230 482 214 482H149Q135 482 135 468V95Q135 73 142.0 60.5Q149 48 168 48Q189 48 202.5 69.0Q216 90 220 137Q222 151 233 151Q245 151 245 136Q242 59 213.5 25.0Q185 -9 147 -9Z"/><path transform="translate(567,0)" d="M30 0Q15 0 15 11Q15 20 28 23L40 25Q65 29 72.0 37.5Q79 46 79 67V403Q79 421 73.5 427.5Q68 434 54 436L33 439Q20 440 20 450Q20 458 36 461Q67 466 86.0 477.0Q105 488 123 504Q132 513 138 513Q147 513 147 501V67Q147 46 153.0 37.0Q159 28 176 26L201 23Q212 21 212 12Q212 0 197 0Z"/><path transform="translate(790,0)" d="M20 0Q8 0 8 11Q8 21 19 23L33 25Q54 28 64.0 37.0Q74 46 74 67V640Q74 658 68.5 665.0Q63 672 49 673L26 676Q15 678 15 688Q15 698 26 700Q54 706 74.0 714.0Q94 722 107 730Q123 740 131 740Q142 740 142 724V67Q142 46 148.5 37.5Q155 29 176 26L199 23Q210 21 210 11Q210 0 198 0Z"/><path transform="translate(1010,0)" d="M20 0Q8 0 8 11Q8 21 19 23L33 25Q54 28 64.0 37.0Q74 46 74 67V640Q74 658 68.5 665.0Q63 672 49 673L26 676Q15 678 15 688Q15 698 26 700Q54 706 74.0 714.0Q94 722 107 730Q123 740 131 740Q142 740 142 724V67Q142 46 148.5 37.5Q155 29 176 26L199 23Q210 21 210 11Q210 0 198 0Z"/><path transform="translate(1230,0)" d="M187 -9Q174 -9 169 11L48 443Q41 467 34.5 474.0Q28 481 14 484L-1 487Q-14 490 -14 500Q-14 510 0 510H162Q176 510 176 500Q176 489 163 487L147 485Q123 482 117.0 473.5Q111 465 117 443L196 152Q199 142 205.5 142.0Q212 142 215 152L283 411Q285 419 285.5 427.0Q286 435 283 444Q276 468 269.5 474.5Q263 481 249 484L234 487Q221 490 221 500Q221 510 235 510H397Q411 510 411 500Q411 489 398 487L382 485Q358 482 353.0 473.5Q348 465 352 443L416 154Q418 144 424.5 144.0Q431 144 434 154L510 425Q518 452 514.5 465.5Q511 479 486 483L465 487Q452 490 452 500Q452 510 466 510H591Q605 510 605 499Q605 489 593 485L584 482Q569 477 558.0 464.0Q547 451 538 419L424 11Q419 -9 405 -9Q393 -9 388 11L310 331Q307 342 300.5 342.5Q294 343 291 331L205 11Q200 -9 187 -9Z"/><path transform="translate(1827,0)" d="M203 -9Q152 -9 111.5 25.5Q71 60 47.0 120.0Q23 180 23 254Q23 328 47.0 387.0Q71 446 112.0 481.0Q153 516 203 516Q254 516 294.5 481.0Q335 446 359.0 387.0Q383 328 383 254Q383 180 359.5 120.0Q336 60 295.0 25.5Q254 -9 203 -9ZM203 16Q307 16 307 254Q307 491 203 491Q99 491 99 254Q99 16 203 16Z"/><path transform="translate(2235,0)" d="M154 446Q195 516 253 516Q286 516 302.0 496.5Q318 477 318 453Q318 434 308.5 422.0Q299 410 279 410Q263 410 255.5 417.5Q248 425 243.5 435.0Q239 445 233.0 452.5Q227 460 213 460Q195 460 179.0 438.5Q163 417 152.5 381.0Q142 345 142 299V67Q142 46 148.5 37.0Q155 28 176 26L203 23Q214 21 214 12Q214 0 199 0H30Q15 0 15 11Q15 20 28 23L40 25Q61 29 67.5 37.5Q74 46 74 67V403Q74 421 68.5 427.5Q63 434 49 436L28 439Q15 440 15 450Q15 458 31 461Q62 466 78.5 477.0Q95 488 113 504Q122 513 128 513Q137 513 137 501V447Q137 440 143.0 438.5Q149 437 154 446Z"/><path transform="translate(2553,0)" d="M27 0Q15 0 15 11Q15 21 26 23L40 25Q61 28 67.5 37.0Q74 46 74 67V640Q74 658 68.5 664.5Q63 671 49 673L28 676Q17 678 17 688Q17 698 28 700Q56 706 75.0 714.0Q94 722 107 730Q123 740 131 740Q142 740 142 724V305Q142 295 150.5 292.5Q159 290 167 299L284 425Q305 448 301.5 463.5Q298 479 278 483L255 487Q242 490 242 500Q242 510 256 510H428Q442 510 442 499Q442 488 429 487L420 486Q397 484 374.0 468.5Q351 453 319 420L257 354Q236 331 247 309L373 67Q384 47 397.0 38.0Q410 29 429 25L439 23Q451 20 451 11Q451 0 437 0H263Q249 0 249 11Q249 21 262 23L279 25Q317 30 295 74L200 259Q195 269 185.5 270.0Q176 271 168 263L157 252Q148 243 145.0 234.0Q142 225 142 214V67Q142 46 148.5 37.0Q155 28 176 26L203 23Q214 21 214 11Q214 0 202 0Z"/></g><circle cx="680" cy="-663" r="58" class="dot"/></svg></a>
-    <nav class="site-nav" aria-label="Main"><a href="/about/">About</a><a href="/work/">Work</a><a href="/consulting/">Consulting</a><a href="/contact/">Contact</a></nav>
+<header><div class="wrap">
+  <a class="wm" href="/" aria-label="stillwork, home"><svg role="img" aria-label="stillwork" xmlns="http://www.w3.org/2000/svg" viewBox="-30 -770 3064 809"><g transform="scale(1,-1)" fill="currentColor"><path transform="translate(0,0)" d="M131 -9Q108 -9 82.0 -3.5Q56 2 40 10Q31 15 31 27L28 139Q28 156 41 156Q52 156 56 140Q73 69 97.5 43.0Q122 17 157 17Q186 17 205.0 39.5Q224 62 224 102Q224 142 202.0 173.0Q180 204 128 241Q76 276 52.0 311.5Q28 347 28 389Q28 446 68.0 481.0Q108 516 174 516Q194 516 213.0 511.5Q232 507 247 497Q256 491 256 481L258 371Q258 356 246 356Q239 356 236.0 360.5Q233 365 231 372Q211 437 191.0 462.5Q171 488 142 488Q116 488 99.0 470.0Q82 452 82 425Q82 390 103.0 364.0Q124 338 179 300Q229 264 254.5 222.5Q280 181 280 132Q280 68 239.0 29.5Q198 -9 131 -9Z"/><path transform="translate(308,0)" d="M147 -9Q112 -9 89.5 15.5Q67 40 67 96V470Q67 482 55 482H26Q10 482 10 494Q10 502 19 508Q52 531 72.0 557.5Q92 584 107 630Q114 651 124 651Q135 651 135 635V524Q135 510 149 510H214Q230 510 230 496Q230 482 214 482H149Q135 482 135 468V95Q135 73 142.0 60.5Q149 48 168 48Q189 48 202.5 69.0Q216 90 220 137Q222 151 233 151Q245 151 245 136Q242 59 213.5 25.0Q185 -9 147 -9Z"/><path transform="translate(567,0)" d="M30 0Q15 0 15 11Q15 20 28 23L40 25Q65 29 72.0 37.5Q79 46 79 67V403Q79 421 73.5 427.5Q68 434 54 436L33 439Q20 440 20 450Q20 458 36 461Q67 466 86.0 477.0Q105 488 123 504Q132 513 138 513Q147 513 147 501V67Q147 46 153.0 37.0Q159 28 176 26L201 23Q212 21 212 12Q212 0 197 0Z"/><path transform="translate(790,0)" d="M20 0Q8 0 8 11Q8 21 19 23L33 25Q54 28 64.0 37.0Q74 46 74 67V640Q74 658 68.5 665.0Q63 672 49 673L26 676Q15 678 15 688Q15 698 26 700Q54 706 74.0 714.0Q94 722 107 730Q123 740 131 740Q142 740 142 724V67Q142 46 148.5 37.5Q155 29 176 26L199 23Q210 21 210 11Q210 0 198 0Z"/><path transform="translate(1010,0)" d="M20 0Q8 0 8 11Q8 21 19 23L33 25Q54 28 64.0 37.0Q74 46 74 67V640Q74 658 68.5 665.0Q63 672 49 673L26 676Q15 678 15 688Q15 698 26 700Q54 706 74.0 714.0Q94 722 107 730Q123 740 131 740Q142 740 142 724V67Q142 46 148.5 37.5Q155 29 176 26L199 23Q210 21 210 11Q210 0 198 0Z"/><path transform="translate(1230,0)" d="M187 -9Q174 -9 169 11L48 443Q41 467 34.5 474.0Q28 481 14 484L-1 487Q-14 490 -14 500Q-14 510 0 510H162Q176 510 176 500Q176 489 163 487L147 485Q123 482 117.0 473.5Q111 465 117 443L196 152Q199 142 205.5 142.0Q212 142 215 152L283 411Q285 419 285.5 427.0Q286 435 283 444Q276 468 269.5 474.5Q263 481 249 484L234 487Q221 490 221 500Q221 510 235 510H397Q411 510 411 500Q411 489 398 487L382 485Q358 482 353.0 473.5Q348 465 352 443L416 154Q418 144 424.5 144.0Q431 144 434 154L510 425Q518 452 514.5 465.5Q511 479 486 483L465 487Q452 490 452 500Q452 510 466 510H591Q605 510 605 499Q605 489 593 485L584 482Q569 477 558.0 464.0Q547 451 538 419L424 11Q419 -9 405 -9Q393 -9 388 11L310 331Q307 342 300.5 342.5Q294 343 291 331L205 11Q200 -9 187 -9Z"/><path transform="translate(1827,0)" d="M203 -9Q152 -9 111.5 25.5Q71 60 47.0 120.0Q23 180 23 254Q23 328 47.0 387.0Q71 446 112.0 481.0Q153 516 203 516Q254 516 294.5 481.0Q335 446 359.0 387.0Q383 328 383 254Q383 180 359.5 120.0Q336 60 295.0 25.5Q254 -9 203 -9ZM203 16Q307 16 307 254Q307 491 203 491Q99 491 99 254Q99 16 203 16Z"/><path transform="translate(2235,0)" d="M154 446Q195 516 253 516Q286 516 302.0 496.5Q318 477 318 453Q318 434 308.5 422.0Q299 410 279 410Q263 410 255.5 417.5Q248 425 243.5 435.0Q239 445 233.0 452.5Q227 460 213 460Q195 460 179.0 438.5Q163 417 152.5 381.0Q142 345 142 299V67Q142 46 148.5 37.0Q155 28 176 26L203 23Q214 21 214 12Q214 0 199 0H30Q15 0 15 11Q15 20 28 23L40 25Q61 29 67.5 37.5Q74 46 74 67V403Q74 421 68.5 427.5Q63 434 49 436L28 439Q15 440 15 450Q15 458 31 461Q62 466 78.5 477.0Q95 488 113 504Q122 513 128 513Q137 513 137 501V447Q137 440 143.0 438.5Q149 437 154 446Z"/><path transform="translate(2553,0)" d="M27 0Q15 0 15 11Q15 21 26 23L40 25Q61 28 67.5 37.0Q74 46 74 67V640Q74 658 68.5 664.5Q63 671 49 673L28 676Q17 678 17 688Q17 698 28 700Q56 706 75.0 714.0Q94 722 107 730Q123 740 131 740Q142 740 142 724V305Q142 295 150.5 292.5Q159 290 167 299L284 425Q305 448 301.5 463.5Q298 479 278 483L255 487Q242 490 242 500Q242 510 256 510H428Q442 510 442 499Q442 488 429 487L420 486Q397 484 374.0 468.5Q351 453 319 420L257 354Q236 331 247 309L373 67Q384 47 397.0 38.0Q410 29 429 25L439 23Q451 20 451 11Q451 0 437 0H263Q249 0 249 11Q249 21 262 23L279 25Q317 30 295 74L200 259Q195 269 185.5 270.0Q176 271 168 263L157 252Q148 243 145.0 234.0Q142 225 142 214V67Q142 46 148.5 37.0Q155 28 176 26L203 23Q214 21 214 11Q214 0 202 0Z"/></g><circle cx="680" cy="-663" r="58" class="dot"/></svg></a>
+  <nav aria-label="Main"><a href="/work/">Work</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
+</div></header>
+
+<section class="story" id="story">
+  <div class="stage" id="stage">
+    <div class="txt">
+      <h1>Your board already has the numbers. <span class="b"><mark id="hl">It just can't see them.</mark></span></h1>
+      <div class="steps-mini" id="sm"><span class="on">Raw</span><span>See</span><span>Understand</span><span>Decide</span></div>
+    </div>
+    <div class="axis" id="axis"></div>
+    <div class="why" id="why"><b>Why?</b>The growth starts the year the club opened a second U12 team.</div>
+    <div class="move" id="move"><b>Next move</b>A second youth coach before the waiting list grows. Measured on this page next quarter.</div>
+    <p class="finding" id="finding"><b>Youth members are up a third since 2020.</b> Stillwork helps boards see their own numbers, understand them, and decide what to do next.</p>
+    <div class="scrollhint" id="hint">Scroll<i></i></div>
   </div>
-</header>
+</section>
+
 <main class="wrap">
-  <section class="hero rise">
-    <h1 class="slogan"><span class="pre">I like having fun, so I make things that are fun. Every now and then I have to remind myself:</span><span class="big">this is <span class="brush sw"><svg viewBox="0 0 400 120" preserveAspectRatio="none" aria-hidden="true"><path d="M33.2 18.0L46.9 22.1L60.4 21.9L73.8 21.5L87.2 20.8L100.6 20.4L113.9 20.9L127.3 21.5L140.7 22.0L154.2 22.5L167.8 23.3L181.3 24.0L194.9 23.9L208.5 23.3L222.0 23.1L235.4 23.0L248.9 22.5L262.3 22.0L275.7 22.0L289.2 22.0L302.7 20.9L316.2 19.3L329.7 17.6L329.5 14.7L316.0 14.3L302.6 13.3L289.2 12.3L275.7 12.4L262.2 12.4L248.7 12.3L235.1 12.6L221.7 13.3L208.2 13.8L194.9 13.7L181.5 13.5L168.1 13.4L154.7 13.0L141.3 12.0L127.8 11.1L114.2 10.8L100.6 11.0L87.0 10.9L73.5 11.1L60.0 11.8L46.5 12.6L33.2 17.5ZM16.1 24.3L31.6 28.3L46.9 27.9L62.1 27.2L77.2 26.4L92.3 26.5L107.4 27.3L122.6 27.9L137.9 28.3L153.3 29.1L168.6 29.7L184.0 29.3L199.3 28.8L214.5 28.8L229.7 28.8L244.9 28.5L260.1 28.6L275.5 28.7L290.8 27.9L306.1 26.4L321.4 24.9L336.7 23.2L351.9 21.1L351.6 18.0L336.3 18.6L321.0 19.4L305.8 19.8L290.6 19.4L275.5 18.8L260.3 18.6L245.0 18.4L229.7 18.0L214.4 18.3L199.1 18.9L183.9 19.0L168.7 18.8L153.6 18.9L138.4 18.5L123.2 17.4L107.9 16.5L92.5 16.4L77.1 16.4L61.7 16.5L46.4 17.2L31.1 18.4L16.1 23.8ZM15.8 31.4L30.7 34.9L45.2 34.3L59.6 33.5L74.1 33.4L88.5 34.1L103.1 34.8L117.7 35.1L132.3 35.5L147.0 36.1L161.6 36.0L176.2 35.4L190.7 35.3L205.3 35.6L219.8 35.7L234.3 35.8L248.9 36.3L263.6 36.2L278.3 35.3L292.9 33.9L307.5 32.5L322.1 30.8L336.6 29.0L336.3 26.2L321.7 26.7L307.1 27.5L292.6 28.0L278.1 27.9L263.6 27.4L249.1 27.1L234.6 26.8L220.0 26.2L205.3 25.8L190.7 26.2L176.1 26.4L161.5 26.3L147.0 26.3L132.5 26.5L118.0 26.0L103.5 25.0L88.9 24.5L74.2 24.4L59.5 24.4L44.8 24.5L30.1 25.3L15.8 30.9ZM13.0 39.8L27.6 44.2L41.9 43.4L56.2 43.2L70.5 43.8L84.9 44.4L99.3 44.5L113.8 44.7L128.3 45.1L142.8 45.1L157.2 44.5L171.5 44.4L185.9 44.9L200.2 45.3L214.6 45.5L229.1 46.0L243.6 46.6L258.2 46.5L272.7 45.5L287.1 43.8L301.5 42.1L315.9 40.2L330.2 38.3L330.0 35.4L315.5 35.2L301.0 35.3L286.6 35.7L272.2 35.8L257.9 35.8L243.7 35.9L229.3 36.0L215.0 35.4L200.5 34.5L186.1 34.2L171.5 34.4L157.1 34.4L142.6 34.2L128.3 34.4L113.9 34.8L99.6 34.3L85.2 33.5L70.8 33.2L56.2 33.2L41.7 33.1L27.1 33.3L12.9 39.3ZM9.2 45.5L26.6 49.2L43.9 49.0L61.2 49.7L78.6 49.9L96.0 49.8L113.4 49.9L130.8 49.7L148.1 49.2L165.3 49.7L182.6 50.5L200.0 51.0L217.4 51.7L234.9 52.2L252.4 51.4L269.9 50.4L287.3 49.7L304.5 48.6L321.8 47.4L339.1 46.6L356.5 45.6L373.9 44.1L391.2 42.5L391.1 39.7L373.7 40.1L356.3 39.8L339.0 39.5L321.6 39.4L304.1 39.4L286.7 40.2L269.4 41.7L252.1 42.5L234.9 42.6L217.6 42.8L200.4 42.2L183.0 41.0L165.6 40.6L148.1 40.5L130.7 40.3L113.3 40.6L96.0 41.1L78.7 40.7L61.4 40.3L44.0 40.3L26.5 40.2L9.2 45.0ZM8.3 53.1L25.5 57.1L42.7 57.6L59.9 57.6L77.1 57.1L94.4 57.0L111.5 56.7L128.6 56.3L145.7 56.7L162.8 57.7L180.0 58.4L197.3 59.0L214.6 59.6L231.9 59.2L249.1 58.2L266.3 57.6L283.5 57.0L300.6 56.2L317.8 56.1L335.0 55.2L352.2 53.5L369.4 51.7L386.6 49.7L386.3 46.8L369.1 47.5L351.9 47.8L334.8 47.4L317.6 47.2L300.4 47.5L283.2 47.5L265.9 48.3L248.7 49.4L231.6 49.9L214.6 50.1L197.5 50.2L180.4 49.3L163.2 48.1L146.0 47.7L128.7 47.4L111.4 47.2L94.2 47.7L77.0 48.4L59.9 48.2L42.7 48.1L25.5 48.4L8.3 52.6ZM11.7 60.3L29.2 64.7L46.7 64.3L64.1 63.5L81.5 63.2L98.8 62.8L116.1 62.5L133.4 63.2L150.8 64.4L168.2 64.9L185.8 65.5L203.3 65.9L220.8 65.2L238.2 64.5L255.6 64.3L272.9 63.9L290.3 63.5L307.8 63.7L325.3 62.8L342.7 60.7L360.1 58.5L377.5 56.2L394.8 54.1L394.7 53.0L377.2 53.4L359.7 54.1L342.3 54.7L324.9 54.4L307.6 54.4L290.3 54.9L272.8 54.7L255.4 54.8L237.9 55.8L220.5 56.2L203.2 56.4L185.9 56.7L168.6 56.1L151.3 54.8L133.8 54.2L116.3 53.8L98.7 53.4L81.2 53.9L63.8 54.8L46.5 55.1L29.1 55.3L11.7 59.8ZM13.9 68.6L30.7 72.6L47.4 71.5L64.0 70.9L80.6 70.6L97.1 70.3L113.6 70.8L130.2 72.0L146.9 72.6L163.7 73.0L180.5 73.4L197.2 73.2L213.9 72.5L230.5 72.3L247.1 72.5L263.7 72.3L280.4 72.3L297.2 72.3L313.9 70.9L330.6 68.9L347.3 67.1L363.8 65.1L380.4 63.3L380.3 60.5L363.5 60.8L346.8 61.7L330.1 62.6L313.5 62.9L296.9 62.8L280.4 63.1L263.8 62.9L247.1 62.5L230.4 62.8L213.7 63.3L197.0 63.3L180.4 63.6L163.9 63.8L147.3 63.0L130.7 62.0L114.0 61.5L97.2 61.0L80.4 60.6L63.6 61.3L47.0 62.4L30.3 62.8L13.8 68.1ZM8.0 77.5L22.8 81.0L37.3 80.0L51.8 79.6L66.2 79.3L80.7 79.0L95.1 79.4L109.6 80.4L124.2 81.1L138.8 81.2L153.5 81.4L168.1 81.7L182.7 81.5L197.2 80.9L211.7 80.9L226.2 81.4L240.7 81.5L255.3 81.0L270.0 80.6L284.6 80.1L299.2 78.7L313.7 77.0L328.3 75.4L328.0 72.5L313.5 73.3L298.9 73.7L284.4 73.7L269.9 73.6L255.4 73.1L240.9 72.0L226.4 71.4L211.7 71.6L197.1 71.7L182.5 71.6L168.0 71.8L153.5 72.2L139.1 72.0L124.6 71.2L110.1 70.6L95.5 70.2L80.8 69.7L66.1 69.4L51.4 69.8L36.8 70.9L22.2 71.7L8.0 77.0ZM13.3 84.1L30.2 87.4L46.9 87.1L63.5 86.8L80.1 87.1L96.9 88.1L113.7 88.5L130.6 88.4L147.4 88.6L164.1 88.5L180.8 88.1L197.5 88.4L214.2 89.2L231.0 89.5L247.8 89.7L264.7 89.9L281.6 89.1L298.4 87.0L315.1 85.2L331.8 83.5L348.5 81.9L365.2 80.8L381.9 80.0L381.9 78.8L365.1 78.6L348.4 78.3L331.5 78.2L314.7 78.8L297.9 79.5L281.1 79.7L264.5 80.4L247.9 80.9L231.2 80.4L214.5 79.5L197.7 79.4L180.9 79.2L164.0 78.9L147.3 79.3L130.6 79.6L113.9 79.2L97.2 78.5L80.4 78.3L63.6 77.7L46.7 77.4L29.8 78.3L13.2 83.6ZM17.8 90.1L34.2 94.3L50.4 94.1L66.7 94.4L83.0 95.2L99.5 95.2L115.8 94.8L132.2 94.9L148.5 94.9L164.7 94.6L181.0 95.1L197.3 96.1L213.7 96.6L230.1 96.8L246.6 97.0L263.1 96.5L279.4 95.1L295.8 94.0L312.0 92.8L328.3 91.3L344.6 90.2L360.9 89.4L377.2 88.3L377.1 85.4L360.8 85.2L344.5 85.1L328.1 84.7L311.6 84.5L295.2 85.0L278.9 86.1L262.6 86.7L246.4 87.4L230.2 87.8L214.0 87.2L197.7 86.3L181.3 85.9L164.9 85.5L148.5 85.0L132.1 85.3L115.8 85.9L99.5 85.7L83.2 85.3L66.9 85.3L50.5 84.9L34.1 84.5L17.8 89.6ZM18.0 98.0L32.7 102.3L47.4 102.3L62.2 102.8L77.0 102.8L91.8 102.3L106.5 101.9L121.2 102.0L135.9 101.9L150.5 101.9L165.2 102.5L179.9 103.6L194.7 104.2L209.6 104.4L224.4 104.5L239.3 104.5L254.1 103.6L268.8 102.6L283.5 102.1L298.2 101.2L312.9 99.8L327.6 98.6L342.4 97.5L342.3 94.7L327.5 94.3L312.8 93.5L298.0 92.7L283.2 92.8L268.4 93.8L253.6 94.3L238.9 94.8L224.3 95.4L209.7 95.5L195.1 94.8L180.4 94.0L165.6 93.5L150.8 93.0L135.9 92.3L121.1 92.4L106.3 93.0L91.6 93.3L76.9 93.2L62.2 93.3L47.5 93.5L32.7 93.2L18.0 97.5ZM29.3 106.3L43.3 110.9L57.2 110.8L71.2 110.2L85.1 109.5L99.0 109.3L112.8 109.5L126.6 109.4L140.4 109.7L154.3 110.6L168.2 111.7L182.3 112.1L196.3 112.1L210.3 112.2L224.3 112.1L238.3 111.4L252.2 110.6L266.0 110.0L279.9 109.4L293.8 108.6L307.7 107.7L321.7 106.9L335.6 105.9L335.5 102.8L321.6 102.8L307.7 102.6L293.7 101.9L279.8 101.2L265.8 101.1L251.9 101.4L237.9 101.6L224.0 102.0L210.2 102.6L196.4 102.9L182.6 102.3L168.7 101.5L154.8 101.0L140.9 100.5L126.9 99.7L112.8 99.3L98.8 99.6L84.8 100.2L70.9 100.5L57.0 100.6L43.1 101.1L29.3 105.8Z"/></svg>still work.</span></span></h1>
-    <p class="lead">I'm Anders. I build small, practical digital tools and try out ideas on the side. This is where they live.</p>
-    <p class="lead">Lately that mostly means data and AI for boards: <a href="/consulting/">your organisation's own numbers on one page</a>, so the meeting can be about what they mean.</p>
-  </section>
+  <article class="sheet rv">
+    <h2>One page. The finding in the headline.</h2>
+    <p class="lede">A board doesn't need forty tabs. It needs to know what changed and what to ask about. We build that page from your own data.</p>
+    <div class="example rv" id="ex">
+      <div class="cap">Example, made-up numbers</div>
+      <h3>Youth members are up a third since 2020. Adults have not moved.</h3>
+      <div class="kpis">
+        <div class="up"><b data-count="34" data-suffix=" %" data-prefix="+">+34 %</b><span>youth members since 2020</span></div>
+        <div><b>±1 %</b><span>adult members</span></div>
+        <div><b data-count="61" data-suffix=" %">61 %</b><span>stay a second season</span></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="years"><span>2018</span><span>2022</span><span>2026</span></div>
+    </div>
+  </article>
+
+  <article class="sheet rv">
+    <h2>What we deliver</h2>
+    <p class="lede">Seeing the numbers is only the first step. The value is in what the board does next. That is where AI earns its place: not as a gadget, but as a lever for running the organisation better.</p>
+    <ol class="ladder rv">
+      <li><span class="lv">See</span><b>One page, finding first</b><p>Your own numbers, cleaned up, with what changed written in the headline.</p></li>
+      <li><span class="lv">Understand</span><b>Find out why</b><p>A working session where the board asks why, and AI digs through the data to test the explanations in minutes instead of weeks.</p></li>
+      <li><span class="lv">Decide</span><b>Two or three moves</b><p>A short strategy built on what the numbers show, with a way to follow each move on the same page next quarter.</p></li>
+    </ol>
+    <p class="lever">AI does the digging. <span>The board does the judging.</span></p>
+  </article>
+
+  <article class="sheet rv">
+    <h2>How it goes</h2>
+    <ol class="process" id="process">
+      <div class="ink"></div>
+      <li data-n="1"><b>A conversation</b><span>What does the board keep asking about? Which spreadsheets exist?</span></li>
+      <li data-n="2"><b>Version 0.1 on public numbers</b><span>Before we see anything of yours, so you can tell us if we're on the right track.</span></li>
+      <li data-n="3"><b>Your page, on your own data</b><span>You check every number before anyone else sees it.</span></li>
+      <li data-n="4"><b>A working session with the board</b><span>We present the page. Then we work out together what it means and what to do about it, with AI at the table.</span><br><em class="after">Then a short update every quarter</em></li>
+    </ol>
+    <div class="case">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="14" width="5" height="10" style="fill:var(--data-pale)"/><rect x="10.5" y="8" width="5" height="16" style="fill:var(--data)"/><rect x="19" y="3" width="5" height="21" style="fill:var(--data)"/></svg>
+      <span>First time out: ten years of student numbers for a group of Danish colleges, presented to their board on 15 December 2026.</span>
+    </div>
+    <a class="cta" href="/contact/">Send us a spreadsheet <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 6.5h15M1.5 11.5h15M6.5 1.5v15" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <p class="cta-note">Fixed price, agreed before we start. No hourly billing.</p>
+  </article>
+
+  <article class="sheet rv behind">
+    <h2>Who's behind it</h2>
+    <p class="lede">Stillwork is run by Anders Nørgaard-Carlsen. By day he builds and validates software for clinical trials, where every number has to survive an audit. Stillwork brings the same care to your board's numbers.</p>
+    <div class="links"><a href="/about/">About Anders</a><a href="/work/">Other work</a></div>
+  </article>
 </main>
-<footer class="site-foot">
-  <div class="wrap">
-    <div class="foot-base"><span>© <span data-year>2026</span> Anders Nørgaard-Carlsen</span><a href="https://www.linkedin.com/in/anders-norgaard-carlsen" rel="me noopener">LinkedIn ↗</a></div>
-  </div>
+
+
+<footer>
+  <p>I like having fun, so I make things that are fun. Every now and then I have to remind myself: <span>this is still work.</span></p>
+  <small>© <span data-year>2026</span> Stillwork, Copenhagen. <a href="https://www.linkedin.com/in/anders-norgaard-carlsen" rel="me noopener">LinkedIn</a></small>
 </footer>
-<script src="/site.js" defer></script>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.getElementById('stage');
+  const story = document.getElementById('story');
+  // Cells: messy spreadsheet values. 35 of them become 9 bars.
+  const vals = ['1.204','87','2019','#REF!','412','—','3.9%','118','Q3','76','2.016','n/a','305','44','1.1k','91','2022','6.8','#DIV/0!','133','58','Total','701','12','2020','9','16%','Sum','240','33','—','4.2','198','77','2026'];
+  const heights = [4,4,3,4,4,4,4,4,4]; // 35 cells
+  const youth = [1,1,0,1,1,2,2,3,3];   // top cells coloured as youth
+  const cells = vals.map(v => {
+    const d = document.createElement('div');
+    d.className = 'cell' + (v.startsWith('#') ? ' err' : '');
+    d.textContent = v; stage.appendChild(d); return d;
+  });
+  let rnd = 7; const r = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+  const scatter = cells.map(() => ({ x: r(), y: r(), a: (r() - .5) * 50 }));
+  const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+  const seg = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const axis = document.getElementById('axis'), finding = document.getElementById('finding');
+  const hl = document.getElementById('hl'), sm = document.querySelectorAll('#sm span'), hint = document.getElementById('hint');
+
+  function layout(p) {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const cw = 44, ch = 24;
+    // grid target
+    const cols = 5, gx = (W - cols * (cw + 4)) / 2, gy = H * .42;
+    // chart target
+    const bw = Math.min(30, (W - 36 - 8 * 6) / 9), base = H * .80, chartX = (W - (9 * bw + 8 * 6)) / 2;
+    const bh = Math.min(26, H * .045);
+    let i = 0; const chart = [];
+    heights.forEach((h, bi) => { for (let k = 0; k < h; k++) chart.push({ x: chartX + bi * (bw + 6), y: base - (k + 1) * (bh + 2), w: bw, h: bh, top: k >= h - youth[bi] }); });
+    const t1 = ease(seg(p, .04, .26)), t2 = ease(seg(p, .30, .52)), t3 = seg(p, .54, .62), t4 = ease(seg(p, .66, .76)), t5 = ease(seg(p, .80, .90));
+    cells.forEach((c, i) => {
+      const s = scatter[i];
+      const sx = 10 + s.x * (W - cw - 20), sy = H * .36 + s.y * (H * .56 - ch);
+      const gxI = gx + (i % cols) * (cw + 4), gyI = gy + Math.floor(i / cols) * (ch + 4);
+      const t = chart[i];
+      const x = lerp(lerp(sx, gxI, t1), t.x, t2), y = lerp(lerp(sy, gyI, t1), t.y, t2);
+      const rot = lerp(s.a, 0, t1);
+      const sxs = lerp(1, t.w / cw, t2), sys = lerp(1, t.h / ch, t2);
+      c.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg) scale(${sxs},${sys})`;
+      c.style.transformOrigin = '0 0';
+      c.style.color = t2 > .3 ? 'transparent' : '';
+      c.style.background = t2 > .5 ? (t.top ? 'var(--data)' : 'var(--data-pale)') : '';
+      c.style.borderColor = t2 > .5 ? 'transparent' : '';
+    });
+    axis.style.cssText = `left:${chartX - 4}px;width:${9 * bw + 8 * 6 + 8}px;top:${base + 1}px;opacity:${t2}`;
+    finding.style.top = (base + 14) + 'px';
+    finding.style.opacity = t3;
+    hl.style.setProperty('--hl', (t3 * 100) + '%');
+    stage.classList.toggle('found', t3 > .5);
+    const chartTop = base - 4 * (bh + 2);
+    const why = document.getElementById('why'), move = document.getElementById('move');
+    why.style.top = (chartTop - 84) + 'px'; why.style.opacity = t4; why.style.transform = `translateY(${(1 - t4) * 14}px) rotate(${1.5 - t4 * .5}deg)`;
+    move.style.top = (chartTop - 84 - 110) + 'px'; move.style.opacity = t5; move.style.transform = `translateX(${(1 - t5) * -30}px) rotate(-1deg)`;
+    const step = p < .28 ? 0 : p < .64 ? 1 : p < .78 ? 2 : 3;
+    sm.forEach((s, k) => s.classList.toggle('on', k === step));
+    hint.style.opacity = 1 - seg(p, 0, .08);
+  }
+  function progress() {
+    const rect = story.getBoundingClientRect();
+    return Math.min(1, Math.max(0, -rect.top / (rect.height - innerHeight)));
+  }
+  if (reduce) { story.style.height = '100vh'; layout(1); }
+  else { const tick = () => layout(progress()); addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick(); }
+
+  // Bars for the example
+  const bars = document.getElementById('bars');
+  const ad = [48,50,46,49,50,48,49,50,49], yo = [18,17,14,17,20,24,27,29,31];
+  ad.forEach((a, i) => { const d = document.createElement('div'); d.innerHTML = `<i class="y" style="height:${yo[i]}%;transition-delay:${i*60+200}ms"></i><i class="a" style="height:${a}%;transition-delay:${i*60}ms"></i>`; bars.appendChild(d); });
+
+  // Reveal, count-up
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    e.target.querySelectorAll('[data-count]').forEach(b => {
+      if (reduce) return; const n = +b.dataset.count, t0 = performance.now();
+      const f = now => { const k = Math.min(1, (now - t0) / 900); b.textContent = (b.dataset.prefix || '') + Math.round(n * ease(k)) + b.dataset.suffix; if (k < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    });
+  }), { threshold: .25 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Process line follows the scroll
+  const proc = document.getElementById('process'), lis = proc.querySelectorAll('li');
+  const line = () => {
+    const r = proc.getBoundingClientRect(), mid = innerHeight * .6;
+    const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+    proc.style.setProperty('--p', p);
+    lis.forEach(li => li.classList.toggle('done', li.getBoundingClientRect().top < mid));
+  };
+  addEventListener('scroll', line, { passive: true }); line();
+  const y = document.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>

@@ -27,7 +27,7 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 ## Sider
 | Sti | Hvad | Sprog | Bemærk |
 |---|---|---|---|
-| `/` | Forside med sloganet | en | Fælles stil |
+| `/` | Forside for Stillwork som virksomhed: bestyrelsespakken (se tallene, forstå dem, beslut), skrevet som "we" | en | Egen stil fra redesignet i december 2026 (Public Sans, hvid side på gråt skrivebord, grøn datafarve, gul overstregning, lys og mørk tilstand). Scroll-fortælling øverst, hvor regnearksceller bliver til et diagram. Nævner ikke projekter eller Anders ud over boksen "Who's behind it", som linker til About og Work. Sloganet står i bunden. Versionen før redesignet er commit `9316e6f` |
 | `/about/`, `/work/`, `/contact/` | Kernesider | en | Work viser projekterne |
 | `/brand/` | Stillwork-identiteten | en | |
 | `/consulting/` | "Data and AI for boards": bestyrelsespakken (egne tal på én side, kvartalsvis opdatering, strategisession hvor bestyrelsen bruger AI på egne tal). Retningen, stillwork skal pege i | en | Fælles stil. I nav og footer, linkes fra forsiden, About og Contact. Ingen priser på siden. Casen om landbrugsskole-dashboardet nævnes uden link, fordi dashboardet er skjult. Forløbet på siden følger metoden i `docs/konsulent-metode.md` |
@@ -49,6 +49,7 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 ## Identitet
 - Design tokens står øverst i `style.css` (papir, blæk, ember, cobalt, moss) med dark mode via `prefers-color-scheme`. Brug variablerne, ikke nye farver.
 - Skrifter: Instrument Serif, Instrument Sans og IBM Plex Mono fra Google Fonts.
+- Forsiden har sin egen stil fra redesignet (se tabellen). De øvrige kernesider bruger stadig `style.css`, indtil de er flyttet over.
 - Wordmarket er det originale serif-wordmark. Håndtegnede versioner er afvist.
 - Sloganet skal stå med "still work" i den rækkefølge: "I like having fun, so I make things that are fun. Every now and then I have to remind myself: this is still work."
 - Stillwork-siderne og Blindet er på engelsk. Foremind, Mellemvangen, Selskabet, Søsterstjerner og de to landbrugsskole-dashboards er på dansk.
