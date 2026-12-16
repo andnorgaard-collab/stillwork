@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stillwork: your board's numbers on one page</title>
-<meta name="description" content="Stillwork helps boards see their own numbers, understand them and decide what to do next, with AI as a lever.">
+<title>Stillwork: your numbers on one page</title>
+<meta name="description" content="Stillwork helps leadership teams see their own numbers, understand them and decide what to do next, with AI as a lever.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#e8ebee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Stillwork">
-<meta property="og:description" content="Your board already has the numbers. Stillwork helps it see them, understand them and decide what to do next.">
+<meta property="og:description" content="Your leadership already has the numbers. Stillwork helps it see them, understand them and decide what to do next.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stillwork">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -138,7 +138,7 @@ main { position: relative; z-index: 2; }
 /* Steps with a line drawn by scrolling */
 .process { position: relative; margin-top: 18px; list-style: none; padding-left: 34px; }
 .process::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
-.process .ink { position: absolute; left: 11px; top: 6px; width: 2px; height: calc(var(--p, 0) * (100% - 12px)); background: var(--data); }
+.process::after { content: ""; position: absolute; left: 11px; top: 6px; width: 2px; height: calc(var(--p, 0) * (100% - 12px)); background: var(--data); }
 .process li { position: relative; padding: 0 0 20px; }
 .process li::before { content: attr(data-n); position: absolute; left: -34px; top: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--page); border: 2px solid var(--line); color: var(--soft); transition: all .3s; }
 .process li.done::before { background: var(--data); border-color: var(--data); color: #fff; }
@@ -167,6 +167,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
   .bars i { transform: none; transition: none; }
   .scrollhint i { animation: none; }
 }
+.process li { z-index: 1; }
 </style>
 </head>
 <body>
@@ -178,13 +179,13 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
 <section class="story" id="story">
   <div class="stage" id="stage">
     <div class="txt">
-      <h1>Your board already has the numbers. <span class="b"><mark id="hl">It just can't see them.</mark></span></h1>
+      <h1>Your leadership already has the numbers. <span class="b"><mark id="hl">It just can't see them.</mark></span></h1>
       <div class="steps-mini" id="sm"><span class="on">Raw</span><span>See</span><span>Understand</span><span>Decide</span></div>
     </div>
     <div class="axis" id="axis"></div>
     <div class="why" id="why"><b>Why?</b>The growth starts the year the club opened a second U12 team.</div>
     <div class="move" id="move"><b>Next move</b>A second youth coach before the waiting list grows. Measured on this page next quarter.</div>
-    <p class="finding" id="finding"><b>Youth members are up a third since 2020.</b> Stillwork helps boards see their own numbers, understand them, and decide what to do next.</p>
+    <p class="finding" id="finding"><b>Youth members are up a third since 2020.</b> Stillwork helps leadership teams see their own numbers, understand them, and decide what to do next.</p>
     <div class="scrollhint" id="hint">Scroll<i></i></div>
   </div>
 </section>
@@ -192,7 +193,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
 <main class="wrap">
   <article class="sheet rv">
     <h2>One page. The finding in the headline.</h2>
-    <p class="lede">A board doesn't need forty tabs. It needs to know what changed and what to ask about. We build that page from your own data.</p>
+    <p class="lede">A leadership team doesn't need forty tabs. It needs to know what changed and what to ask about. We build that page from your own data.</p>
     <div class="example rv" id="ex">
       <div class="cap">Example, made-up numbers</div>
       <h3>Youth members are up a third since 2020. Adults have not moved.</h3>
@@ -208,27 +209,26 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
 
   <article class="sheet rv">
     <h2>What we deliver</h2>
-    <p class="lede">Seeing the numbers is only the first step. The value is in what the board does next. That is where AI earns its place: not as a gadget, but as a lever for running the organisation better.</p>
+    <p class="lede">Seeing the numbers is only the first step. The value is in what the leadership does next. That is where AI earns its place: not as a gadget, but as a lever for running the organisation better.</p>
     <ol class="ladder rv">
       <li><span class="lv">See</span><b>One page, finding first</b><p>Your own numbers, cleaned up, with what changed written in the headline.</p></li>
-      <li><span class="lv">Understand</span><b>Find out why</b><p>A working session where the board asks why, and AI digs through the data to test the explanations in minutes instead of weeks.</p></li>
+      <li><span class="lv">Understand</span><b>Find out why</b><p>A working session where the leadership team asks why, and AI digs through the data to test the explanations in minutes instead of weeks.</p></li>
       <li><span class="lv">Decide</span><b>Two or three moves</b><p>A short strategy built on what the numbers show, with a way to follow each move on the same page next quarter.</p></li>
     </ol>
-    <p class="lever">AI does the digging. <span>The board does the judging.</span></p>
+    <p class="lever">AI does the digging. <span>Leaders do the judging.</span></p>
   </article>
 
   <article class="sheet rv">
     <h2>How it goes</h2>
     <ol class="process" id="process">
-      <div class="ink"></div>
-      <li data-n="1"><b>A conversation</b><span>What does the board keep asking about? Which spreadsheets exist?</span></li>
+      <li data-n="1"><b>A conversation</b><span>What does the leadership keep asking about? Which spreadsheets exist?</span></li>
       <li data-n="2"><b>Version 0.1 on public numbers</b><span>Before we see anything of yours, so you can tell us if we're on the right track.</span></li>
       <li data-n="3"><b>Your page, on your own data</b><span>You check every number before anyone else sees it.</span></li>
-      <li data-n="4"><b>A working session with the board</b><span>We present the page. Then we work out together what it means and what to do about it, with AI at the table.</span><br><em class="after">Then a short update every quarter</em></li>
+      <li data-n="4"><b>A working session with the leadership</b><span>We present the page. Then we work out together what it means and what to do about it, with AI at the table.</span><br><em class="after">Then a short update every quarter</em></li>
     </ol>
     <div class="case">
       <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="14" width="5" height="10" style="fill:var(--data-pale)"/><rect x="10.5" y="8" width="5" height="16" style="fill:var(--data)"/><rect x="19" y="3" width="5" height="21" style="fill:var(--data)"/></svg>
-      <span>First time out: ten years of student numbers for a group of Danish colleges, presented to their board on 15 December 2026.</span>
+      <span>First time out: ten years of student numbers for a group of Danish colleges, presented to their leadership on 15 December 2026.</span>
     </div>
     <a class="cta" href="/contact/">Send us a spreadsheet <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 6.5h15M1.5 11.5h15M6.5 1.5v15" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <p class="cta-note">Fixed price, agreed before we start. No hourly billing. <a href="/consulting/">More about the package</a></p>
@@ -236,7 +236,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
 
   <article class="sheet rv behind">
     <h2>Who's behind it</h2>
-    <p class="lede">Stillwork is run by Anders Nørgaard-Carlsen. By day he builds and validates software for clinical trials, where every number has to survive an audit. Stillwork brings the same care to your board's numbers.</p>
+    <p class="lede">Stillwork is run by Anders Nørgaard-Carlsen. By day he builds and validates software for clinical trials, where every number has to survive an audit. Stillwork brings the same care to your numbers.</p>
     <div class="links"><a href="/about/">About Anders</a><a href="/work/">Other work</a></div>
   </article>
 </main>

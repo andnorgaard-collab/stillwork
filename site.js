@@ -9,6 +9,13 @@
   const year = document.querySelector('[data-year]');
   if (year) year.textContent = new Date().getFullYear();
 
+  // Sheets and pieces marked .rv slide in when they reach the screen.
+  const rv = document.querySelectorAll('.rv');
+  if (rv.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { threshold: .15 });
+    rv.forEach(el => io.observe(el));
+  } else rv.forEach(el => el.classList.add('in'));
+
   // Nav hint: a small ember dot wanders around the links and settles under the one you point at.
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const nav = document.querySelector('.site-nav'); if (!nav) return;

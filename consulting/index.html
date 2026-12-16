@@ -3,32 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Data and AI for boards · Stillwork</title>
-<meta name="description" content="Anders Nørgaard-Carlsen turns the numbers of associations, schools and foundations into one clear page for the board, built with AI and checked by hand.">
+<title>Data and AI for leadership · Stillwork</title>
+<meta name="description" content="Stillwork turns an organisation's own numbers into one clear page for its leadership, built with AI and checked by hand.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#121210" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#e8ebee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="AI consulting · Stillwork">
-<meta property="og:description" content="Anders Nørgaard-Carlsen turns the numbers of associations, schools and foundations into one clear page for the board, built with AI and checked by hand.">
+<meta property="og:description" content="Stillwork turns an organisation's own numbers into one clear page for its leadership, built with AI and checked by hand.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stillwork">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono&family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/style.css">
 <style>
 .intro { max-width: 820px; }
-.facts { display: flex; flex-wrap: wrap; gap: 8px 10px; margin-top: 36px; list-style: none; font-family: var(--mono); font-size: 13px; line-height: 20px; color: var(--graphite); }
-.facts li { padding: 5px 12px; border: 1px solid var(--rule); border-radius: 999px; background: var(--surface); }
-section.block h2 { margin: 16px 0 8px; }
-section.block > p { margin-top: 16px; font-size: 18px; line-height: 29px; }
-section.block .rows { margin-top: 28px; }
-.row b { display: block; font-family: var(--serif); font-weight: 400; font-size: 26px; line-height: 1.15; }
-.case { margin-top: 28px; padding: 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
-.case .label { color: var(--moss); }
-.case h3 { margin-top: 10px; font-family: var(--serif); font-weight: 400; font-size: 28px; line-height: 1.15; }
-.case p { margin-top: 12px; font-size: 16px; line-height: 26px; color: var(--graphite); }
-.cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+.mk { background: linear-gradient(transparent 60%, var(--cobalt) 60%, var(--cobalt) 92%, transparent 92%) no-repeat; background-size: 0% 100%; animation: mk 1s .6s var(--ease) forwards; color: inherit; }
+@keyframes mk { to { background-size: 100% 100%; } }
+@media (prefers-color-scheme: dark) { .mk { background-image: linear-gradient(transparent 86%, var(--cobalt) 86%, var(--cobalt) 96%, transparent 96%); } }
+@media (prefers-reduced-motion: reduce) { .mk { animation: none; background-size: 100% 100%; } }
+.facts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 28px; list-style: none; font-size: 14px; }
+.facts li { padding: 5px 12px; border-radius: 99px; background: var(--surface); box-shadow: var(--sheet-shadow); }
+
+/* The demo page */
+.demo { margin-top: clamp(40px, 7vh, 64px); }
+.demo .top { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.demo .cap { font-size: 12px; color: var(--graphite); }
+.tabs { display: inline-flex; padding: 4px; gap: 2px; background: var(--paper); border-radius: 8px; margin-top: 14px; }
+.tabs button { font: inherit; font-size: 14px; font-weight: 700; border: 0; background: none; color: var(--graphite); padding: 7px 14px; border-radius: 5px; cursor: pointer; transition: background .25s, color .25s; }
+.tabs button[aria-selected="true"] { background: var(--night); color: #fff; }
+.demo h3 { font-weight: 900; font-size: clamp(21px, 3.4vw, 28px); line-height: 1.15; letter-spacing: -.02em; margin-top: 16px; min-height: 2.3em; transition: opacity .25s; }
+.demo h3.swap { opacity: 0; }
+.chart { position: relative; margin-top: 10px; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart .bar { transition: height .6s var(--ease), y .6s var(--ease), opacity .4s; }
+.chart .y { fill: var(--ember); }
+.chart .a { fill: var(--data-pale); }
+.chart .proj { fill: none; stroke: var(--ember); stroke-width: 1.5; stroke-dasharray: 3 3; }
+.chart .ax { stroke: var(--ink); stroke-width: 2; }
+.chart text { font-size: 11px; fill: var(--graphite); }
+.pin { position: absolute; transform: translate(-50%, -100%); background: var(--note); color: var(--ink); font-size: 13px; line-height: 1.35; padding: 7px 10px; width: 150px; box-shadow: 0 8px 18px -10px rgba(0,0,0,.5); opacity: 0; transition: opacity .4s, transform .4s var(--ease); pointer-events: none; }
+.pin::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: var(--note); }
+.mode-understand .pin { opacity: 1; transform: translate(-50%, calc(-100% - 6px)) rotate(-1.5deg); }
+.whatif { display: none; margin-top: 14px; }
+.mode-understand .whatif { display: block; }
+.whatif label { font-size: 14px; font-weight: 700; display: flex; justify-content: space-between; }
+.whatif input { width: 100%; margin-top: 8px; accent-color: var(--ember); }
+.moves { display: none; list-style: none; margin-top: 14px; gap: 8px; }
+.mode-decide .moves { display: grid; }
+.moves button { width: 100%; text-align: left; font: inherit; font-size: 15px; border: 2px solid var(--rule); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 10px 12px 10px 42px; position: relative; cursor: pointer; transition: border-color .2s, transform .2s; }
+.moves button::before { content: ""; position: absolute; left: 12px; top: 50%; width: 18px; height: 18px; margin-top: -9px; border-radius: 4px; border: 2px solid var(--pencil); transition: all .2s; }
+.moves button[aria-pressed="true"] { border-color: var(--ember); }
+.moves button[aria-pressed="true"]::before { background: var(--ember); border-color: var(--ember); box-shadow: inset 0 0 0 3px var(--surface); }
+.moves button:active { transform: scale(.98); }
+.plan { font-size: 14px; color: var(--graphite); margin-top: 10px; display: none; }
+.mode-decide .plan { display: block; }
+
+/* Package ladder */
+.block { margin-top: clamp(56px, 10vh, 96px); }
+.ladder { list-style: none; margin-top: 22px; display: grid; gap: 12px; }
+.ladder li { border-radius: 8px; padding: 18px; opacity: 0; transform: translateX(-28px); transition: opacity .6s, transform .7s cubic-bezier(.2,.8,.2,1.2); }
+.ladder.in li { opacity: 1; transform: none; }
+.ladder li:nth-child(1) { background: var(--tint); margin-right: 16%; }
+.ladder li:nth-child(2) { background: var(--note); margin: 0 8%; transition-delay: .15s; }
+.ladder li:nth-child(3) { background: var(--night); color: #fff; margin-left: 16%; transition-delay: .3s; }
+.ladder .lv { font-size: 13px; font-weight: 800; color: var(--ember); }
+.ladder li:nth-child(3) .lv { color: var(--cobalt); }
+.ladder b { display: block; font-weight: 900; font-size: 22px; letter-spacing: -.02em; line-height: 1.15; margin-top: 2px; }
+.ladder p { font-size: 15px; margin-top: 6px; color: var(--graphite); }
+.ladder li:nth-child(3) p { color: #c9cfd8; }
+@media (prefers-reduced-motion: reduce) { .ladder li { opacity: 1; transform: none; } }
+
+/* Steps with a drawn line */
+.process { position: relative; margin-top: 24px; list-style: none; padding-left: 40px; }
+.process::before, .process::after { content: ""; position: absolute; left: 13px; top: 8px; width: 2px; background: var(--rule); bottom: 8px; }
+.process::after { background: var(--ember); bottom: auto; height: calc(var(--p, 0) * (100% - 16px)); }
+.process li { position: relative; padding-bottom: 22px; }
+.process li::before { content: attr(data-n); position: absolute; left: -40px; top: 0; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 13px; font-weight: 800; background: var(--surface); border: 2px solid var(--rule); color: var(--graphite); transition: all .3s; }
+.process li.done::before { background: var(--ember); border-color: var(--ember); color: var(--surface); }
+.process b { display: block; font-weight: 800; font-size: 18px; letter-spacing: -.01em; }
+.process span { color: var(--graphite); font-size: 15px; }
+
+.case { margin-top: 20px; }
+.case .meta { font-size: 13px; font-weight: 700; color: var(--ember); }
+.case h3 { font-weight: 900; font-size: 24px; line-height: 1.15; letter-spacing: -.02em; margin-top: 6px; }
+.case p { margin-top: 10px; color: var(--graphite); }
+.spark { display: block; width: 100%; height: 56px; margin-top: 14px; }
+.spark path { fill: none; stroke: var(--ember); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; transition: stroke-dashoffset 1.6s var(--ease); }
+.case.in .spark path { stroke-dashoffset: 0; }
+.cta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.why p { margin-top: 12px; font-size: 17px; }
+
+.process li { z-index: 1; }
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -42,48 +108,75 @@ section.block .rows { margin-top: 28px; }
 </header>
 <main class="wrap">
   <section class="intro rise">
-    <div class="label">Data and AI for boards</div>
-    <h1>Your board's numbers,<br><em>on one page.</em></h1>
-    <p class="lead">Associations, schools and foundations sit on years of numbers in spreadsheets and reports. I turn them into one clear page the board can read in minutes, and then help the board use AI to read the numbers and decide what to do about them.</p>
+    <div class="label">Data and AI for leadership</div>
+    <h1>Your numbers, <span class="mk">on one page.</span></h1>
+    <p class="lead">Associations, schools and foundations sit on years of numbers in spreadsheets and reports. We turn them into one clear page the leadership can read in minutes, and then help the leadership use AI to read the numbers and decide what to do about them.</p>
     <ul class="facts" aria-label="In short"><li>Built on your own data</li><li>Fixed price, no hours</li><li>Updated every quarter</li></ul>
   </section>
-  <div class="narrow">
+
+  <section class="sheet demo rv" id="demo" aria-label="Try it: an example leadership page">
+    <div class="top"><h2>Try it</h2><span class="cap">Example, made-up numbers</span></div>
+    <div class="tabs" role="tablist" aria-label="Step">
+      <button role="tab" aria-selected="true" data-mode="see">See</button>
+      <button role="tab" aria-selected="false" data-mode="understand">Understand</button>
+      <button role="tab" aria-selected="false" data-mode="decide">Decide</button>
+    </div>
+    <h3 id="dh" aria-live="polite">Youth members are up a third since 2020. Adults have not moved.</h3>
+    <div class="chart" id="chart">
+      <svg id="svg" viewBox="0 0 340 170" role="img" aria-label="Members per year, youth and adults"></svg>
+      <div class="pin" id="pin">2021: the club opens a second U12 team.</div>
+    </div>
+    <div class="whatif">
+      <label for="yr"><span>If the trend continues until</span><span id="yrv">2028</span></label>
+      <input type="range" id="yr" min="2027" max="2032" value="2028">
+    </div>
+    <ul class="moves" id="moves">
+      <li><button aria-pressed="false">A second youth coach before the waiting list grows</button></li>
+      <li><button aria-pressed="false">An adult intro team for parents who wait on the sideline</button></li>
+      <li><button aria-pressed="false">Ask the council for one more hall slot on Tuesdays</button></li>
+    </ul>
+    <p class="plan" id="plan" aria-live="polite">Pick the moves the leadership wants to try.</p>
+  </section>
+
   <section class="block">
     <div class="label">The package</div>
-    <ul class="rows">
-      <li><div class="row"><span class="n">01</span><span><b>Your numbers on one page</b><small>A first conversation, a quick draft from public data, then a dashboard built on your own figures and a short presentation for the board. One fixed price, agreed before we start.</small></span></div></li>
-      <li><div class="row"><span class="n">02</span><span><b>Kept up to date</b><small>New figures in every quarter or every year, with a short note on what has moved since last time. The page stays yours, and the board stops waiting for someone to rebuild the spreadsheet.</small></span></div></li>
-      <li><div class="row"><span class="n">03</span><span><b>From numbers to direction</b><small>A working session where the board uses AI on its own figures: spotting patterns, testing what happens if a trend continues, and agreeing on the few questions worth pursuing. I facilitate. The strategy stays yours.</small></span></div></li>
-    </ul>
+    <h2>Three parts that build on each other.</h2>
+    <ol class="ladder rv">
+      <li><span class="lv">See</span><b>Your numbers on one page</b><p>A first conversation, a quick draft from public data, then a page built on your own figures and a short presentation for the leadership. One fixed price, agreed before we start.</p></li>
+      <li><span class="lv">Understand</span><b>From numbers to direction</b><p>A working session where the leadership uses AI on its own figures: spotting patterns, testing what happens if a trend continues, and agreeing on the few questions worth pursuing. The strategy stays yours.</p></li>
+      <li><span class="lv">Decide, then follow up</span><b>Kept up to date</b><p>New figures every quarter or every year, with a short note on what has moved and how the leadership's moves are doing.</p></li>
+    </ol>
   </section>
-  <section class="block" id="how">
+
+  <section class="block sheet rv" id="how">
     <div class="label">How an engagement runs</div>
     <h2>Your question first, <em>AI second.</em></h2>
-    <p>Every engagement has two parts that belong together: a general look at what AI can do today, and a concrete piece of work built on your own data. The second part is where the value is.</p>
-    <ul class="rows">
-      <li><div class="row"><span class="n">01</span><span><b>A first conversation</b><small>Who is the material for, what decision should it support, and which questions keep coming back without a good answer? We also agree on what must never be shown.</small></span></div></li>
-      <li><div class="row"><span class="n">02</span><span><b>A quick first draft from public data</b><small>Before your own numbers arrive, I build a rough version from public sources only, often in minutes. It shows what AI can do with your subject, and just as clearly what it cannot answer without you.</small></span></div></li>
-      <li><div class="row"><span class="n">03</span><span><b>Your real data</b><small>You send the spreadsheets and reports you already have, in whatever shape they are in. I combine them, note every break and caveat, and show only the level of detail we agreed on.</small></span></div></li>
-      <li><div class="row"><span class="n">04</span><span><b>Material that states the findings</b><small>Headings say what the numbers show, not just what they are about. Every figure is checked by hand against its source, and there is a section on what we do not know yet.</small></span></div></li>
-      <li><div class="row"><span class="n">05</span><span><b>The presentation and hand-over</b><small>Your question, what AI found in five minutes, what your own data shows, and the next step. You keep the material on a private page you can open again.</small></span></div></li>
-    </ul>
+    <ol class="process" id="process">
+      <li data-n="1"><b>A first conversation</b><span>Who is the material for, what decision should it support, and which questions keep coming back without a good answer? We also agree on what must never be shown.</span></li>
+      <li data-n="2"><b>A quick first draft from public data</b><span>Before your own numbers arrive, we build a rough version from public sources only, often in minutes. It shows what AI can do with your subject, and what it cannot answer without you.</span></li>
+      <li data-n="3"><b>Your real data</b><span>You send the spreadsheets and reports you already have, in whatever shape they are in. We combine them, note every break and caveat, and show only the level of detail we agreed on.</span></li>
+      <li data-n="4"><b>Material that states the findings</b><span>Headings say what the numbers show, not just what they are about. Every figure is checked by hand against its source, and there is a section on what we do not know yet.</span></li>
+      <li data-n="5"><b>The presentation and hand-over</b><span>Your question, what AI found in five minutes, what your own data shows, and the next step. You keep the material on a private page you can open again.</span></li>
+    </ol>
   </section>
+
   <section class="block">
     <div class="label">Recent work</div>
-    <div class="case">
-      <div class="label">Education · Board meeting, December 2026</div>
+    <article class="sheet case rv">
+      <div class="meta">Leadership meeting, December 2026</div>
       <h3>A decade of student numbers on one page</h3>
-      <p>The board of a Danish association of agricultural colleges wanted a shared picture of student numbers. A first version, built only from public sources, took about five minutes and showed what was possible. Then the association sent its own figures, and the final dashboard combines a decade of enrolment by course, year and specialisation, at sector level only. It became the concrete half of a board presentation on using AI.</p>
-    </div>
+      <svg class="spark" viewBox="0 0 300 56" preserveAspectRatio="none" aria-hidden="true"><path d="M4 40 L34 36 L64 38 L94 30 L124 33 L154 26 L184 28 L214 20 L244 22 L274 14 L296 12"/></svg>
+      <p>The leadership of a Danish association of agricultural colleges wanted a shared picture of student numbers. A first version, built only from public sources, took about five minutes and showed what was possible. Then the association sent its own figures, and the final dashboard combines a decade of enrolment by course, year and specialisation, at sector level only. It became the concrete half of a leadership presentation on using AI.</p>
+    </article>
   </section>
-  <section class="block">
-    <div class="label">Why work with me</div>
+
+  <section class="block why">
+    <div class="label">Why Stillwork</div>
     <h2>Small scope, <em>honest about limits.</em></h2>
-    <p>My day job is building and validating systems for clinical trials, under GxP, where every number has to be traceable. I bring the same habit here: AI does the heavy lifting, and I check what it produces before anyone relies on it.</p>
-    <p>If AI is not the right answer to your problem, I will tell you.</p>
-    <div class="cta"><a class="btn" href="https://www.linkedin.com/in/anders-norgaard-carlsen" target="_blank" rel="noopener">Get in touch on LinkedIn <span class="arrow" aria-hidden="true">→</span></a><a class="btn ghost" href="/about/">More about me</a></div>
+    <p>Stillwork is run by Anders Nørgaard-Carlsen. His day job is building and validating systems for clinical trials, under GxP, where every number has to be traceable. The same habit applies here: AI does the heavy lifting, and a person checks what it produces before anyone relies on it.</p>
+    <p>If AI is not the right answer to your problem, we will say so.</p>
+    <div class="cta"><a class="btn" href="https://www.linkedin.com/in/anders-norgaard-carlsen" target="_blank" rel="noopener">Get in touch on LinkedIn</a><a class="btn ghost" href="/about/">About Anders</a></div>
   </section>
-  </div>
 </main>
 <footer class="site-foot">
   <div class="wrap">
@@ -96,5 +189,80 @@ section.block .rows { margin-top: 28px; }
   </div>
 </footer>
 <script src="/site.js" defer></script>
+<script class="page">
+(() => {
+  const svg = document.getElementById('svg'), demo = document.getElementById('demo'), dh = document.getElementById('dh');
+  const NS = 'http://www.w3.org/2000/svg';
+  const years = [2018, 2019, 2020, 2021, 2022, 2023, 2024, 2025, 2026];
+  const adults = [96, 98, 95, 97, 96, 97, 96, 98, 97];
+  const youth = [44, 42, 40, 44, 47, 50, 52, 53, 54];
+  const W = 340, base = 150, top = 10, max = 270;
+  const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
+  let slots = 9 + 6, bw = 0, gap = 4;
+  function draw(extra) {
+    svg.innerHTML = '';
+    const n = years.length + extra; bw = (W - gap * (n - 1)) / n;
+    const h = v => v / max * (base - top);
+    years.forEach((y, i) => {
+      const x = i * (bw + gap);
+      svg.appendChild(el('rect', { class: 'bar a', x, y: base - h(adults[i]), width: bw, height: h(adults[i]) }));
+      svg.appendChild(el('rect', { class: 'bar y', x, y: base - h(adults[i]) - h(youth[i]), width: bw, height: h(youth[i]) }));
+    });
+    // projection: youth keeps its 2021 to 2026 growth
+    const slope = (youth[8] - youth[3]) / 5;
+    for (let k = 1; k <= extra; k++) {
+      const i = years.length - 1 + k, x = i * (bw + gap), yv = youth[8] + slope * k;
+      svg.appendChild(el('rect', { class: 'proj', x: x + 1, y: base - h(97) - h(yv), width: bw - 2, height: h(yv) + h(97) - 1 }));
+    }
+    svg.appendChild(el('line', { class: 'ax', x1: 0, x2: W, y1: base + 1, y2: base + 1 }));
+    const t = (x, s) => { const e = el('text', { x, y: base + 15 }); e.textContent = s; svg.appendChild(e); };
+    t(0, '2018'); t(4 * (bw + gap), '2022'); t((years.length - 1) * (bw + gap) - 6, '2026');
+    if (extra) t((n - 1) * (bw + gap) - 6, String(2026 + extra));
+    // pin over 2021
+    const pin = document.getElementById('pin');
+    const r = svg.getBoundingClientRect(), sx = r.width / W;
+    pin.style.left = ((3 * (bw + gap) + bw / 2) * sx) + 'px';
+    pin.style.top = ((base - h(adults[3]) - h(youth[3])) * sx) + 'px';
+    return youth[8] + slope * extra;
+  }
+  const heads = {
+    see: 'Youth members are up a third since 2020. Adults have not moved.',
+    decide: 'Two or three moves, each followed on this page next quarter.'
+  };
+  let mode = 'see';
+  const yr = document.getElementById('yr'), yrv = document.getElementById('yrv');
+  function setHead(text) { dh.classList.add('swap'); setTimeout(() => { dh.textContent = text; dh.classList.remove('swap'); }, 180); }
+  function render() {
+    const extra = mode === 'understand' ? (+yr.value - 2026) : 0;
+    const v = draw(extra);
+    if (mode === 'understand') setHead(`The jump starts in 2021. At this pace there are ${Math.round(v)} youth members by ${yr.value}.`);
+    else setHead(heads[mode]);
+  }
+  document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
+    mode = b.dataset.mode;
+    document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
+    demo.classList.remove('mode-see', 'mode-understand', 'mode-decide'); demo.classList.add('mode-' + mode);
+    render();
+  }));
+  yr.addEventListener('input', () => { yrv.textContent = yr.value; render(); });
+  const plan = document.getElementById('plan');
+  document.querySelectorAll('#moves button').forEach(b => b.addEventListener('click', () => {
+    b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
+    const n = document.querySelectorAll('#moves [aria-pressed="true"]').length;
+    plan.textContent = n === 0 ? 'Pick the moves the leadership wants to try.' : n === 1 ? 'One move on the plan. It gets its own line on next quarter\'s page.' : `${n} moves on the plan. Each gets its own line on next quarter's page.`;
+  }));
+  addEventListener('resize', render);
+  demo.classList.add('mode-see'); render();
+
+  // Process line follows the scroll
+  const proc = document.getElementById('process'), lis = proc.querySelectorAll('li');
+  const line = () => {
+    const r = proc.getBoundingClientRect(), mid = innerHeight * .65;
+    proc.style.setProperty('--p', Math.min(1, Math.max(0, (mid - r.top) / r.height)));
+    lis.forEach(li => li.classList.toggle('done', li.getBoundingClientRect().top < mid));
+  };
+  addEventListener('scroll', line, { passive: true }); line();
+})();
+</script>
 </body>
 </html>

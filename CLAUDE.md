@@ -28,9 +28,9 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 | Sti | Hvad | Sprog | Bemærk |
 |---|---|---|---|
 | `/` | Forside for Stillwork som virksomhed: bestyrelsespakken (se tallene, forstå dem, beslut), skrevet som "we" | en | Egen stil fra redesignet i december 2026 (Public Sans, hvid side på gråt skrivebord, grøn datafarve, gul overstregning, lys og mørk tilstand). Scroll-fortælling øverst, hvor regnearksceller bliver til et diagram. Nævner ikke projekter eller Anders ud over boksen "Who's behind it", som linker til About og Work. Nav er den samme som på kernesiderne, og forsiden linker til /consulting/ under knappen. Sloganet står i bunden. Versionen før redesignet er commit `9316e6f` |
-| `/about/`, `/work/`, `/contact/` | Kernesider | en | Work viser projekterne |
+| `/about/`, `/work/`, `/contact/` | Kernesider | en | Work viser projekterne med filtre og tegninger, der tegner sig selv. About er Anders i første person med en tidslinje, der følger scroll. Contact har en lille skriveassistent, der foreslår en første besked til LinkedIn |
 | `/brand/` | Stillwork-identiteten | en | |
-| `/consulting/` | "Data and AI for boards": bestyrelsespakken (egne tal på én side, kvartalsvis opdatering, strategisession hvor bestyrelsen bruger AI på egne tal). Retningen, stillwork skal pege i | en | Fælles stil. I nav og footer, linkes fra forsiden, About og Contact. Ingen priser på siden. Casen om landbrugsskole-dashboardet nævnes uden link, fordi dashboardet er skjult. Forløbet på siden følger metoden i `docs/konsulent-metode.md` |
+| `/consulting/` | "Data and AI for leadership": pakken (egne tal på én side, strategisession hvor ledelsen bruger AI på egne tal, kvartalsvis opdatering). Retningen, stillwork skal pege i | en | Fælles stil. Har en interaktiv demo ("Try it") med fanerne See, Understand og Decide på eksempeltal. I nav og footer, linkes fra forsiden, About og Contact. Ingen priser på siden. Casen om landbrugsskole-dashboardet nævnes uden link, fordi dashboardet er skjult. Forløbet på siden følger metoden i `docs/konsulent-metode.md` |
 | `/projects/`, `/projects/holdaand/`, `/madtruck/` | Tidligere projekter | en | Billeder og video i `img/` og `video/` |
 | `/projects/sosterstjerner/` | Forklaringsside om Søsterstjerner | en | Work-kortet linker hertil, og siden linker videre til spillet. Pigerne nævnes uden navne. Screenshots i `img/` |
 | `/sitefellow/` | Software-idé til håndværkere | en | Egen stil |
@@ -47,9 +47,10 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 | `/hvadclaudekunnefindepaa5min/` | Version 0.1 af landbrugsskole-dashboardet, kun med offentlige tal ("Hvad Claude kunne finde frem på nettet på 5 min") | da | Skjult adresse, må ikke linkes fra andre sider. `noindex`. Samme stil som dashboardet ovenfor. Ren HTML og lidt JavaScript, data og kilder står direkte i `index.html` |
 
 ## Identitet
-- Design tokens står øverst i `style.css` (papir, blæk, ember, cobalt, moss) med dark mode via `prefers-color-scheme`. Brug variablerne, ikke nye farver.
-- Skrifter: Instrument Serif, Instrument Sans og IBM Plex Mono fra Google Fonts.
-- Forsiden har sin egen stil fra redesignet (se tabellen). De øvrige kernesider bruger stadig `style.css`, indtil de er flyttet over.
+- Design tokens står øverst i `style.css` med dark mode via `prefers-color-scheme`. Fra december 2026 (v3, "one page"): `--paper` er det grå skrivebord, `--surface` det hvide ark, `--ember` er datagrøn accent, `--cobalt` er gul overstregning. Navnene er beholdt, værdierne er nye. Brug variablerne, ikke nye farver. `.sheet` er et hvidt ark, `.rv` glider ind, når det kommer på skærmen (styres af `site.js`).
+- Skrift: Public Sans fra Google Fonts, kraftige overskrifter (vægt 900). Instrument og IBM Plex er udfaset på kernesiderne.
+- Forsiden har sin egen CSS i samme udtryk. Brand-siden beskriver stadig den gamle identitet.
+- Skriv "leadership" eller "leadership team", ikke "board", når det handler om kunderne. Anders vil ikke have ordet board.
 - Wordmarket er det originale serif-wordmark. Håndtegnede versioner er afvist.
 - Sloganet skal stå med "still work" i den rækkefølge: "I like having fun, so I make things that are fun. Every now and then I have to remind myself: this is still work."
 - Stillwork-siderne og Blindet er på engelsk. Foremind, Mellemvangen, Selskabet, Søsterstjerner og de to landbrugsskole-dashboards er på dansk.

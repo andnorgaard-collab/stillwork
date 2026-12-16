@@ -1,35 +1,47 @@
 /* Stillwork identity, v2. Tokens first: every page and project reads from these. */
 :root {
-  --paper: #f6f4ef;
-  --paper-deep: #ebe6da;
-  --surface: #fbfaf7;
-  --ink: #161513;
-  --graphite: #625e56;
-  --rule: #dedad0;
-  --pencil: #a8a196;
-  --ember: #c24424;
-  --cobalt: #2b3cff;
-  --moss: #46583f;
-  --serif: "Instrument Serif", Georgia, serif;
-  --sans: "Instrument Sans", system-ui, sans-serif;
-  --mono: "IBM Plex Mono", ui-monospace, monospace;
-  --radius: 14px;
-  --gutter: clamp(20px, 4vw, 40px);
+  /* v3, December 2026: the "one page" identity. Paper is the desk, surface is the sheet. */
+  --paper: #e8ebee;
+  --paper-deep: #dde1e6;
+  --surface: #ffffff;
+  --ink: #141a24;
+  --graphite: #5b6472;
+  --rule: #d9dde3;
+  --pencil: #9aa3b0;
+  --ember: #0e6b5c;      /* data green: the accent */
+  --cobalt: #f4b400;     /* marker yellow: the loud moment */
+  --moss: #2f8f5b;
+  --data-pale: #b9dcd4;
+  --tint: #eef5f3;
+  --note: #fff3c4;
+  --night: #141a24;
+  --on-mark: #141a24;
+  --serif: "Public Sans", system-ui, sans-serif;
+  --sans: "Public Sans", system-ui, sans-serif;
+  --mono: "Public Sans", system-ui, sans-serif;
+  --radius: 8px;
+  --gutter: clamp(18px, 4vw, 40px);
   --ease: cubic-bezier(.2, .7, .2, 1);
+  --sheet-shadow: 0 1px 0 var(--rule), 0 18px 40px -24px rgba(20,26,36,.45);
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #121210;
-    --paper-deep: #1d1c19;
-    --surface: #191816;
-    --ink: #efebe2;
-    --graphite: #a09a8f;
-    --rule: #2b2a26;
-    --pencil: #5c5850;
-    --ember: #ff7a52;
-    --cobalt: #7d8bff;
-    --moss: #a9bb98;
+    --paper: #0f1318;
+    --paper-deep: #151a21;
+    --surface: #181d24;
+    --ink: #eef1f5;
+    --graphite: #9aa3b0;
+    --rule: #2b323c;
+    --pencil: #5d6672;
+    --ember: #4fc1a8;
+    --cobalt: #f4b400;
+    --moss: #6fcf97;
+    --data-pale: #22504a;
+    --tint: #18302c;
+    --note: #3a3220;
+    --night: #05070a;
+    --sheet-shadow: 0 1px 0 var(--rule), 0 18px 40px -24px rgba(0,0,0,.8);
   }
 }
 @view-transition { navigation: auto; }
@@ -203,3 +215,35 @@ section.block { margin-top: clamp(72px, 12vh, 120px); }
 .foot-slogan:first-child { margin-top: 0; }
 .foot-slogan .sw.brush { margin-top: 0; vertical-align: baseline; }
 .foot-slogan .sw.brush svg { top: .12em; height: 1.12em; }
+
+
+/* ---------- v3 overrides: heavy grotesk headlines, marker instead of brush ---------- */
+body { font-size: 16px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.site-nav { background: var(--surface); border-color: transparent; border-radius: 8px; box-shadow: var(--sheet-shadow); }
+.site-nav a { border-radius: 5px; }
+.site-nav a[aria-current="page"] { background: var(--night); color: #fff; }
+.wordmark .dot, .site-nav .orbit { fill: var(--cobalt); background: var(--cobalt); }
+h1 { font-weight: 900; font-size: clamp(40px, 10.5vw, 92px); line-height: 1; letter-spacing: -.04em; }
+h1 em, h2 em { font-style: normal; color: var(--graphite); }
+h2 { font-weight: 900; font-size: clamp(28px, 5vw, 44px); line-height: 1.06; letter-spacing: -.03em; }
+.label { font-size: 13px; line-height: 18px; letter-spacing: 0; text-transform: none; font-weight: 700; color: var(--ember); }
+.lead { font-size: clamp(18px, 2.2vw, 21px); }
+.brush { color: var(--on-mark); }
+.foot-slogan .brush { color: var(--on-mark); }
+.btn { border-radius: 6px; font-weight: 800; background: var(--night); border-color: var(--night); color: #fff; }
+@media (prefers-color-scheme: dark) { .btn { border-color: var(--rule); } }
+.btn.ghost { border-width: 2px; }
+.row .n { font-style: normal; font-weight: 900; font-size: 22px; color: var(--ember); }
+a.row b, .row b { font-weight: 800; letter-spacing: -.02em; }
+.status { font-size: 13px; font-weight: 500; }
+.slogan, .foot-mark, .foot-slogan { font-weight: 900; letter-spacing: -.025em; }
+.slogan .pre { font-weight: 700; }
+.foot-mark { font-size: 20px; }
+.foot-slogan { font-size: clamp(22px, 3vw, 30px); line-height: 1.12; }
+.foot-base { font-size: 13px; letter-spacing: 0; }
+.site-foot { border-top: 0; }
+.sheet { background: var(--surface); border-radius: var(--radius); box-shadow: var(--sheet-shadow); padding: clamp(22px, 4vw, 40px) clamp(20px, 4vw, 40px); }
+/* Scroll reveal used by the v3 pages */
+.rv { opacity: 0; transform: translateY(18px) rotate(-.5deg); transition: opacity .7s, transform .7s var(--ease); }
+.rv.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
