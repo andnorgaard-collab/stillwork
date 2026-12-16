@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock-up D: One page</title>
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --page: #ffffff;
+  --desk: #e8ebee;
+  --ink: #141a24;
+  --soft: #5b6472;
+  --line: #d9dde3;
+  --data: #0e6b5c;
+  --data-pale: #b9dcd4;
+  --mark: #f4b400;
+  --lilac: #c8bbff;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { background: var(--desk); color: var(--ink); font: 400 16px/1.55 "Public Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; }
+.wrap { max-width: 720px; margin: 0 auto; padding: 0 18px; }
+header { position: fixed; inset: 0 0 auto 0; z-index: 10; background: color-mix(in srgb, var(--desk) 85%, transparent); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+header .wrap { display: flex; justify-content: space-between; align-items: center; padding-top: 16px; padding-bottom: 16px; }
+.wm { width: 104px; height: 28px; background: var(--ink); -webkit-mask: url(wordmark.svg) left center / contain no-repeat; mask: url(wordmark.svg) left center / contain no-repeat; }
+nav { display: flex; gap: 4px; font-size: 14px; background: rgba(255,255,255,.8); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-radius: 6px; padding: 4px; }
+nav a { text-decoration: none; color: var(--ink); padding: 4px 9px; border-radius: 4px; }
+nav a:first-child { background: var(--ink); color: #fff; }
+
+/* ---------- 1. The scroll story: spreadsheet chaos becomes one page ---------- */
+.story { height: 340vh; position: relative; }
+.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.stage .txt { position: absolute; left: 0; right: 0; top: 78px; padding: 0 18px; max-width: 720px; margin: 0 auto; }
+.stage h1 { font-weight: 900; font-size: 38px; line-height: 1.02; letter-spacing: -.035em; }
+.stage h1 .b { display: block; color: var(--soft); transition: color .4s; }
+.stage.found h1 .b { color: var(--ink); }
+.stage h1 mark { color: inherit; background: linear-gradient(transparent 60%, var(--mark) 60%, var(--mark) 92%, transparent 92%) no-repeat; background-size: var(--hl, 0%) 100%; }
+.steps-mini { display: flex; gap: 6px; margin-top: 16px; font-size: 13px; font-weight: 500; }
+.steps-mini span { padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--soft); background: var(--page); transition: all .3s; }
+.steps-mini span.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+.cell { position: absolute; left: 0; top: 0; width: 44px; height: 24px; display: grid; place-items: center; font: 500 11px/1 "Public Sans", sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--page); border: 1px solid var(--line); will-change: transform; }
+.cell.err { color: #c0392b; }
+.scrollhint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 13px; color: var(--soft); display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.scrollhint i { width: 2px; height: 22px; background: var(--soft); animation: hint 1.6s ease-in-out infinite; transform-origin: top; }
+@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
+.axis { position: absolute; height: 2px; background: var(--ink); opacity: 0; }
+.finding { position: absolute; left: 18px; right: 18px; font-size: 15px; color: var(--soft); opacity: 0; max-width: 30em; }
+.finding b { color: var(--ink); }
+
+/* ---------- Sheets ---------- */
+main { position: relative; z-index: 2; }
+.sheet { background: var(--page); border-radius: 6px; box-shadow: 0 1px 0 var(--line), 0 18px 40px -24px rgba(20,26,36,.45); padding: 24px 20px 26px; margin-top: 16px; }
+.sheet h2 { font-weight: 900; font-size: 28px; line-height: 1.08; letter-spacing: -.03em; }
+.sheet .lede { margin-top: 10px; color: var(--soft); font-size: 16px; }
+.rv { opacity: 0; transform: translateY(18px) rotate(-.6deg); transition: opacity .7s, transform .7s cubic-bezier(.2,.7,.2,1); }
+.rv.in { opacity: 1; transform: none; }
+
+/* Example page */
+.example { margin-top: 18px; border: 1px solid var(--line); border-radius: 4px; padding: 14px 14px 12px; }
+.example .cap { font-size: 12px; color: var(--soft); }
+.example h3 { font-size: 18px; font-weight: 800; line-height: 1.25; margin-top: 4px; letter-spacing: -.01em; }
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; font-variant-numeric: tabular-nums; }
+.kpis div { border-top: 2px solid var(--line); padding-top: 6px; }
+.kpis div.up { border-top-color: var(--data); }
+.kpis b { display: block; font-size: 24px; font-weight: 900; letter-spacing: -.03em; }
+.kpis .up b { color: var(--data); }
+.kpis span { font-size: 12px; color: var(--soft); line-height: 1.3; display: block; }
+.bars { display: grid; grid-template-columns: repeat(9, 1fr); gap: 6px; align-items: end; height: 120px; margin-top: 14px; border-bottom: 2px solid var(--ink); }
+.bars div { display: flex; flex-direction: column; justify-content: flex-end; height: 100%; }
+.bars i { display: block; transform: scaleY(0); transform-origin: bottom; transition: transform .9s cubic-bezier(.2,.8,.2,1); }
+.bars i.y { background: var(--data); }
+.bars i.a { background: var(--data-pale); }
+.example.in .bars i { transform: scaleY(1); }
+.years { display: flex; justify-content: space-between; font-size: 11px; color: var(--soft); margin-top: 4px; }
+.note { font-size: 13px; color: var(--soft); margin-top: 10px; }
+
+/* Steps with a line drawn by scrolling */
+.process { position: relative; margin-top: 18px; list-style: none; padding-left: 34px; }
+.process::before { content: ""; position: absolute; left: 11px; top: 6px; bottom: 6px; width: 2px; background: var(--line); }
+.process .ink { position: absolute; left: 11px; top: 6px; width: 2px; height: calc(var(--p, 0) * (100% - 12px)); background: var(--data); }
+.process li { position: relative; padding: 0 0 20px; }
+.process li::before { content: attr(data-n); position: absolute; left: -34px; top: 0; width: 24px; height: 24px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 800; background: var(--page); border: 2px solid var(--line); color: var(--soft); transition: all .3s; }
+.process li.done::before { background: var(--data); border-color: var(--data); color: #fff; }
+.process b { display: block; font-weight: 800; font-size: 17px; }
+.process span { color: var(--soft); font-size: 15px; }
+.process .after { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--ink); background: var(--mark); padding: 2px 8px; border-radius: 3px; }
+.case { padding: 14px; background: #eef5f3; border-radius: 4px; font-size: 15px; display: flex; gap: 12px; align-items: flex-start; }
+.case svg { flex: none; }
+.cta { display: inline-flex; gap: 10px; align-items: center; margin-top: 18px; background: var(--ink); color: #fff; text-decoration: none; font-weight: 800; padding: 14px 20px; border-radius: 6px; transition: transform .2s; }
+.cta:active { transform: scale(.97); }
+.cta svg { transition: transform .3s; }
+.cta:hover svg { transform: rotate(-8deg) translateY(-2px); }
+.cta-note { font-size: 13px; color: var(--soft); margin-top: 8px; }
+
+/* Also made here: a strip you can swipe */
+.made { margin-top: 34px; }
+.made h2 { font-weight: 900; font-size: 28px; letter-spacing: -.03em; padding: 0 18px; max-width: 720px; margin: 0 auto; }
+.made p.l { padding: 6px 18px 0; max-width: 720px; margin: 0 auto; color: var(--soft); }
+.strip { display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 18px 18px 26px; scrollbar-width: none; }
+.strip::-webkit-scrollbar { display: none; }
+.toy { flex: 0 0 72%; max-width: 300px; scroll-snap-align: start; border-radius: 10px; overflow: hidden; text-decoration: none; position: relative; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; color: var(--ink); transform: rotate(var(--r, 0deg)); transition: transform .35s cubic-bezier(.2,.8,.2,1.4); }
+.toy:hover { transform: rotate(0) translateY(-4px); }
+.toy img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.toy.photo { color: #fff; }
+.toy.photo::after { content: ""; position: absolute; inset: 40% 0 0; background: linear-gradient(transparent, rgba(10,14,22,.8)); }
+.toy > * { position: relative; z-index: 1; }
+.toy b { font-weight: 900; font-size: 26px; line-height: 1; letter-spacing: -.03em; }
+.toy span { font-size: 14px; margin-top: 6px; }
+.toy .art { position: absolute; inset: 0; z-index: 0; }
+.toy.c1 { background: var(--mark); --r: 1.5deg; }
+.toy.c2 { background: var(--lilac); --r: -1.2deg; }
+.toy.c3 { background: var(--data); color: #fff; --r: 1deg; }
+
+footer { padding: 30px 18px 48px; max-width: 720px; margin: 0 auto; }
+footer p { font-weight: 900; font-size: 26px; line-height: 1.1; letter-spacing: -.03em; color: var(--soft); }
+footer p span { color: var(--ink); }
+footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 13px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rv { opacity: 1; transform: none; transition: none; }
+  .bars i { transform: none; transition: none; }
+  .scrollhint i { animation: none; }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="wm" role="img" aria-label="stillwork"></div>
+  <nav><a href="#">Boards</a><a href="#made">Made here</a><a href="#">About</a></nav>
+</div></header>
+
+<section class="story" id="story">
+  <div class="stage" id="stage">
+    <div class="txt">
+      <h1>Your board already has the numbers. <span class="b"><mark id="hl">It just can't see them.</mark></span></h1>
+      <div class="steps-mini" id="sm"><span class="on">Spreadsheets</span><span>Tidied</span><span>One page</span></div>
+    </div>
+    <div class="axis" id="axis"></div>
+    <p class="finding" id="finding"><b>Youth members are up a third since 2020.</b> I'm Anders. I turn an organisation's own spreadsheets into one page a board reads in five minutes.</p>
+    <div class="scrollhint" id="hint">Scroll<i></i></div>
+  </div>
+</section>
+
+<main class="wrap">
+  <article class="sheet rv">
+    <h2>One page. The finding in the headline.</h2>
+    <p class="lede">A board doesn't need forty tabs. It needs to know what changed and what to ask about. I build that page from your own data, and present it at the meeting.</p>
+    <div class="example rv" id="ex">
+      <div class="cap">Example, made-up numbers</div>
+      <h3>Youth members are up a third since 2020. Adults have not moved.</h3>
+      <div class="kpis">
+        <div class="up"><b data-count="34" data-suffix=" %" data-prefix="+">+34 %</b><span>youth members since 2020</span></div>
+        <div><b>±1 %</b><span>adult members</span></div>
+        <div><b data-count="61" data-suffix=" %">61 %</b><span>stay a second season</span></div>
+      </div>
+      <div class="bars" id="bars"></div>
+      <div class="years"><span>2018</span><span>2022</span><span>2026</span></div>
+    </div>
+    <p class="note">Evenings and weekends, next to my day job building clinical trial software.</p>
+  </article>
+
+  <article class="sheet rv">
+    <h2>How it goes</h2>
+    <ol class="process" id="process">
+      <div class="ink"></div>
+      <li data-n="1"><b>A conversation</b><span>What does the board keep asking about? Which spreadsheets exist?</span></li>
+      <li data-n="2"><b>Version 0.1 on public numbers</b><span>Before I see anything of yours, so you can tell me if I'm on the right track.</span></li>
+      <li data-n="3"><b>Your page, on your own data</b><span>You check every number before anyone else sees it.</span></li>
+      <li data-n="4"><b>45 minutes with the board</b><span>I present it, and show where AI can take over the boring part.</span><br><em class="after">Then a short update every quarter</em></li>
+    </ol>
+    <div class="case">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><rect x="2" y="14" width="5" height="10" fill="#b9dcd4"/><rect x="10.5" y="8" width="5" height="16" fill="#0e6b5c"/><rect x="19" y="3" width="5" height="21" fill="#0e6b5c"/></svg>
+      <span>First time out: ten years of student numbers for a group of Danish colleges, presented to their board on 15 December 2026.</span>
+    </div>
+    <a class="cta" href="#">Send me a spreadsheet <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 6.5h15M1.5 11.5h15M6.5 1.5v15" stroke="currentColor" stroke-width="1.6"/></svg></a>
+    <p class="cta-note">Fixed price, agreed before I start. No hourly billing.</p>
+  </article>
+</main>
+
+<section class="made" id="made">
+  <h2 class="rv">Also made here</h2>
+  <p class="l rv">Same habit, other things. Swipe.</p>
+  <div class="strip">
+    <a class="toy photo" style="--r:-1.5deg" href="#"><img src="/projects/sosterstjerner/img/scene.webp" alt=""><b>Søsterstjerner</b><span>Games for my two daughters</span></a>
+    <a class="toy c1" href="#">
+      <svg class="art" viewBox="0 0 300 375" aria-hidden="true"><circle cx="210" cy="110" r="62" fill="none" stroke="#141a24" stroke-width="3"/><path d="M148 110h124M210 48v124M168 68c22 22 22 62 0 84M252 68c-22 22-22 62 0 84" fill="none" stroke="#141a24" stroke-width="3"/></svg>
+      <b>Thursday Talons</b><span>Who's playing basketball tonight</span></a>
+    <a class="toy photo" style="--r:1deg" href="#"><img src="/madtruck/img/truck.jpg" alt=""><b>MAD TRUCK</b><span>A food truck, 2015 to 2017</span></a>
+    <a class="toy c2" href="#">
+      <svg class="art" viewBox="0 0 300 375" aria-hidden="true"><path d="M100 70h110l-14 48h-82z" fill="none" stroke="#141a24" stroke-width="3"/><path d="M92 136h126c0 44-20 66-63 66s-63-22-63-66z" fill="#141a24"/><path d="M218 146c26 0 26 34 0 36" fill="none" stroke="#141a24" stroke-width="3"/></svg>
+      <b>CoffeeBuddies</b><span>Rate coffee on six taste notes</span></a>
+    <a class="toy c3" href="#">
+      <svg class="art" viewBox="0 0 300 375" aria-hidden="true" opacity=".9"><g fill="#b9dcd4"><rect x="40" y="60" width="70" height="16"/><rect x="80" y="88" width="100" height="16"/><rect x="140" y="116" width="80" height="16"/></g><g fill="#f4b400"><rect x="190" y="144" width="70" height="16"/></g><line x1="176" y1="40" x2="176" y2="190" stroke="#fff" stroke-width="2"/></svg>
+      <b>Sitefellow</b><span>One timeline for building a house</span></a>
+  </div>
+</section>
+
+<footer>
+  <p>I like having fun, so I make things that are fun. Every now and then I have to remind myself: <span>this is still work.</span></p>
+  <small>Anders Nørgaard-Carlsen, Copenhagen</small>
+</footer>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stage = document.getElementById('stage');
+  const story = document.getElementById('story');
+  // Cells: messy spreadsheet values. 35 of them become 9 bars.
+  const vals = ['1.204','87','2019','#REF!','412','—','3.9%','118','Q3','76','2.016','n/a','305','44','1.1k','91','2022','6.8','#DIV/0!','133','58','Total','701','12','2020','9','16%','Sum','240','33','—','4.2','198','77','2026'];
+  const heights = [4,4,3,4,4,4,4,4,4]; // 35 cells
+  const youth = [1,1,0,1,1,2,2,3,3];   // top cells coloured as youth
+  const cells = vals.map(v => {
+    const d = document.createElement('div');
+    d.className = 'cell' + (v.startsWith('#') ? ' err' : '');
+    d.textContent = v; stage.appendChild(d); return d;
+  });
+  let rnd = 7; const r = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
+  const scatter = cells.map(() => ({ x: r(), y: r(), a: (r() - .5) * 50 }));
+  const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
+  const seg = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const axis = document.getElementById('axis'), finding = document.getElementById('finding');
+  const hl = document.getElementById('hl'), sm = document.querySelectorAll('#sm span'), hint = document.getElementById('hint');
+
+  function layout(p) {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    const cw = 44, ch = 24;
+    // grid target
+    const cols = 5, gx = (W - cols * (cw + 4)) / 2, gy = H * .42;
+    // chart target
+    const bw = Math.min(30, (W - 36 - 8 * 6) / 9), base = H * .80, chartX = (W - (9 * bw + 8 * 6)) / 2;
+    const bh = Math.min(26, H * .045);
+    let i = 0; const chart = [];
+    heights.forEach((h, bi) => { for (let k = 0; k < h; k++) chart.push({ x: chartX + bi * (bw + 6), y: base - (k + 1) * (bh + 2), w: bw, h: bh, top: k >= h - youth[bi] }); });
+    const t1 = ease(seg(p, .05, .38)), t2 = ease(seg(p, .45, .78)), t3 = seg(p, .8, .95);
+    cells.forEach((c, i) => {
+      const s = scatter[i];
+      const sx = 10 + s.x * (W - cw - 20), sy = H * .36 + s.y * (H * .56 - ch);
+      const gxI = gx + (i % cols) * (cw + 4), gyI = gy + Math.floor(i / cols) * (ch + 4);
+      const t = chart[i];
+      const x = lerp(lerp(sx, gxI, t1), t.x, t2), y = lerp(lerp(sy, gyI, t1), t.y, t2);
+      const rot = lerp(s.a, 0, t1);
+      const sxs = lerp(1, t.w / cw, t2), sys = lerp(1, t.h / ch, t2);
+      c.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg) scale(${sxs},${sys})`;
+      c.style.transformOrigin = '0 0';
+      c.style.color = t2 > .3 ? 'transparent' : '';
+      c.style.background = t2 > .5 ? (t.top ? '#0e6b5c' : '#b9dcd4') : '';
+      c.style.borderColor = t2 > .5 ? 'transparent' : '';
+    });
+    axis.style.cssText = `left:${chartX - 4}px;width:${9 * bw + 8 * 6 + 8}px;top:${base + 1}px;opacity:${t2}`;
+    finding.style.top = (base + 14) + 'px';
+    finding.style.opacity = t3;
+    hl.style.setProperty('--hl', (t3 * 100) + '%');
+    stage.classList.toggle('found', t3 > .5);
+    const step = p < .4 ? 0 : p < .78 ? 1 : 2;
+    sm.forEach((s, k) => s.classList.toggle('on', k === step));
+    hint.style.opacity = 1 - seg(p, 0, .08);
+  }
+  function progress() {
+    const rect = story.getBoundingClientRect();
+    return Math.min(1, Math.max(0, -rect.top / (rect.height - innerHeight)));
+  }
+  if (reduce) { story.style.height = '100vh'; layout(1); }
+  else { const tick = () => layout(progress()); addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick(); }
+
+  // Bars for the example
+  const bars = document.getElementById('bars');
+  const ad = [48,50,46,49,50,48,49,50,49], yo = [18,17,14,17,20,24,27,29,31];
+  ad.forEach((a, i) => { const d = document.createElement('div'); d.innerHTML = `<i class="y" style="height:${yo[i]}%;transition-delay:${i*60+200}ms"></i><i class="a" style="height:${a}%;transition-delay:${i*60}ms"></i>`; bars.appendChild(d); });
+
+  // Reveal, count-up
+  const io = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.classList.add('in'); io.unobserve(e.target);
+    e.target.querySelectorAll('[data-count]').forEach(b => {
+      if (reduce) return; const n = +b.dataset.count, t0 = performance.now();
+      const f = now => { const k = Math.min(1, (now - t0) / 900); b.textContent = (b.dataset.prefix || '') + Math.round(n * ease(k)) + b.dataset.suffix; if (k < 1) requestAnimationFrame(f); };
+      requestAnimationFrame(f);
+    });
+  }), { threshold: .25 });
+  document.querySelectorAll('.rv').forEach(el => io.observe(el));
+
+  // Process line follows the scroll
+  const proc = document.getElementById('process'), lis = proc.querySelectorAll('li');
+  const line = () => {
+    const r = proc.getBoundingClientRect(), mid = innerHeight * .6;
+    const p = Math.min(1, Math.max(0, (mid - r.top) / r.height));
+    proc.style.setProperty('--p', p);
+    lis.forEach(li => li.classList.toggle('done', li.getBoundingClientRect().top < mid));
+  };
+  addEventListener('scroll', line, { passive: true }); line();
+})();
+</script>
+</body>
+</html>
