@@ -9,7 +9,7 @@
 <meta name="theme-color" content="#e8ebee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Stillwork">
-<meta property="og:description" content="Operations, growth, strategy, management. Four full-time jobs. Keeping track of the numbers is a fifth. Stillwork helps with that one: the numbers on one page, AI to dig into them, and a clear next step.">
+<meta property="og:description" content="Operations, growth, strategy, management. Four full-time jobs. Keeping track of the numbers is a fifth. Stillwork helps you do all five smarter, yourself: the numbers on one page, and AI and simple tools your leadership can use on its own.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stillwork">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -320,7 +320,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
         s += done ? (to[i] || '') : (to[i] === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0]);
       }
       flip.textContent = s.replace(/\s+$/, '');
-      if (t < 1) requestAnimationFrame(run); else flip.textContent = to;
+      if (t < 1) requestAnimationFrame(run); else { flip.textContent = to; if (mode !== 'free') placeChartBits(); }
     };
     requestAnimationFrame(run);
   }
@@ -333,7 +333,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
     hero.classList.add('sorted');
     btn.querySelector('span').textContent = 'Mess it up again';
     tip.textContent = 'Same numbers. One page.';
-    scramble('We help with that one.');
+    scramble('Do all five smarter, yourself.');
     if (reduce) { const g = chart(); cells.forEach(c => { const t = target(c, g); Object.assign(c, t, { a: 0 }); c.el.classList.add('bar'); c.el.classList.toggle('top', c.slot.top); draw(c); }); mode = 'chart'; }
   }
   function messIt() {
