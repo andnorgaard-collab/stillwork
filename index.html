@@ -64,30 +64,57 @@ nav { display: flex; gap: 2px; font-size: 13.5px; background: color-mix(in srgb,
 nav a { text-decoration: none; color: var(--ink); padding: 4px 7px; border-radius: 4px; }
 nav a:hover { background: var(--line); }
 
-/* ---------- 1. The scroll story: spreadsheet chaos becomes one page ---------- */
-.story { height: 480vh; position: relative; }
-.stage { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
-.stage .txt { position: absolute; left: 0; right: 0; top: 78px; padding: 0 18px; max-width: 720px; margin: 0 auto; }
-.stage h1 { font-weight: 900; font-size: 38px; line-height: 1.02; letter-spacing: -.035em; }
-.stage h1 .b { display: block; color: var(--soft); transition: color .4s; }
-.stage.found h1 .b { color: var(--ink); }
-.stage h1 mark { color: inherit; background: linear-gradient(transparent 60%, var(--mark) 60%, var(--mark) 92%, transparent 92%) no-repeat; background-size: var(--hl, 0%) 100%; }
-.steps-mini { display: flex; gap: 6px; margin-top: 16px; font-size: 13px; font-weight: 500; }
-.steps-mini span { padding: 3px 9px; border-radius: 99px; border: 1px solid var(--line); color: var(--soft); background: var(--page); transition: all .3s; }
-.steps-mini span.on { background: var(--ink); border-color: var(--ink); color: var(--page); }
-.cell { position: absolute; left: 0; top: 0; width: 44px; height: 24px; display: grid; place-items: center; font: 500 11px/1 "Public Sans", sans-serif; font-variant-numeric: tabular-nums; color: var(--ink); background: var(--page); border: 1px solid var(--line); will-change: transform; }
-.cell.err { color: #d9472b; }
-.scrollhint { position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 13px; color: var(--soft); display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.scrollhint i { width: 2px; height: 22px; background: var(--soft); animation: hint 1.6s ease-in-out infinite; transform-origin: top; }
-@keyframes hint { 0% { transform: scaleY(0); } 50% { transform: scaleY(1); } 100% { transform: scaleY(0); transform-origin: bottom; } }
-.axis { position: absolute; height: 2px; background: var(--ink); opacity: 0; }
-.finding { position: absolute; left: 18px; right: 18px; font-size: 15px; color: var(--soft); opacity: 0; max-width: 30em; }
-.finding b { color: var(--ink); }
-.why { position: absolute; right: 18px; width: 62%; max-width: 280px; background: var(--note); color: var(--ink); padding: 10px 12px; font-size: 14px; line-height: 1.4; box-shadow: 0 8px 18px -10px rgba(20,26,36,.5); opacity: 0; }
-.why b { display: block; font-size: 12px; color: var(--soft); font-weight: 700; }
+/* ---------- 1. The pile: messy numbers you can throw, sorted with one press ---------- */
+.hero { position: relative; height: 100vh; height: 100svh; min-height: 700px; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+.hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 28px; opacity: .55; -webkit-mask-image: linear-gradient(transparent 0, #000 45%, #000 80%, transparent); mask-image: linear-gradient(transparent 0, #000 45%, #000 80%, transparent); transition: opacity .8s; }
+.hero.sorted::before { opacity: 0; }
+.hero .txt { position: relative; z-index: 2; padding: 78px 18px 0; max-width: 760px; margin: 0 auto; pointer-events: none; }
+.hero h1 { font-weight: 900; font-size: clamp(38px, 6.4vw, 64px); line-height: 1.02; letter-spacing: -.035em; }
+.hero h1 .b { display: block; color: var(--soft); }
+.hero.sorted h1 .b { color: var(--ink); }
+.hero h1 mark { color: inherit; background: linear-gradient(transparent 60%, var(--mark) 60%, var(--mark) 92%, transparent 92%) no-repeat; background-size: 0% 100%; transition: background-size .5s .5s cubic-bezier(.3,.8,.3,1); }
+.hero.sorted h1 mark { background-size: 100% 100%; }
+.pit { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.cell { position: absolute; left: 0; top: 0; height: 26px; display: grid; place-items: center; padding: 0 7px; font: 600 12px/1 "Public Sans", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 2px; box-shadow: 0 6px 12px -8px rgba(20,26,36,.45); pointer-events: auto; touch-action: none; cursor: grab; transform-origin: 50% 50%; will-change: transform; transition: background-color .35s, color .2s, border-color .35s, border-radius .35s; }
+.cell.err { color: #c6361b; }
+.cell.big { font-weight: 900; font-size: 15px; }
+.cell.held { cursor: grabbing; box-shadow: 0 14px 22px -10px rgba(20,26,36,.6); z-index: 2; }
+.cell.bar, .cell.bar.err { color: transparent; background: var(--data-pale); border-color: transparent; box-shadow: none; border-radius: 1px; cursor: default; }
+.cell.bar.top { background: var(--data); }
+.axis { position: absolute; z-index: 3; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.3,.8,.3,1); }
+.hero.sorted .axis { transform: scaleX(1); transition-delay: .3s; }
+.yrs { position: absolute; z-index: 3; display: flex; justify-content: space-between; font-size: 11px; color: var(--soft); opacity: 0; transition: opacity .4s; }
+.hero.sorted .yrs { opacity: 1; transition-delay: .7s; }
+.why, .move { position: absolute; z-index: 4; font-size: 14.5px; line-height: 1.4; visibility: hidden; opacity: 0; transform: scale(.6) rotate(-6deg); transition: opacity .25s, transform .55s cubic-bezier(.3,1.6,.5,1), visibility 0s .55s; }
+.why { width: 62%; max-width: 280px; background: var(--note); color: var(--ink); padding: 10px 12px; box-shadow: 0 8px 18px -10px rgba(20,26,36,.5); transform-origin: 80% 100%; }
+.why b, .move b { display: block; font-size: 12px; font-weight: 800; }
+.why b { color: var(--note-ink); }
 .why::after { content: ""; position: absolute; right: 34px; bottom: -9px; border: 9px solid transparent; border-bottom: 0; border-top-color: var(--note); }
-.move { position: absolute; left: 18px; width: 70%; max-width: 300px; background: var(--night); color: #fff; border-radius: 6px; padding: 12px 14px; font-size: 15px; line-height: 1.4; opacity: 0; box-shadow: 0 14px 26px -14px rgba(20,26,36,.7); }
-.move b { display: block; font-size: 12px; color: var(--mark); font-weight: 800; margin-bottom: 2px; }
+.move { width: 70%; max-width: 300px; background: var(--night); color: #fff; border-radius: 6px; padding: 12px 14px; box-shadow: 0 14px 26px -14px rgba(20,26,36,.7); transform-origin: 10% 100%; }
+.move b { color: var(--mark); margin-bottom: 2px; }
+.hero.sorted .why, .hero.sorted .move { visibility: visible; opacity: 1; transition: opacity .25s, transform .55s cubic-bezier(.3,1.6,.5,1); }
+.hero.sorted .why { transform: rotate(1.5deg); transition-delay: .9s; }
+.hero.sorted .move { transform: rotate(-1.2deg); transition-delay: 1.25s; }
+.ctrl { position: absolute; z-index: 5; left: 0; right: 0; bottom: 22px; }
+.ctrl .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.sortbtn { font: 900 17px/1 "Public Sans", sans-serif; letter-spacing: -.01em; color: #141a24; background: var(--mark); border: 2px solid #141a24; border-radius: 6px; padding: 15px 20px; cursor: pointer; box-shadow: 4px 4px 0 #141a24; transition: transform .12s, box-shadow .12s; display: inline-flex; gap: 10px; align-items: center; }
+.sortbtn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #141a24; }
+.sortbtn:focus-visible { outline: 3px solid var(--data); outline-offset: 3px; }
+.sortbtn.nudge { animation: nudge 1.4s ease-in-out 2; }
+@keyframes nudge { 0%, 60%, 100% { transform: none; } 70% { transform: rotate(-4deg) scale(1.05); } 80% { transform: rotate(3deg) scale(1.05); } 90% { transform: rotate(-2deg); } }
+.ctrl .tip { font-size: 14px; color: var(--soft); }
+@media (prefers-color-scheme: dark) {
+  .hero h1 mark { background-image: linear-gradient(transparent 86%, var(--mark) 86%, var(--mark) 96%, transparent 96%); }
+  .cell.err { color: #ff8a6b; }
+  .hero::before { opacity: .7; }
+  .sortbtn { border-color: var(--mark); box-shadow: 4px 4px 0 #000; }
+}
+@media (prefers-reduced-motion: reduce) { .hero *, .hero::before { transition: none !important; animation: none !important; } }
+@media (min-width: 900px) {
+  .why, .move { font-size: 15.5px; }
+  .cell { height: 34px; padding: 0 11px; font-size: 15px; }
+  .cell.big { font-size: 20px; }
+}
 /* The ladder: see, understand, decide */
 .ladder { list-style: none; margin-top: 20px; display: grid; gap: 10px; }
 .ladder li { border-radius: 6px; padding: 14px 14px 14px; position: relative; opacity: 0; transform: translateX(-24px); transition: opacity .6s, transform .6s cubic-bezier(.2,.8,.2,1.2); }
@@ -103,9 +130,6 @@ nav a:hover { background: var(--line); }
 .ladder li:nth-child(3) p { color: var(--night-soft); }
 .lever { margin-top: 18px; font-weight: 900; font-size: 22px; line-height: 1.15; letter-spacing: -.02em; }
 .lever span { color: var(--data); }
-@media (prefers-color-scheme: dark) {
-  .stage h1 mark { background-image: linear-gradient(transparent 86%, var(--mark) 86%, var(--mark) 96%, transparent 96%); }
-}
 @media (prefers-reduced-motion: reduce) { .ladder li { opacity: 1; transform: none; transition: none; } }
 
 /* ---------- Sheets ---------- */
@@ -165,7 +189,6 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
 @media (prefers-reduced-motion: reduce) {
   .rv { opacity: 1; transform: none; transition: none; }
   .bars i { transform: none; transition: none; }
-  .scrollhint i { animation: none; }
 }
 .process li { z-index: 1; }
 
@@ -191,18 +214,19 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
   <nav aria-label="Main"><a href="/about/">About</a><a href="/work/">Work</a><a href="/consulting/">Consulting</a><a href="/contact/">Contact</a></nav>
 </div></header>
 
-<section class="story" id="story">
-  <div class="stage" id="stage">
-    <div class="txt">
-      <h1>Your leadership already has the numbers. <span class="b"><mark id="hl">It just can't see them.</mark></span></h1>
-      <div class="steps-mini" id="sm"><span class="on">Raw</span><span>See</span><span>Understand</span><span>Decide</span></div>
-    </div>
-    <div class="axis" id="axis"></div>
-    <div class="why" id="why"><b>Why?</b>The jump starts the quarter the subscription was launched.</div>
-    <div class="move" id="move"><b>Next move</b>Move one salesperson from new deals to renewals. Measured on this page next quarter.</div>
-    <p class="finding" id="finding"><b>Repeat customers bring in a third more than in 2020.</b> Stillwork helps leadership teams see their own numbers, understand them, and decide what to do next.</p>
-    <div class="scrollhint" id="hint">Scroll<i></i></div>
+<section class="hero" id="hero" aria-labelledby="hero-h">
+  <div class="txt">
+    <h1 id="hero-h">Your leadership already has the numbers. <span class="b" id="flip" aria-live="polite"><mark>It just can't see them.</mark></span></h1>
   </div>
+  <div class="pit" id="pit" aria-hidden="true"></div>
+  <div class="axis" id="axis" aria-hidden="true"></div>
+  <div class="yrs" id="yrs" aria-hidden="true"></div>
+  <div class="move" id="move"><b>Next move</b>Move one salesperson from new deals to renewals. Measured on this page next quarter.</div>
+  <div class="why" id="why"><b>Why?</b>Repeat customers bring in a third more since the subscription launched.</div>
+  <div class="ctrl"><div class="wrap">
+    <button class="sortbtn" id="sortbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 16V9M7 16V5M12 16V8M17 16V2" stroke="currentColor" stroke-width="3"/></svg><span>Make it one page</span></button>
+    <span class="tip" id="tip">or grab a number and throw it</span>
+  </div></div>
 </section>
 
 <main class="wrap">
@@ -227,69 +251,244 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const stage = document.getElementById('stage');
-  const story = document.getElementById('story');
-  // Cells: messy spreadsheet values. 35 of them become 9 bars.
-  const vals = ['1.204','87','2019','#REF!','412','—','3.9%','118','Q3','76','2.016','n/a','305','44','1.1k','91','2022','6.8','#DIV/0!','133','58','Total','701','12','2020','9','16%','Sum','240','33','—','4.2','198','77','2026'];
-  const heights = [4,4,3,4,4,4,4,4,4]; // 35 cells
-  const youth = [1,1,0,1,1,2,2,3,3];   // top cells: repeat customers
-  const cells = vals.map(v => {
-    const d = document.createElement('div');
-    d.className = 'cell' + (v.startsWith('#') ? ' err' : '');
-    d.textContent = v; stage.appendChild(d); return d;
+  const hero = document.getElementById('hero'), pit = document.getElementById('pit');
+  const btn = document.getElementById('sortbtn'), tip = document.getElementById('tip');
+  const flip = document.querySelector('#flip mark');
+  const axis = document.getElementById('axis'), yrs = document.getElementById('yrs');
+  const why = document.getElementById('why'), move = document.getElementById('move');
+  // 35 messy spreadsheet cells. Sorted, they become nine years of revenue.
+  const vals = ['1.204','FINAL_v7.xlsx','87','#REF!','Q3??','412','=SUM(B2:B9)','3.9%','Total','n/a','2.016','#DIV/0!','kr.','118','see tab 4','1.1k','76','DRAFT','305','44','6.8','16%','?','701','Budget (old)','12','133','240','#N/A','4.2','Sum','198','91','58','2026'];
+  const heights = [4,4,3,4,4,4,4,4,4];
+  const top = [1,1,0,1,1,2,2,3,3];
+  const slots = [];
+  heights.forEach((h, b) => { for (let k = 0; k < h; k++) slots.push({ b, k, top: k >= h - top[b] }); });
+  let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const cells = vals.map((v, i) => {
+    const el = document.createElement('div');
+    el.className = 'cell' + (v.startsWith('#') ? ' err' : '') + (v.length <= 2 && i % 3 === 0 ? ' big' : '');
+    el.textContent = v; pit.appendChild(el);
+    return { el, i, w: 0, h: 26, x: 0, y: 0, vx: 0, vy: 0, a: (rnd() - .5) * 40, va: 0, rest: (rnd() - .5) * 26, slot: slots[i] };
   });
-  let rnd = 7; const r = () => (rnd = (rnd * 16807) % 2147483647) / 2147483647;
-  const scatter = cells.map(() => ({ x: r(), y: r(), a: (r() - .5) * 50 }));
-  const ease = t => t < .5 ? 2*t*t : 1 - Math.pow(-2*t + 2, 2) / 2;
-  const seg = (p, a, b) => Math.min(1, Math.max(0, (p - a) / (b - a)));
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const axis = document.getElementById('axis'), finding = document.getElementById('finding');
-  const hl = document.getElementById('hl'), sm = document.querySelectorAll('#sm span'), hint = document.getElementById('hint');
+  let W = 0, H = 0, floor = 0, mode = 'free', held = null, touched = false, sortT = 0;
+  const G = 2400;
 
-  function layout(p) {
-    const W = stage.clientWidth, H = stage.clientHeight;
-    const cw = 44, ch = 24;
-    // grid target
-    const cols = 5, gx = (W - cols * (cw + 4)) / 2, gy = H * .42;
-    // chart target
-    const bw = Math.min(30, (W - 36 - 8 * 6) / 9), base = H * .80, chartX = (W - (9 * bw + 8 * 6)) / 2;
-    const bh = Math.min(26, H * .045);
-    let i = 0; const chart = [];
-    heights.forEach((h, bi) => { for (let k = 0; k < h; k++) chart.push({ x: chartX + bi * (bw + 6), y: base - (k + 1) * (bh + 2), w: bw, h: bh, top: k >= h - youth[bi] }); });
-    const t1 = ease(seg(p, .04, .26)), t2 = ease(seg(p, .30, .52)), t3 = seg(p, .54, .62), t4 = ease(seg(p, .66, .76)), t5 = ease(seg(p, .80, .90));
-    cells.forEach((c, i) => {
-      const s = scatter[i];
-      const sx = 10 + s.x * (W - cw - 20), sy = H * .36 + s.y * (H * .56 - ch);
-      const gxI = gx + (i % cols) * (cw + 4), gyI = gy + Math.floor(i / cols) * (ch + 4);
-      const t = chart[i];
-      const x = lerp(lerp(sx, gxI, t1), t.x, t2), y = lerp(lerp(sy, gyI, t1), t.y, t2);
-      const rot = lerp(s.a, 0, t1);
-      const sxs = lerp(1, t.w / cw, t2), sys = lerp(1, t.h / ch, t2);
-      c.style.transform = `translate(${x}px,${y}px) rotate(${rot}deg) scale(${sxs},${sys})`;
-      c.style.transformOrigin = '0 0';
-      c.style.color = t2 > .3 ? 'transparent' : '';
-      c.style.background = t2 > .5 ? (t.top ? 'var(--data)' : 'var(--data-pale)') : '';
-      c.style.borderColor = t2 > .5 ? 'transparent' : '';
+  function measure() {
+    W = hero.clientWidth; H = hero.clientHeight;
+    floor = hero.querySelector('.ctrl').offsetTop - 18;
+    cells.forEach(c => { if (!c.el.classList.contains('bar')) { c.el.style.width = ''; c.w = c.el.offsetWidth; c.nw = c.w; c.h = c.nh = c.el.offsetHeight; } });
+  }
+  function chart() {
+    const cw = Math.min(W - 36, 620), gap = cw < 400 ? 7 : 12, bw = (cw - 8 * gap) / 9;
+    const bh = Math.min(30, Math.max(22, (floor - 400) / 6)), base = floor - 22, x0 = (W - cw) / 2;
+    return { cw, gap, bw, bh, base, x0, topY: base - 4 * (bh + 3) };
+  }
+  function target(c, g) {
+    return { x: g.x0 + c.slot.b * (g.bw + g.gap), y: g.base - (c.slot.k + 1) * (g.bh + 3), w: g.bw, h: g.bh };
+  }
+  function placeChartBits() {
+    const g = chart();
+    axis.style.cssText = `left:${g.x0 - 4}px;width:${g.cw + 8}px;top:${g.base}px`;
+    yrs.style.cssText = `left:${g.x0}px;width:${g.cw}px;top:${g.base + 6}px`;
+    yrs.innerHTML = Array.from({ length: 9 }, (_, i) => `<span style="width:${g.bw}px;text-align:center">'${18 + i}</span>`).join('');
+    const textBottom = hero.querySelector('.txt').getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
+    const wide = W >= 900;
+    if (wide) {
+      why.style.left = (g.x0 + g.cw - 280) + 'px'; why.style.right = 'auto';
+      why.style.top = (g.topY - why.offsetHeight - 18) + 'px';
+      move.style.left = g.x0 + 'px';
+      move.style.top = Math.max(textBottom + 14, g.topY - why.offsetHeight - move.offsetHeight - 30) + 'px';
+    } else {
+      why.style.right = (W - g.x0 - g.cw) + 'px'; why.style.left = 'auto';
+      why.style.top = (g.topY - why.offsetHeight - 16) + 'px';
+      move.style.left = g.x0 + 'px';
+      move.style.top = Math.max(textBottom + 12, g.topY - why.offsetHeight - move.offsetHeight - 28) + 'px';
+    }
+  }
+
+  // Scramble the headline into its new words
+  const glyphs = '#%0123456789?!$=/';
+  let scr = 0;
+  function scramble(to) {
+    if (reduce) { flip.textContent = to; return; }
+    const from = flip.textContent, n = Math.max(from.length, to.length), t0 = performance.now(), id = ++scr;
+    const run = now => {
+      if (id !== scr) return;
+      const t = (now - t0) / 650;
+      let s = '';
+      for (let i = 0; i < n; i++) {
+        const done = t * n * 1.3 > i + n * .3;
+        s += done ? (to[i] || '') : (to[i] === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0]);
+      }
+      flip.textContent = s.replace(/\s+$/, '');
+      if (t < 1) requestAnimationFrame(run); else flip.textContent = to;
+    };
+    requestAnimationFrame(run);
+  }
+
+  function sortIt() {
+    touched = true; mode = 'sorting'; sortT = performance.now();
+    held = null;
+    cells.forEach(c => c.el.classList.remove('held'));
+    placeChartBits();
+    hero.classList.add('sorted');
+    btn.querySelector('span').textContent = 'Mess it up again';
+    tip.textContent = 'Same numbers. One page.';
+    scramble('Now it can see them.');
+    if (reduce) { const g = chart(); cells.forEach(c => { const t = target(c, g); Object.assign(c, t, { a: 0 }); c.el.classList.add('bar'); c.el.classList.toggle('top', c.slot.top); draw(c); }); mode = 'chart'; }
+  }
+  function messIt() {
+    mode = 'free';
+    hero.classList.remove('sorted');
+    btn.querySelector('span').textContent = 'Make it one page';
+    tip.textContent = 'or grab a number and throw it';
+    scramble("It just can't see them.");
+    cells.forEach(c => {
+      c.el.classList.remove('bar', 'top'); c.el.style.width = ''; c.el.style.height = '';
+      c.w = c.nw; c.h = c.nh;
+      c.vx = (rnd() - .5) * 1400; c.vy = -900 - rnd() * 1300; c.va = (rnd() - .5) * 1400;
     });
-    axis.style.cssText = `left:${chartX - 4}px;width:${9 * bw + 8 * 6 + 8}px;top:${base + 1}px;opacity:${t2}`;
-    finding.style.top = (base + 14) + 'px';
-    finding.style.opacity = t3;
-    hl.style.setProperty('--hl', (t3 * 100) + '%');
-    stage.classList.toggle('found', t3 > .5);
-    const chartTop = base - 4 * (bh + 2);
-    const why = document.getElementById('why'), move = document.getElementById('move');
-    why.style.top = (chartTop - 84) + 'px'; why.style.opacity = t4; why.style.transform = `translateY(${(1 - t4) * 14}px) rotate(${1.5 - t4 * .5}deg)`;
-    move.style.top = (chartTop - 84 - 110) + 'px'; move.style.opacity = t5; move.style.transform = `translateX(${(1 - t5) * -30}px) rotate(-1deg)`;
-    const step = p < .28 ? 0 : p < .64 ? 1 : p < .78 ? 2 : 3;
-    sm.forEach((s, k) => s.classList.toggle('on', k === step));
-    hint.style.opacity = 1 - seg(p, 0, .08);
+    if (reduce) pilePlain();
+    kick();
   }
-  function progress() {
-    const rect = story.getBoundingClientRect();
-    return Math.min(1, Math.max(0, -rect.top / (rect.height - innerHeight)));
+  btn.addEventListener('click', () => (mode === 'free' ? sortIt() : messIt()));
+
+  function draw(c) {
+    c.el.style.transform = `translate3d(${c.x}px,${c.y}px,0) rotate(${c.a}deg)`;
+    if (mode !== 'free') { c.el.style.width = c.w + 'px'; c.el.style.height = c.h + 'px'; }
   }
-  if (reduce) { story.style.height = '100vh'; layout(1); }
-  else { const tick = () => layout(progress()); addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick(); }
+  function pilePlain() {
+    let x = 18, y = floor - cells[0].h;
+    cells.forEach(c => { if (x + c.w > W - 18) { x = 18; y -= cells[0].h + 4; } c.x = x; c.y = y; c.a = c.rest; x += c.w + 6; draw(c); });
+  }
+
+  // Physics: gravity, walls, a floor, boxes that knock into each other
+  function step(dt) {
+    for (const c of cells) {
+      if (c === held) continue;
+      c.vy += G * dt;
+      c.vx *= .995; c.va *= .985;
+      c.x += c.vx * dt; c.y += c.vy * dt; c.a += c.va * dt;
+      if (c.y + c.h > floor) {
+        c.y = floor - c.h;
+        if (c.vy > 0) { c.va += c.vx * .08; c.vy *= c.vy > 260 ? -.32 : 0; c.vx *= .82; }
+        c.a += (c.rest - c.a) * .12;
+      }
+      if (c.x < 0) { c.x = 0; c.vx = Math.abs(c.vx) * .5; }
+      if (c.x + c.w > W) { c.x = W - c.w; c.vx = -Math.abs(c.vx) * .5; }
+      if (c.y < -500) { c.y = -500; c.vy = 0; }
+    }
+    for (let it = 0; it < 3; it++) {
+      for (let i = 0; i < cells.length; i++) {
+        const a = cells[i];
+        for (let j = i + 1; j < cells.length; j++) {
+          const b = cells[j];
+          const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
+          if (ox <= 0) continue;
+          const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
+          if (oy <= 0) continue;
+          const wa = a === held ? 0 : 1, wb = b === held ? 0 : 1, s = wa + wb;
+          if (!s) continue;
+          if (oy < ox) {
+            const up = a.y < b.y ? a : b, dn = up === a ? b : a, wu = up === held ? 0 : 1, wd = dn === held ? 0 : 1;
+            const lowRest = dn.y + dn.h >= floor - .5;
+            const fu = lowRest ? (wu ? 1 : 0) : wu / (wu + wd || 1), fd = 1 - fu;
+            up.y -= oy * fu; dn.y += oy * fd;
+            const rel = up.vy - dn.vy;
+            if (rel > 0) { if (wu) up.vy = dn.vy - rel * .15; if (wd && !lowRest) dn.vy += rel * .4; }
+            if (wu) { up.vx += (dn.vx - up.vx) * .2; up.a += (up.rest - up.a) * .08; }
+          } else {
+            const l = a.x < b.x ? a : b, r = l === a ? b : a, wl = l === held ? 0 : 1, wr = r === held ? 0 : 1, f = wl / (wl + wr);
+            l.x -= ox * f; r.x += ox * (1 - f);
+            const rel = l.vx - r.vx;
+            if (rel > 0) { const v = (l.vx + r.vx) / 2; if (wl) { l.vx = v - rel * .2; l.va -= rel * .3; } if (wr) { r.vx = v + rel * .2; r.va += rel * .3; } }
+          }
+        }
+      }
+    }
+  }
+  function springs(now) {
+    const g = chart(); let settled = true;
+    for (const c of cells) {
+      const delay = c.i * 22, t = target(c, g);
+      if (now - sortT < delay) { settled = false; continue; }
+      if (!c.el.classList.contains('bar') && now - sortT > delay + 120) { c.el.classList.add('bar'); c.el.classList.toggle('top', c.slot.top); }
+      const k = 170, d = 15, dt = 1 / 60;
+      c.vx += ((t.x - c.x) * k - c.vx * d) * dt; c.vy += ((t.y - c.y) * k - c.vy * d) * dt;
+      c.x += c.vx * dt; c.y += c.vy * dt;
+      c.w += (t.w - c.w) * .2; c.h += (t.h - c.h) * .2; c.a += (0 - c.a) * .2;
+      if (Math.abs(t.x - c.x) + Math.abs(t.y - c.y) + Math.abs(c.vx) + Math.abs(c.vy) > 1) settled = false;
+      else { c.x = t.x; c.y = t.y; c.w = t.w; c.h = t.h; c.a = 0; c.vx = c.vy = 0; }
+    }
+    if (settled) mode = 'chart';
+  }
+
+  let raf = 0, last = 0, visible = true;
+  function frame(now) {
+    raf = 0;
+    if (mode === 'free') { const steps = 2; for (let s = 0; s < steps; s++) step(1 / 120); }
+    else if (mode === 'sorting') springs(now);
+    cells.forEach(draw);
+    if (visible && mode !== 'chart') raf = requestAnimationFrame(frame);
+  }
+  function kick() { if (!raf && !reduce) raf = requestAnimationFrame(frame); }
+
+  // Grab, drag and throw
+  let px = 0, py = 0, pt = 0, gvx = 0, gvy = 0, offx = 0, offy = 0;
+  pit.addEventListener('pointerdown', e => {
+    const el = e.target.closest('.cell'); if (!el || mode !== 'free') return;
+    held = cells.find(c => c.el === el); touched = true;
+    const r = hero.getBoundingClientRect();
+    offx = e.clientX - r.left - held.x; offy = e.clientY - r.top - held.y;
+    px = e.clientX; py = e.clientY; pt = e.timeStamp; gvx = gvy = 0;
+    el.classList.add('held'); el.setPointerCapture(e.pointerId); held.va = 0; kick();
+  });
+  pit.addEventListener('pointermove', e => {
+    if (!held) return;
+    const r = hero.getBoundingClientRect(), dt = Math.max(1, e.timeStamp - pt) / 1000;
+    gvx = gvx * .3 + (e.clientX - px) / dt * .7; gvy = gvy * .3 + (e.clientY - py) / dt * .7;
+    px = e.clientX; py = e.clientY; pt = e.timeStamp;
+    held.x = e.clientX - r.left - offx; held.y = Math.min(floor - held.h, e.clientY - r.top - offy);
+    held.a += (gvx / 60 - held.a) * .2; held.vx = held.vy = 0;
+  });
+  const drop = () => {
+    if (!held) return;
+    const cap = 3200;
+    held.vx = Math.max(-cap, Math.min(cap, gvx)); held.vy = Math.max(-cap, Math.min(cap, gvy)); held.va = gvx * .4;
+    held.el.classList.remove('held'); held = null;
+  };
+  pit.addEventListener('pointerup', drop); pit.addEventListener('pointercancel', drop);
+
+  // Tap the empty sheet and the pile jumps
+  let down = null;
+  hero.addEventListener('pointerdown', e => { if (e.target.closest('.cell, button, a, .why, .move')) return; down = { x: e.clientX, y: e.clientY, t: e.timeStamp }; });
+  hero.addEventListener('pointerup', e => {
+    if (!down || mode !== 'free' || reduce) return;
+    const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), quick = e.timeStamp - down.t < 300; down = null;
+    if (moved > 10 || !quick) return;
+    touched = true;
+    const r = hero.getBoundingClientRect(), tx = e.clientX - r.left, ty = e.clientY - r.top;
+    cells.forEach(c => {
+      const dx = c.x + c.w / 2 - tx, dy = c.y + c.h / 2 - ty, d = Math.hypot(dx, dy) || 1, f = Math.max(0, 1 - d / 520);
+      c.vx += dx / d * 1500 * f; c.vy += -700 * f + dy / d * 900 * f; c.va += (rnd() - .5) * 1600 * f;
+    });
+    kick();
+  });
+
+  // Start: the numbers rain down
+  measure();
+  if (reduce) { pilePlain(); sortIt(); }
+  else {
+    cells.forEach((c, i) => { c.x = 10 + rnd() * (W - c.w - 20); c.y = -60 - i * 38 - rnd() * 80; c.vy = 200; c.va = (rnd() - .5) * 300; });
+    kick();
+    setTimeout(() => { if (!touched && mode === 'free') btn.classList.add('nudge'); }, 4200);
+  }
+  btn.addEventListener('animationend', () => btn.classList.remove('nudge'));
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(hero);
+  let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
+    measure();
+    if (mode !== 'free') { placeChartBits(); const g = chart(); cells.forEach(c => { Object.assign(c, target(c, g), { a: 0 }); draw(c); }); }
+    else { cells.forEach(c => { c.x = Math.min(c.x, W - c.w); }); kick(); }
+  }, 120); });
 
   // Reveal
   const io = new IntersectionObserver(es => es.forEach(e => {
