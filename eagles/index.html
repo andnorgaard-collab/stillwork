@@ -336,14 +336,17 @@
   const pretty = (s, opts = { weekday: 'short', day: 'numeric', month: 'short' }) => parse(s).toLocaleDateString('en-GB', opts);
 
   // One-off changes to a single Tuesday: earlier start, an outing afterwards. Add an entry, remove it when it's past (it hides itself anyway).
-  const SPECIAL = {
-    '2026-12-15': {
-      time: '19:30',
-      kicker: 'Heads up · Christmas run',
-      title: 'Tip-off <s>20:00</s> 19:30',
-      text: 'We start half an hour early on Tuesday 15 Dec. After the run we head out for a Christmas beer at a bar. Bring your thirst and a jacket. 🎄'
+  const SPECIAL = {};
+  // Breaks: Tuesdays with no run. Check-in skips them, they never count as missed, and a banner shows until the first run after it.
+  const BREAKS = [
+    {
+      from: '2026-12-22', to: '2026-12-29',
+      kicker: 'Heads up · Christmas break',
+      title: 'Next run <s>22 Dec</s> 5 Jan',
+      text: 'We take a break over Christmas and New Year, so there are no runs on 22 and 29 December. We are back on Tuesday 5 January at 20:00. Check in for that one below. Merry Christmas! 🎄'
     }
-  };
+  ];
+  const isOff = (date) => BREAKS.some(b => date >= b.from && date <= b.to);
   const timeFor = (date) => (SPECIAL[date] && SPECIAL[date].time) || '20:00';
 
   // Tuesday 20:00 is game time; the current game stays "next" until 22:00 that evening.
@@ -353,12 +356,13 @@
     let add = (2 - day + 7) % 7;
     if (add === 0 && now.getHours() >= 22) add = 7;
     d.setDate(d.getDate() + add);
+    while (isOff(ymd(d))) d.setDate(d.getDate() + 7);
     return ymd(d);
   }
   function tuesdaysBetween(fromYmd, toYmd) { // inclusive list of Tuesdays from..to
     const out = []; const d = parse(fromYmd); const end = parse(toYmd);
     d.setDate(d.getDate() + ((2 - d.getDay() + 7) % 7));
-    while (d <= end) { out.push(ymd(d)); d.setDate(d.getDate() + 7); }
+    while (d <= end) { if (!isOff(ymd(d))) out.push(ymd(d)); d.setDate(d.getDate() + 7); }
     return out;
   }
 
@@ -366,8 +370,9 @@
   try { meId = localStorage.getItem(ME_KEY); } catch (e) {}
   const GAME = nextGame();
   { // the heads-up shows straight away, even if the database is slow or down
-    const sp = SPECIAL[GAME];
-    if (sp) document.getElementById('special').innerHTML = `<section class="heads-up" aria-labelledby="sp-h"><span class="beer" aria-hidden="true">🍻</span><div class="kicker">${esc(sp.kicker)}</div><h2 id="sp-h">${sp.title}</h2><p>${esc(sp.text)}</p></section>`;
+    const br = BREAKS.find(b => nextGame(parse(b.from)) === GAME); // from the last run before the break until the first one after
+    const sp = br || SPECIAL[GAME];
+    if (sp) document.getElementById('special').innerHTML = `<section class="heads-up" aria-labelledby="sp-h"><span class="beer" aria-hidden="true">${br ? '🎄' : '🍻'}</span><div class="kicker">${esc(sp.kicker)}</div><h2 id="sp-h">${sp.title}</h2><p>${esc(sp.text)}</p></section>`;
   }
 
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('show'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('show'), 1800); }
