@@ -1,7 +1,7 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-12-18T09:52',
+  updated: '2026-12-19T09:52',
   updatedNote: 'Nyt 17/12: Casper Kowalczyk har sendt brevet til Nordpil (att. Bashar) efter Anders\' rettelse om bygherreleverancerne. Nordpil er bedt om at forklare valget af VIP Byg og grundlaget for økonomivurderingen og om at give et oplæg til, om og hvordan renoveringen kan gennemføres, inden jul. I forbeholder jer at kræve honoraret på 179.750 kr. tilbage. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
   frame: 1700000,
 
