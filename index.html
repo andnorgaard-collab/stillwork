@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Stillwork: your numbers on one page</title>
-<meta name="description" content="Stillwork helps leadership teams use their own data and AI to make sharper decisions and a clearer strategy, and to keep doing it themselves.">
+<meta name="description" content="Stillwork helps leadership teams bring data and AI into how they run and grow the business: an overview to decide from, and tools they can use themselves.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <meta name="theme-color" content="#e8ebee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0f1318" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Stillwork">
-<meta property="og:description" content="Sharper decisions start with the data you already have. Stillwork helps leadership teams put it on one page, dig into it with AI, and keep doing it themselves.">
+<meta property="og:description" content="Bring data and AI into how you run and grow the business. Start with the numbers you already have, then decide what to invest in.">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stillwork">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -216,7 +216,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
 
 <section class="hero" id="hero" aria-labelledby="hero-h">
   <div class="txt">
-    <h1 id="hero-h">Sharper decisions start with the data you already have. <span class="b" id="flip" aria-live="polite"><mark>It's just spread all over.</mark></span></h1>
+    <h1 id="hero-h">Bring data and AI into how you run and grow the business. <span class="b" id="flip" aria-live="polite"><mark>Start with the numbers you already have.</mark></span></h1>
   </div>
   <div class="pit" id="pit" aria-hidden="true"></div>
   <div class="axis" id="axis" aria-hidden="true"></div>
@@ -231,15 +231,15 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
 
 <main class="wrap">
   <section class="words" id="words" aria-label="What Stillwork does">
-    <p class="w"><b>See</b> where the business stands, on one page.</p>
-    <p class="w"><b>Understand</b> why, with AI doing the digging.</p>
-    <p class="w"><b>Decide</b> where to go next, and keep doing it on your own.</p>
+    <p class="w"><b>See</b> the whole business on one page, as a basis for decisions.</p>
+    <p class="w"><b>Understand</b> where AI can take work off your hands, and where it can't.</p>
+    <p class="w"><b>Decide</b> on the next steps together, with tools you can keep using yourselves.</p>
   </section>
   <section class="go rv">
     <a class="cta" href="/consulting/">See how it works <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 6.5h15M1.5 11.5h15M6.5 1.5v15" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <a class="ghost" href="/contact/">Get in touch</a>
   </section>
-  <p class="behind rv">I'm Anders Nørgaard-Carlsen. I help leadership teams use data and AI to make sharper decisions and a clearer strategy, and to keep doing it themselves. Usually it starts with the numbers they already have. By day I build software for clinical trials, where every number has to survive an audit. <a href="/about/">About Anders</a> <a href="/work/">Other work</a></p>
+  <p class="behind rv">I'm Anders Nørgaard-Carlsen. I help leadership teams bring data and AI into how they run and grow the business, so they decide on a better footing and can keep doing it themselves. Usually it starts with the numbers they already have. By day I build software for clinical trials, where every number has to survive an audit. <a href="/about/">About Anders</a> <a href="/work/">Other work</a></p>
 </main>
 
 
@@ -333,7 +333,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
     hero.classList.add('sorted');
     btn.querySelector('span').textContent = 'Mess it up again';
     tip.textContent = 'Same numbers. One page.';
-    scramble('Now you can read it yourselves.');
+    scramble('Then decide what to invest in.');
     if (reduce) { const g = chart(); cells.forEach(c => { const t = target(c, g); Object.assign(c, t, { a: 0 }); c.el.classList.add('bar'); c.el.classList.toggle('top', c.slot.top); draw(c); }); mode = 'chart'; }
   }
   function messIt() {
@@ -341,7 +341,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
     hero.classList.remove('sorted');
     btn.querySelector('span').textContent = 'Make it one page';
     tip.textContent = 'or grab a number and throw it';
-    scramble("It's just spread all over.");
+    scramble('Start with the numbers you already have.');
     cells.forEach(c => {
       c.el.classList.remove('bar', 'top'); c.el.style.width = ''; c.el.style.height = '';
       c.w = c.nw; c.h = c.nh;
