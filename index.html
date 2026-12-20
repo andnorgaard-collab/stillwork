@@ -65,7 +65,7 @@ nav a { text-decoration: none; color: var(--ink); padding: 4px 7px; border-radiu
 nav a:hover { background: var(--line); }
 
 /* ---------- 1. The pile: messy numbers that clean, sort and turn into a finding as you scroll ---------- */
-.scrolly { position: relative; height: calc(100svh + 110vh); }
+.scrolly { position: relative; height: calc(100svh + 150vh); }
 .hero { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 700px; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 28px; opacity: .55; -webkit-mask-image: linear-gradient(transparent 0, #000 45%, #000 80%, transparent); mask-image: linear-gradient(transparent 0, #000 45%, #000 80%, transparent); transition: opacity .8s; }
 .hero.sorted::before { opacity: 0; }
@@ -437,7 +437,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
   function kick() { if (!raf && !reduce) raf = requestAnimationFrame(frame); }
 
   // Scroll moves through the four steps. The steps are buttons too.
-  const cuts = [.12, .42, .72], aim = [0, .27, .57, .9];
+  const cuts = [.16, .5, .83], aim = [0, .33, .66, 1];
   const range = () => scrolly.offsetHeight - innerHeight;
   function fromScroll() {
     if (reduce) return;
@@ -445,6 +445,24 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
     setStage(p < cuts[0] ? 0 : p < cuts[1] ? 1 : p < cuts[2] ? 2 : 3);
     if (p > 0) touched = true;
   }
+  // When the scroll comes to rest inside the intro, glide to the nearest step,
+  // so a flick never leaves the page halfway between two steps.
+  let fingers = 0, rest = 0, gliding = false;
+  addEventListener('touchstart', () => { fingers++; }, { passive: true });
+  addEventListener('touchend', e => { fingers = e.touches.length; settleSoon(); }, { passive: true });
+  addEventListener('touchcancel', e => { fingers = e.touches.length; }, { passive: true });
+  function settleSoon() { clearTimeout(rest); rest = setTimeout(settle, 160); }
+  function settle() {
+    if (reduce || fingers > 0 || gliding) return;
+    const R = range(), y = -scrolly.getBoundingClientRect().top, p = y / R;
+    if (p <= 0.01 || p >= 0.99) return;
+    const k = aim.reduce((best, a, i) => Math.abs(a - p) < Math.abs(aim[best] - p) ? i : best, 0);
+    const goal = scrolly.offsetTop + R * aim[k];
+    if (Math.abs(goal - scrollY) < 4) return;
+    gliding = true; scrollTo({ top: goal, behavior: 'smooth' });
+    setTimeout(() => { gliding = false; }, 700);
+  }
+  addEventListener('scroll', settleSoon, { passive: true });
   stepBtns.forEach((b, i) => b.addEventListener('click', () => {
     touched = true;
     if (reduce) { setStage(i); return; }
@@ -524,13 +542,13 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
     p.querySelectorAll('b').forEach(b => { b.innerHTML = b.textContent.split(' ').map(w => '<span>' + w + '</span>').join(' '); });
     [...p.childNodes].forEach(n => { if (n.nodeType === 3 && n.textContent.trim()) { const f = document.createElement('i'); f.style.fontStyle = 'normal'; f.innerHTML = n.textContent.replace(/(\S+)/g, '<span>$1</span>'); p.replaceChild(f, n); } });
   });
-  const ink = () => lines.forEach(p => {
-    const r = p.getBoundingClientRect(), spans = p.querySelectorAll('span');
-    const k = Math.min(1, Math.max(0, (innerHeight * .85 - r.top) / (innerHeight * .45)));
-    const n = reduce ? spans.length : Math.round(k * spans.length);
-    spans.forEach((s, i) => s.classList.toggle('lit', i < n));
-  });
-  addEventListener('scroll', ink, { passive: true }); ink();
+  // Each line inks in once it is well on screen, word by word, and stays inked.
+  const inkIo = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    e.target.querySelectorAll('span').forEach((s, i) => { s.style.transitionDelay = (reduce ? 0 : i * 45) + 'ms'; s.classList.add('lit'); });
+    inkIo.unobserve(e.target);
+  }), { rootMargin: '0px 0px -20% 0px', threshold: .6 });
+  lines.forEach(p => inkIo.observe(p));
   const y = document.querySelector('[data-year]'); if (y) y.textContent = new Date().getFullYear();
 })();
 </script>
