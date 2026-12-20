@@ -64,27 +64,31 @@ nav { display: flex; gap: 2px; font-size: 13.5px; background: color-mix(in srgb,
 nav a { text-decoration: none; color: var(--ink); padding: 4px 7px; border-radius: 4px; }
 nav a:hover { background: var(--line); }
 
-/* ---------- 1. The pile: messy numbers you can throw, sorted with one press ---------- */
-.hero { position: relative; height: 100vh; height: 100svh; min-height: 700px; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
+/* ---------- 1. The pile: messy numbers that clean, sort and turn into a finding as you scroll ---------- */
+.scrolly { position: relative; height: calc(100svh + 110vh); }
+.hero { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 700px; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; }
 .hero::before { content: ""; position: absolute; inset: 0; background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px); background-size: 64px 28px; opacity: .55; -webkit-mask-image: linear-gradient(transparent 0, #000 45%, #000 80%, transparent); mask-image: linear-gradient(transparent 0, #000 45%, #000 80%, transparent); transition: opacity .8s; }
 .hero.sorted::before { opacity: 0; }
 .hero .txt { position: relative; z-index: 2; padding: 78px 18px 0; max-width: 760px; margin: 0 auto; pointer-events: none; }
 .hero h1 { font-weight: 900; font-size: clamp(38px, 6.4vw, 64px); line-height: 1.02; letter-spacing: -.035em; }
 .hero h1 .b { display: block; color: var(--soft); }
-.hero.sorted h1 .b { color: var(--ink); }
+.hero.found h1 .b { color: var(--ink); }
 .hero h1 mark { color: inherit; background: linear-gradient(transparent 60%, var(--mark) 60%, var(--mark) 92%, transparent 92%) no-repeat; background-size: 0% 100%; transition: background-size .5s .5s cubic-bezier(.3,.8,.3,1); }
-.hero.sorted h1 mark { background-size: 100% 100%; }
+.hero.found h1 mark { background-size: 100% 100%; }
+.hero.sorted .cell { pointer-events: none; touch-action: auto; cursor: default; box-shadow: none; }
 .pit { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
 .cell { position: absolute; left: 0; top: 0; height: 26px; display: grid; place-items: center; padding: 0 7px; font: 600 12px/1 "Public Sans", sans-serif; font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--ink); background: var(--page); border: 1px solid var(--line); border-radius: 2px; box-shadow: 0 6px 12px -8px rgba(20,26,36,.45); pointer-events: auto; touch-action: none; cursor: grab; transform-origin: 50% 50%; will-change: transform; transition: background-color .35s, color .2s, border-color .35s, border-radius .35s; }
 .cell.err { color: #c6361b; }
 .cell.big { font-weight: 900; font-size: 15px; }
 .cell.held { cursor: grabbing; box-shadow: 0 14px 22px -10px rgba(20,26,36,.6); z-index: 2; }
+.cell.tbl, .cell.tbl.err { padding: 0; font-size: 11px; color: var(--ink); border-radius: 1px; }
+.cell.tbl.fixed { color: var(--data); background: var(--tint); border-color: var(--data); font-weight: 800; }
 .cell.bar, .cell.bar.err { color: transparent; background: var(--data-pale); border-color: transparent; box-shadow: none; border-radius: 1px; cursor: default; }
 .cell.bar.top { background: var(--data); }
 .axis { position: absolute; z-index: 3; height: 2px; background: var(--ink); transform: scaleX(0); transform-origin: left; transition: transform .5s cubic-bezier(.3,.8,.3,1); }
-.hero.sorted .axis { transform: scaleX(1); transition-delay: .3s; }
-.yrs { position: absolute; z-index: 3; display: flex; justify-content: space-between; font-size: 11px; color: var(--soft); opacity: 0; transition: opacity .4s; }
-.hero.sorted .yrs { opacity: 1; transition-delay: .7s; }
+.hero.chart .axis { transform: scaleX(1); transition-delay: .2s; }
+.yrs { position: absolute; z-index: 3; display: flex; justify-content: space-between; font-size: 11px; color: var(--soft); opacity: 0; transition: opacity .4s, top .6s cubic-bezier(.3,.8,.3,1); }
+.hero.sorted .yrs { opacity: 1; }
 .why, .move { position: absolute; z-index: 4; font-size: 14.5px; line-height: 1.4; visibility: hidden; opacity: 0; transform: scale(.6) rotate(-6deg); transition: opacity .25s, transform .55s cubic-bezier(.3,1.6,.5,1), visibility 0s .55s; }
 .why { width: 62%; max-width: 280px; background: var(--note); color: var(--ink); padding: 10px 12px; box-shadow: 0 8px 18px -10px rgba(20,26,36,.5); transform-origin: 80% 100%; }
 .why b, .move b { display: block; font-size: 12px; font-weight: 800; }
@@ -92,23 +96,23 @@ nav a:hover { background: var(--line); }
 .why::after { content: ""; position: absolute; right: 34px; bottom: -9px; border: 9px solid transparent; border-bottom: 0; border-top-color: var(--note); }
 .move { width: 70%; max-width: 300px; background: var(--night); color: #fff; border-radius: 6px; padding: 12px 14px; box-shadow: 0 14px 26px -14px rgba(20,26,36,.7); transform-origin: 10% 100%; }
 .move b { color: var(--mark); margin-bottom: 2px; }
-.hero.sorted .why, .hero.sorted .move { visibility: visible; opacity: 1; transition: opacity .25s, transform .55s cubic-bezier(.3,1.6,.5,1); }
-.hero.sorted .why { transform: rotate(1.5deg); transition-delay: .9s; }
-.hero.sorted .move { transform: rotate(-1.2deg); transition-delay: 1.25s; }
+.hero.found .why, .hero.found .move { visibility: visible; opacity: 1; transition: opacity .25s, transform .55s cubic-bezier(.3,1.6,.5,1); }
+.hero.found .why { transform: rotate(1.5deg); transition-delay: .5s; }
+.hero.found .move { transform: rotate(-1.2deg); transition-delay: .85s; }
 .ctrl { position: absolute; z-index: 5; left: 0; right: 0; bottom: 22px; }
-.ctrl .wrap { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
-.sortbtn { font: 900 17px/1 "Public Sans", sans-serif; letter-spacing: -.01em; color: #141a24; background: var(--mark); border: 2px solid #141a24; border-radius: 6px; padding: 15px 20px; cursor: pointer; box-shadow: 4px 4px 0 #141a24; transition: transform .12s, box-shadow .12s; display: inline-flex; gap: 10px; align-items: center; }
-.sortbtn:active { transform: translate(3px, 3px); box-shadow: 1px 1px 0 #141a24; }
-.sortbtn:focus-visible { outline: 3px solid var(--data); outline-offset: 3px; }
-.sortbtn.nudge { animation: nudge 1.4s ease-in-out 2; }
+.ctrl .wrap { display: grid; gap: 8px; }
+.steps { display: flex; gap: 6px; list-style: none; }
+.steps button { font: 800 15px/1 "Public Sans", sans-serif; color: var(--ink); background: var(--page); border: 2px solid var(--line); border-radius: 6px; padding: 11px 12px; cursor: pointer; transition: background-color .2s, border-color .2s, transform .12s, box-shadow .2s; }
+.steps button[aria-current="step"] { background: var(--mark); color: #141a24; border-color: #141a24; box-shadow: 3px 3px 0 #141a24; }
+.steps button:focus-visible { outline: 3px solid var(--data); outline-offset: 2px; }
+.steps button.nudge { animation: nudge 1.4s ease-in-out 2; }
 @keyframes nudge { 0%, 60%, 100% { transform: none; } 70% { transform: rotate(-4deg) scale(1.05); } 80% { transform: rotate(3deg) scale(1.05); } 90% { transform: rotate(-2deg); } }
 .ctrl .tip { font-size: 14px; color: var(--soft); }
 @media (prefers-color-scheme: dark) {
   .hero h1 mark { background-image: linear-gradient(transparent 86%, var(--mark) 86%, var(--mark) 96%, transparent 96%); }
   .cell.err { color: #ff8a6b; }
   .hero::before { opacity: .7; }
-  .sortbtn { border-color: var(--mark); box-shadow: 4px 4px 0 #000; }
-}
+  }
 @media (prefers-reduced-motion: reduce) { .hero *, .hero::before { transition: none !important; animation: none !important; } }
 @media (min-width: 900px) {
   .why, .move { font-size: 15.5px; }
@@ -178,12 +182,7 @@ main { position: relative; z-index: 2; }
 .cta-note { font-size: 13px; color: var(--soft); margin-top: 8px; }
 
 /* Also made here: a strip you can swipe */
-.behind .links { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
-.behind .links a { text-decoration: none; font-weight: 700; font-size: 15px; padding: 9px 14px; border-radius: 6px; border: 2px solid var(--ink); }
-.behind .links a:last-child { border-color: var(--line); }
 footer { padding: 30px 18px 48px; max-width: 720px; margin: 0 auto; }
-footer p { font-weight: 900; font-size: 26px; line-height: 1.1; letter-spacing: -.03em; color: var(--soft); }
-footer p span { color: var(--ink); }
 footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 13px; }
 
 @media (prefers-reduced-motion: reduce) {
@@ -202,8 +201,6 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
 .go .cta { margin-top: 0; }
 .go .ghost { font-weight: 800; text-decoration: none; padding: 12px 18px; border-radius: 6px; border: 2px solid var(--line); }
 .go .ghost:hover { border-color: var(--ink); }
-.behind { margin-top: clamp(56px, 12vh, 120px); max-width: 34em; color: var(--soft); font-size: 16px; padding-top: 18px; border-top: 2px solid var(--ink); }
-.behind a { color: var(--ink); font-weight: 700; margin-right: 12px; white-space: nowrap; }
 @media (prefers-color-scheme: dark) { .w span { color: #2f3742; } }
 @media (prefers-reduced-motion: reduce) { .w span { color: var(--ink); } .w b span { color: var(--data); } }
 </style>
@@ -214,6 +211,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
   <nav aria-label="Main"><a href="/about/">About</a><a href="/work/">Work</a><a href="/consulting/">Consulting</a><a href="/contact/">Contact</a></nav>
 </div></header>
 
+<div class="scrolly" id="scrolly">
 <section class="hero" id="hero" aria-labelledby="hero-h">
   <div class="txt">
     <h1 id="hero-h">Bring data and AI into how you run and grow the business. <span class="b" id="flip" aria-live="polite"><mark>Start with the numbers you already have.</mark></span></h1>
@@ -222,12 +220,13 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
   <div class="axis" id="axis" aria-hidden="true"></div>
   <div class="yrs" id="yrs" aria-hidden="true"></div>
   <div class="move" id="move"><b>Next move</b>Move one salesperson from new deals to renewals. Measured on this page next quarter.</div>
-  <div class="why" id="why"><b>Why?</b>Repeat customers bring in a third more since the subscription launched.</div>
+  <div class="why" id="why"><b>Why?</b>New sales are flat. The growth is repeat customers, since the subscription launched in 2021.</div>
   <div class="ctrl"><div class="wrap">
-    <button class="sortbtn" id="sortbtn" type="button"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 16V9M7 16V5M12 16V8M17 16V2" stroke="currentColor" stroke-width="3"/></svg><span>Make it one page</span></button>
-    <span class="tip" id="tip">or grab a number and throw it</span>
+    <ol class="steps" id="steps" aria-label="From raw numbers to a decision"><li><button type="button" aria-current="step">Raw</button></li><li><button type="button">Clean</button></li><li><button type="button">See</button></li><li><button type="button">Decide</button></li></ol>
+    <span class="tip" id="tip">Scroll, or grab a number and throw it</span>
   </div></div>
 </section>
+</div>
 
 <main class="wrap">
   <section class="words" id="words" aria-label="What Stillwork does">
@@ -239,122 +238,133 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
     <a class="cta" href="/consulting/">See how it works <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><rect x="1.5" y="1.5" width="15" height="15" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M1.5 6.5h15M1.5 11.5h15M6.5 1.5v15" stroke="currentColor" stroke-width="1.6"/></svg></a>
     <a class="ghost" href="/contact/">Get in touch</a>
   </section>
-  <p class="behind rv">I'm Anders Nørgaard-Carlsen. I help leadership teams bring data and AI into how they run and grow the business, so they decide on a better footing and can keep doing it themselves. Usually it starts with the numbers they already have. By day I build software for clinical trials, where every number has to survive an audit. <a href="/about/">About Anders</a> <a href="/work/">Other work</a></p>
 </main>
 
 
 <footer>
-  <p>I like having fun, so I make things that are fun. Every now and then I have to remind myself: <span>this is still work.</span></p>
   <small>© <span data-year>2026</span> Stillwork, Copenhagen. <a href="https://www.linkedin.com/in/anders-norgaard-carlsen" rel="me noopener">LinkedIn</a></small>
 </footer>
 
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const hero = document.getElementById('hero'), pit = document.getElementById('pit');
-  const btn = document.getElementById('sortbtn'), tip = document.getElementById('tip');
-  const flip = document.querySelector('#flip mark');
+  const scrolly = document.getElementById('scrolly'), hero = document.getElementById('hero'), pit = document.getElementById('pit');
+  const tip = document.getElementById('tip'), flip = document.querySelector('#flip mark');
+  const stepBtns = [...document.querySelectorAll('#steps button')];
   const axis = document.getElementById('axis'), yrs = document.getElementById('yrs');
   const why = document.getElementById('why'), move = document.getElementById('move');
-  // 35 messy spreadsheet cells. Sorted, they become nine years of revenue.
-  const vals = ['1.204','FINAL_v7.xlsx','87','#REF!','Q3??','412','=SUM(B2:B9)','3.9%','Total','n/a','2.016','#DIV/0!','kr.','118','see tab 4','1.1k','76','DRAFT','305','44','6.8','16%','?','701','Budget (old)','12','133','240','#N/A','4.2','Sum','198','91','58','2026'];
-  const heights = [4,4,3,4,4,4,4,4,4];
-  const top = [1,1,0,1,1,2,2,3,3];
+
+  // Nine years of revenue, split in new sales (pale) and repeat customers (dark).
+  // Each year is four cells: two halves of new sales, two halves of repeat sales.
+  const newSales = [96, 98, 95, 97, 96, 97, 96, 98, 97];
+  const repeat = [20, 22, 24, 38, 52, 66, 80, 94, 108];
   const slots = [];
-  heights.forEach((h, b) => { for (let k = 0; k < h; k++) slots.push({ b, k, top: k >= h - top[b] }); });
+  newSales.forEach((n, b) => {
+    const r = repeat[b];
+    [Math.ceil(n / 2), Math.floor(n / 2), Math.ceil(r / 2), Math.floor(r / 2)].forEach((v, k) => slots.push({ b, k, v, top: k > 1 }));
+  });
+  // The same 36 cells as they arrive: messy spreadsheet values.
+  const vals = ['1.204','FINAL_v7.xlsx','87','#REF!','Q3??','412','=SUM(B2:B9)','3.9%','Total','n/a','2.016','#DIV/0!','kr.','118','see tab 4','1.1k','76','DRAFT','305','44','6.8','16%','?','701','Budget (old)','12','133','240','#N/A','4.2','Sum','198','91','58','2026','x'];
+  const junk = v => !/^[\d.,]+%?$/.test(v);
   let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  const order = slots.map((_, i) => i).sort(() => rnd() - .5);
   const cells = vals.map((v, i) => {
     const el = document.createElement('div');
     el.className = 'cell' + (v.startsWith('#') ? ' err' : '') + (v.length <= 2 && i % 3 === 0 ? ' big' : '');
     el.textContent = v; pit.appendChild(el);
-    return { el, i, w: 0, h: 26, x: 0, y: 0, vx: 0, vy: 0, a: (rnd() - .5) * 40, va: 0, rest: (rnd() - .5) * 26, slot: slots[i] };
+    return { el, i, raw: v, junk: junk(v), w: 0, h: 26, x: 0, y: 0, vx: 0, vy: 0, a: (rnd() - .5) * 40, va: 0, rest: (rnd() - .5) * 26, slot: slots[order[i]] };
   });
-  let W = 0, H = 0, floor = 0, mode = 'free', held = null, touched = false, sortT = 0;
+  const nJunk = cells.filter(c => c.junk).length;
+  let room0 = 0, W = 0, H = 0, floor = 0, stage = -1, held = null, touched = false, t0 = 0;
   const G = 2400;
+  const heads = ['Start with the numbers you already have.', 'Clean them up. AI does the digging.', 'See what is actually moving.', 'Then decide what to invest in.'];
+  const tips = ['Scroll, or grab a number and throw it', `${nJunk} broken cells fixed. Every fix is logged.`, 'Nine years on one page.', 'One finding. One next move.'];
 
   function measure() {
     W = hero.clientWidth; H = hero.clientHeight;
     floor = hero.querySelector('.ctrl').offsetTop - 18;
-    cells.forEach(c => { if (!c.el.classList.contains('bar')) { c.el.style.width = ''; c.w = c.el.offsetWidth; c.nw = c.w; c.h = c.nh = c.el.offsetHeight; } });
+    room0 = floor - 22 - (hero.querySelector('.txt').getBoundingClientRect().bottom - hero.getBoundingClientRect().top);
+    if (stage <= 0) cells.forEach(c => { { c.el.style.width = ''; c.el.style.height = ''; c.w = c.nw = c.el.offsetWidth; c.h = c.nh = c.el.offsetHeight; } });
   }
-  function chart() {
-    const cw = Math.min(W - 36, 620), gap = cw < 400 ? 7 : 12, bw = (cw - 8 * gap) / 9;
-    const bh = Math.min(30, Math.max(22, (floor - 400) / 6)), base = floor - 22, x0 = (W - cw) / 2;
-    return { cw, gap, bw, bh, base, x0, topY: base - 4 * (bh + 3) };
+  function geo() {
+    const cw = Math.min(W - 36, 620), gap = cw < 400 ? 7 : 12, bw = (cw - 8 * gap) / 9, x0 = (W - cw) / 2;
+    const base = floor - 22;
+    const textBottom = hero.querySelector('.txt').getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
+    const room = room0 - (W >= 900 ? 150 : 250);
+    const maxH = Math.max(110, Math.min(W >= 900 ? 300 : 190, room));
+    const scale = maxH / Math.max(...newSales.map((n, b) => n + repeat[b]));
+    const rowH = W >= 900 ? 30 : 24;
+    return { cw, gap, bw, x0, base, maxH, scale, rowH, textBottom, tableTop: base - maxH + 4 };
   }
   function target(c, g) {
-    return { x: g.x0 + c.slot.b * (g.bw + g.gap), y: g.base - (c.slot.k + 1) * (g.bh + 3), w: g.bw, h: g.bh };
+    const x = g.x0 + c.slot.b * (g.bw + g.gap);
+    if (stage === 1) return { x, y: g.tableTop + c.slot.k * (g.rowH + 3), w: g.bw, h: g.rowH };
+    let y = g.base; const mine = slots.filter(s => s.b === c.slot.b);
+    for (const s of mine) { const h = s.v * g.scale; y -= h + 2; if (s === c.slot) return { x, y, w: g.bw, h }; }
   }
-  function placeChartBits() {
-    const g = chart();
+  function placeBits() {
+    const g = geo();
     axis.style.cssText = `left:${g.x0 - 4}px;width:${g.cw + 8}px;top:${g.base}px`;
-    yrs.style.cssText = `left:${g.x0}px;width:${g.cw}px;top:${g.base + 6}px`;
-    yrs.innerHTML = Array.from({ length: 9 }, (_, i) => `<span style="width:${g.bw}px;text-align:center">'${18 + i}</span>`).join('');
-    const textBottom = hero.querySelector('.txt').getBoundingClientRect().bottom - hero.getBoundingClientRect().top;
-    const wide = W >= 900;
-    if (wide) {
-      why.style.left = (g.x0 + g.cw - 280) + 'px'; why.style.right = 'auto';
-      why.style.top = (g.topY - why.offsetHeight - 18) + 'px';
-      move.style.left = g.x0 + 'px';
-      move.style.top = Math.max(textBottom + 14, g.topY - why.offsetHeight - move.offsetHeight - 30) + 'px';
-    } else {
-      why.style.right = (W - g.x0 - g.cw) + 'px'; why.style.left = 'auto';
-      why.style.top = (g.topY - why.offsetHeight - 16) + 'px';
-      move.style.left = g.x0 + 'px';
-      move.style.top = Math.max(textBottom + 12, g.topY - why.offsetHeight - move.offsetHeight - 28) + 'px';
-    }
+    yrs.style.left = g.x0 + 'px'; yrs.style.width = g.cw + 'px';
+    yrs.style.top = (stage === 1 ? g.tableTop - 18 : g.base + 6) + 'px';
+    if (!yrs.children.length) yrs.innerHTML = Array.from({ length: 9 }, (_, i) => `<span>'${18 + i}</span>`).join('');
+    [...yrs.children].forEach(s => { s.style.width = g.bw + 'px'; s.style.textAlign = 'center'; });
+    const chartTop = g.base - g.maxH;
+    why.style.right = (W - g.x0 - g.cw) + 'px'; why.style.left = 'auto';
+    why.style.top = (chartTop - why.offsetHeight - 16) + 'px';
+    move.style.left = g.x0 + 'px';
+    move.style.top = Math.max(g.textBottom + 12, chartTop - why.offsetHeight - move.offsetHeight - 28) + 'px';
   }
 
   // Scramble the headline into its new words
   const glyphs = '#%0123456789?!$=/';
   let scr = 0;
   function scramble(to) {
-    if (reduce) { flip.textContent = to; return; }
-    const from = flip.textContent, n = Math.max(from.length, to.length), t0 = performance.now(), id = ++scr;
+    if (reduce) { flip.textContent = to; placeBits(); return; }
+    const from = flip.textContent, n = Math.max(from.length, to.length), s0 = performance.now(), id = ++scr;
     const run = now => {
       if (id !== scr) return;
-      const t = (now - t0) / 650;
+      const t = (now - s0) / 550;
       let s = '';
-      for (let i = 0; i < n; i++) {
-        const done = t * n * 1.3 > i + n * .3;
-        s += done ? (to[i] || '') : (to[i] === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0]);
-      }
+      for (let i = 0; i < n; i++) s += t * n * 1.3 > i + n * .3 ? (to[i] || '') : (to[i] === ' ' ? ' ' : glyphs[(Math.random() * glyphs.length) | 0]);
       flip.textContent = s.replace(/\s+$/, '');
-      if (t < 1) requestAnimationFrame(run); else { flip.textContent = to; if (mode !== 'free') placeChartBits(); }
+      if (t < 1) requestAnimationFrame(run); else { flip.textContent = to; placeBits(); }
     };
     requestAnimationFrame(run);
   }
 
-  function sortIt() {
-    touched = true; mode = 'sorting'; sortT = performance.now();
-    held = null;
-    cells.forEach(c => c.el.classList.remove('held'));
-    placeChartBits();
-    hero.classList.add('sorted');
-    btn.querySelector('span').textContent = 'Mess it up again';
-    tip.textContent = 'Same numbers. One page.';
-    scramble('Then decide what to invest in.');
-    if (reduce) { const g = chart(); cells.forEach(c => { const t = target(c, g); Object.assign(c, t, { a: 0 }); c.el.classList.add('bar'); c.el.classList.toggle('top', c.slot.top); draw(c); }); mode = 'chart'; }
-  }
-  function messIt() {
-    mode = 'free';
-    hero.classList.remove('sorted');
-    btn.querySelector('span').textContent = 'Make it one page';
-    tip.textContent = 'or grab a number and throw it';
-    scramble('Start with the numbers you already have.');
+  function setStage(k) {
+    if (k === stage) return;
+    const prev = stage; stage = k; t0 = performance.now();
+    hero.classList.toggle('sorted', k >= 1); hero.classList.toggle('chart', k >= 2); hero.classList.toggle('found', k === 3);
+    stepBtns.forEach((b, i) => { if (i === k) b.setAttribute('aria-current', 'step'); else b.removeAttribute('aria-current'); });
+    tip.textContent = tips[k];
+    if (prev !== -1) scramble(heads[k]); else flip.textContent = heads[k];
+    if (held) { held.el.classList.remove('held'); held = null; }
     cells.forEach(c => {
-      c.el.classList.remove('bar', 'top'); c.el.style.width = ''; c.el.style.height = '';
-      c.w = c.nw; c.h = c.nh;
-      c.vx = (rnd() - .5) * 1400; c.vy = -900 - rnd() * 1300; c.va = (rnd() - .5) * 1400;
+      const el = c.el;
+      if (k === 0) {
+        el.className = 'cell' + (c.raw.startsWith('#') ? ' err' : '') + (c.raw.length <= 2 && c.i % 3 === 0 ? ' big' : '');
+        el.textContent = c.raw; el.style.width = ''; el.style.height = ''; c.w = c.nw; c.h = c.nh;
+        if (prev > 0) { c.vx = (rnd() - .5) * 1400; c.vy = -900 - rnd() * 1300; c.va = (rnd() - .5) * 1400; }
+      } else if (k === 1) {
+        el.classList.remove('bar', 'top', 'big'); el.classList.add('tbl');
+        el.textContent = String(c.slot.v);
+        el.classList.toggle('fixed', c.junk);
+        if (prev === 0) { c.vx *= .3; c.vy *= .3; }
+      } else {
+        el.classList.remove('tbl', 'fixed'); el.classList.add('bar');
+        el.classList.toggle('top', k === 3 && c.slot.top);
+      }
     });
-    if (reduce) pilePlain();
+    placeBits();
+    if (reduce) { cells.forEach(c => { if (k > 0) Object.assign(c, target(c, geo()), { a: 0 }); draw(c); }); if (k === 0) pilePlain(); }
     kick();
   }
-  btn.addEventListener('click', () => (mode === 'free' ? sortIt() : messIt()));
 
   function draw(c) {
     c.el.style.transform = `translate3d(${c.x}px,${c.y}px,0) rotate(${c.a}deg)`;
-    if (mode !== 'free') { c.el.style.width = c.w + 'px'; c.el.style.height = c.h + 'px'; }
+    if (stage > 0) { c.el.style.width = c.w + 'px'; c.el.style.height = c.h + 'px'; }
   }
   function pilePlain() {
     let x = 18, y = floor - cells[0].h;
@@ -365,8 +375,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
   function step(dt) {
     for (const c of cells) {
       if (c === held) continue;
-      c.vy += G * dt;
-      c.vx *= .995; c.va *= .985;
+      c.vy += G * dt; c.vx *= .995; c.va *= .985;
       c.x += c.vx * dt; c.y += c.vy * dt; c.a += c.va * dt;
       if (c.y + c.h > floor) {
         c.y = floor - c.h;
@@ -382,12 +391,9 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
         const a = cells[i];
         for (let j = i + 1; j < cells.length; j++) {
           const b = cells[j];
-          const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x);
-          if (ox <= 0) continue;
-          const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y);
-          if (oy <= 0) continue;
-          const wa = a === held ? 0 : 1, wb = b === held ? 0 : 1, s = wa + wb;
-          if (!s) continue;
+          const ox = Math.min(a.x + a.w, b.x + b.w) - Math.max(a.x, b.x); if (ox <= 0) continue;
+          const oy = Math.min(a.y + a.h, b.y + b.h) - Math.max(a.y, b.y); if (oy <= 0) continue;
+          if (a === held && b === held) continue;
           if (oy < ox) {
             const up = a.y < b.y ? a : b, dn = up === a ? b : a, wu = up === held ? 0 : 1, wd = dn === held ? 0 : 1;
             const lowRest = dn.y + dn.h >= floor - .5;
@@ -407,35 +413,48 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
     }
   }
   function springs(now) {
-    const g = chart(); let settled = true;
+    const g = geo(); let settled = true;
     for (const c of cells) {
-      const delay = c.i * 22, t = target(c, g);
-      if (now - sortT < delay) { settled = false; continue; }
-      if (!c.el.classList.contains('bar') && now - sortT > delay + 120) { c.el.classList.add('bar'); c.el.classList.toggle('top', c.slot.top); }
-      const k = 170, d = 15, dt = 1 / 60;
+      const t = target(c, g), delay = (stage === 1 ? c.i : c.slot.b * 4 + c.slot.k) * 14;
+      if (now - t0 < delay) { settled = false; continue; }
+      const k = 170, d = 16, dt = 1 / 60;
       c.vx += ((t.x - c.x) * k - c.vx * d) * dt; c.vy += ((t.y - c.y) * k - c.vy * d) * dt;
       c.x += c.vx * dt; c.y += c.vy * dt;
       c.w += (t.w - c.w) * .2; c.h += (t.h - c.h) * .2; c.a += (0 - c.a) * .2;
-      if (Math.abs(t.x - c.x) + Math.abs(t.y - c.y) + Math.abs(c.vx) + Math.abs(c.vy) > 1) settled = false;
-      else { c.x = t.x; c.y = t.y; c.w = t.w; c.h = t.h; c.a = 0; c.vx = c.vy = 0; }
+      if (Math.abs(t.x - c.x) + Math.abs(t.y - c.y) + Math.abs(c.vx) + Math.abs(c.vy) + Math.abs(t.h - c.h) > 1) settled = false;
+      else { Object.assign(c, t, { a: 0, vx: 0, vy: 0 }); }
     }
-    if (settled) mode = 'chart';
+    return settled;
   }
 
-  let raf = 0, last = 0, visible = true;
+  let raf = 0, visible = true;
   function frame(now) {
-    raf = 0;
-    if (mode === 'free') { const steps = 2; for (let s = 0; s < steps; s++) step(1 / 120); }
-    else if (mode === 'sorting') springs(now);
+    raf = 0; let done = false;
+    if (stage === 0) { step(1 / 120); step(1 / 120); } else done = springs(now);
     cells.forEach(draw);
-    if (visible && mode !== 'chart') raf = requestAnimationFrame(frame);
+    if (visible && !done) raf = requestAnimationFrame(frame);
   }
   function kick() { if (!raf && !reduce) raf = requestAnimationFrame(frame); }
+
+  // Scroll moves through the four steps. The steps are buttons too.
+  const cuts = [.12, .42, .72], aim = [0, .27, .57, .9];
+  const range = () => scrolly.offsetHeight - innerHeight;
+  function fromScroll() {
+    if (reduce) return;
+    const p = Math.min(1, Math.max(0, -scrolly.getBoundingClientRect().top / range()));
+    setStage(p < cuts[0] ? 0 : p < cuts[1] ? 1 : p < cuts[2] ? 2 : 3);
+    if (p > 0) touched = true;
+  }
+  stepBtns.forEach((b, i) => b.addEventListener('click', () => {
+    touched = true;
+    if (reduce) { setStage(i); return; }
+    scrollTo({ top: scrolly.offsetTop + range() * aim[i], behavior: 'smooth' });
+  }));
 
   // Grab, drag and throw
   let px = 0, py = 0, pt = 0, gvx = 0, gvy = 0, offx = 0, offy = 0;
   pit.addEventListener('pointerdown', e => {
-    const el = e.target.closest('.cell'); if (!el || mode !== 'free') return;
+    const el = e.target.closest('.cell'); if (!el || stage !== 0) return;
     held = cells.find(c => c.el === el); touched = true;
     const r = hero.getBoundingClientRect();
     offx = e.clientX - r.left - held.x; offy = e.clientY - r.top - held.y;
@@ -462,7 +481,7 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
   let down = null;
   hero.addEventListener('pointerdown', e => { if (e.target.closest('.cell, button, a, .why, .move')) return; down = { x: e.clientX, y: e.clientY, t: e.timeStamp }; });
   hero.addEventListener('pointerup', e => {
-    if (!down || mode !== 'free' || reduce) return;
+    if (!down || stage !== 0 || reduce) return;
     const moved = Math.hypot(e.clientX - down.x, e.clientY - down.y), quick = e.timeStamp - down.t < 300; down = null;
     if (moved > 10 || !quick) return;
     touched = true;
@@ -476,17 +495,19 @@ footer small { display: block; margin-top: 14px; color: var(--soft); font-size: 
 
   // Start: the numbers rain down
   measure();
-  if (reduce) { pilePlain(); sortIt(); }
+  if (reduce) { scrolly.style.height = 'auto'; setStage(0); pilePlain(); setStage(3); }
   else {
+    setStage(0);
     cells.forEach((c, i) => { c.x = 10 + rnd() * (W - c.w - 20); c.y = -60 - i * 38 - rnd() * 80; c.vy = 200; c.va = (rnd() - .5) * 300; });
     kick();
-    setTimeout(() => { if (!touched && mode === 'free') btn.classList.add('nudge'); }, 4200);
+    addEventListener('scroll', fromScroll, { passive: true }); fromScroll();
+    setTimeout(() => { if (!touched && stage === 0) stepBtns[1].classList.add('nudge'); }, 4200);
   }
-  btn.addEventListener('animationend', () => btn.classList.remove('nudge'));
+  stepBtns[1].addEventListener('animationend', () => stepBtns[1].classList.remove('nudge'));
   new IntersectionObserver(es => { visible = es[0].isIntersecting; if (visible) kick(); }).observe(hero);
   let rt; addEventListener('resize', () => { clearTimeout(rt); rt = setTimeout(() => {
-    measure();
-    if (mode !== 'free') { placeChartBits(); const g = chart(); cells.forEach(c => { Object.assign(c, target(c, g), { a: 0 }); draw(c); }); }
+    measure(); placeBits();
+    if (stage > 0) { const g = geo(); cells.forEach(c => { Object.assign(c, target(c, g), { a: 0 }); draw(c); }); }
     else { cells.forEach(c => { c.x = Math.min(c.x, W - c.w); }); kick(); }
   }, 120); });
 
