@@ -2,37 +2,50 @@
 
 Sådan sælges og leveres pakken til ledelser, så hvert forløb kan gentages. Metoden for selve dataarbejdet står i `docs/konsulent-metode.md`. Filen her handler om salget og rammerne om det. Den udgives ikke.
 
-Senest gennemgået: 20. december 2026.
+Senest gennemgået: 21. december 2026. Forenklet til én pakke efter erfaringerne fra landbrugsskolerne (se metoden).
 
-## Rækkefølgen
+## Grundtanken
 
-| Trin | Navn | Hvad kunden får | Pris (ekskl. moms) | Anders' tid |
-|---|---|---|---|---|
-| 0 | Kontakt | Svar inden for 2 hverdage og en afklaring på 20 minutter | Gratis | 30 min |
-| 1 | Oplæg: "Jeres emne, set med AI" | 45 minutter for ledelsen, bygget på offentlige tal | Gratis til de første 5 kunder, derefter 3.500 kr., som trækkes fra, hvis de køber trin 2 | 3 til 4 timer |
-| 2 | Tal på én side | Overblik på egne data + 45 minutters oplæg for ledelsen | 15.000 kr. | 15 til 20 timer |
-| 3 | Fra tal til retning | Halvdags workshop med ledelsen + notat på 2 sider | 12.000 kr. (10.000 kr. sammen med trin 2) | 8 til 10 timer |
-| 4 | Kvartalet | Nye tal hvert kvartal, kort note, 30 minutters sparring før kvartalsmødet | 2.500 kr. pr. kvartal, faktureres årligt (10.000 kr.) | 1,5 til 2 timer pr. kvartal |
+Kvartalet er produktet. Alt før det er opstarten. Der sælges én pakke med et års binding, ikke fem trin og ikke timer. Anders har et fuldtidsjob og ca. 5 timer om ugen, så dagtimerne er den knappeste ressource: højst ét fysisk møde pr. kunde om året, resten på video sidst på eftermiddagen.
 
-Trin 2 og 3 samlet: 22.000 kr. Trin 3 sælges ikke alene, fordi værdien ligger i kundens egne tal.
+## Pakken: "Ledelsens tal"
 
-### Tre ændringer i forhold til den første skitse
+| Del | Hvad kunden får | Pris (ekskl. moms) | Anders' tid |
+|---|---|---|---|
+| Afklaring | 20 minutter i telefon eller på video | Gratis | 30 min |
+| Smagsprøve | Version 0.1 på offentlige tal, vist på 30 minutters video | Gratis | 2 til 3 timer |
+| Opstart | Overblik på én side på egne data, fast regneark til fremtidige tal, 45 minutters oplæg for ledelsen | 15.000 kr. | 15 til 20 timer |
+| Kvartalet | Nye tal hvert kvartal, note på en halv side, 30 minutters sparring før kvartalsmødet | 2.500 kr. pr. kvartal | 1,5 til 2 timer pr. kvartal |
 
-1. **En afklaring før oplægget.** Et oplæg koster 3 til 4 timer. En samtale på 20 minutter sorterer dem fra, der ikke har data, ikke har en beslutning at træffe eller ikke kan betale.
-2. **Workshop og konsulentydelse er ikke to veje.** Der sælges ikke timer. Trin 2 er altid først, og trin 3 bygger oven på det.
-3. **Abonnementet er kvartalsvist, ikke månedligt.** Ledelser følger op på strategi og budget en gang i kvartalet. Et månedligt abonnement vil føles som at betale for ingenting i de måneder, hvor der ikke sker noget.
+**Første år: 25.000 kr.** (opstart + fire kvartaler). Der er 12 måneders binding. Derefter kører Kvartalet videre, faktureres årligt (10.000 kr.) og kan opsiges til hvert årsskifte.
+
+**Workshop "Fra tal til retning" kun på forespørgsel:** 12.000 kr. (10.000 kr. i det første år). Det er en halv dag i dagtimerne, så den sælges ikke aktivt.
+
+### Regnestykket
+
+Med 5 timer om ugen og ca. 6 nye kunder om året:
+
+- Første år pr. kunde: ca. 25 timer, 25.000 kr. Derefter ca. 8 timer, 10.000 kr. om året.
+- År 1: ca. 150.000 kr. År 2 (6 nye + 6 faste): ca. 210.000 kr.
+- Fast grundindtægt efter to år (12 kunder): ca. 120.000 kr. om året for ca. 96 timer.
+
+Det hele står og falder med, om der kommer seks nye kunder om året gennem netværket. Prisen gennemgås igen efter de første tre kunder.
 
 ### Hvor går grænsen for det gratis
 
-Oplægget må vise, hvad der er muligt. Det må ikke løse kundens opgave.
+Smagsprøven må vise, hvad der er muligt. Den må ikke løse kundens opgave.
 
-- **Gratis:** version 0.1 på offentlige tal, vist på skærmen under oplægget.
-- **Ikke gratis:** arbejde på kundens egne data, et dashboard, de kan beholde, og konkrete anbefalinger til deres situation.
-- Version 0.1 gives ikke væk som link efter oplægget. Kunden får et resumé på én side.
+- **Gratis:** version 0.1 på offentlige tal, vist på skærmen.
+- **Ikke gratis:** arbejde på kundens egne data, et overblik, de kan beholde, og konkrete anbefalinger til deres situation.
+- Version 0.1 gives ikke væk som link. Kunden får et resumé på én side.
 
-## Trin 0: Kontakt
+### Det faste regneark
 
-Kontakten kommer fra tre steder: siden, LinkedIn og mail. Alle tre fører til den samme samtale på 20 minutter.
+Det er det, der gør Kvartalet til en time eller to og ikke en weekend. I opstarten laves et regneark med de kolonner, overblikket bruger, og kunden udfylder det samme ark hvert kvartal. Brud i data (nye opgørelser, nye enheder) skrives ind i en fane til noter.
+
+## Kontakt
+
+Kontakten kommer fra netværket, siden, LinkedIn og mail. Den første kunde kom gennem netværket, så referencer og introduktioner er vigtigst. Alle veje fører til den samme samtale på 20 minutter.
 
 ### Svar på en henvendelse (mail eller LinkedIn)
 
@@ -72,33 +85,28 @@ Kunden nævnes kun, hvis de har sagt ja.
 Fem spørgsmål. Hvis svaret på 1 eller 2 er nej, er det ikke en kunde lige nu.
 
 1. Står ledelsen over for en beslutning, hvor tallene burde hjælpe (investering, prioritering, vækst)?
-2. Har I data i regneark, rapporter eller et system, I kan sende?
+2. Har I data i regneark, rapporter eller et system, I kan sende hvert kvartal?
 3. Hvilket spørgsmål kommer igen og igen, som I ikke har et godt svar på?
-4. Hvornår skal beslutningen træffes, eller hvornår er næste strategi- eller budgetmøde?
+4. Hvornår er næste strategi-, budget- eller kvartalsmøde?
 5. Hvem beslutter, om I køber noget som dette, og hvad plejer sådan noget at koste hos jer?
+
+Bedste kunder: én ledelse eller ét sekretariat, der samler tal for mange enheder, så ét overblik bruges af mange.
 
 Efter samtalen: skriv svarene i pipeline-tabellen nederst.
 
-## Trin 1: Oplægget "Jeres emne, set med AI"
+## Smagsprøven (30 minutter på video)
 
-45 minutter, altid samme struktur. Kun offentlige tal. Forberedelse efter metodens trin 2.
+Forberedelse efter metodens trin 2: version 0.1 på offentlige tal, 2 til 3 timer. Vises sidst på eftermiddagen på video, ikke som fysisk oplæg.
 
-### Slides (8 stk.)
-
-| # | Overskrift (eksempel) | Indhold |
+| # | Hvad | Minutter |
 |---|---|---|
-| 1 | Jeres spørgsmål | Det spørgsmål, de nævnte i afklaringen, med deres egne ord |
-| 2 | Hvad AI er god til, og hvad den ikke er | Tre ting AI gør godt, to ting den gør dårligt. Eksempler fra deres verden |
-| 3 | Det fandt AI på 5 minutter | Version 0.1 på offentlige tal, vist live. Kilder på sliden |
-| 4 | Det kan offentlige tal ikke svare på | De huller, kun deres egne data kan lukke |
-| 5 | Sådan kunne det se ud med jeres egne tal | Skitse uden rigtige tal: hvilke visninger, hvilke spørgsmål de svarer på |
-| 6 | Sådan arbejder jeg | Metoden i fem trin. Hvert tal tjekkes i hånden. Intet vises, der ikke er aftalt |
-| 7 | Tre måder at gå videre på | Trin 2, trin 2 + 3, eller ingenting nu |
-| 8 | Næste skridt | Hvad de skal sende, og hvornår det kan være klar til ledelsen |
+| 1 | Jeres spørgsmål, med jeres egne ord fra afklaringen | 3 |
+| 2 | Det fandt AI på 5 minutter: version 0.1, vist live, kilder på skærmen | 10 |
+| 3 | Det kan offentlige tal ikke svare på: hullerne, kun jeres egne tal kan lukke | 5 |
+| 4 | Sådan kunne det se ud med jeres tal, og sådan arbejder jeg (hvert tal tjekkes i hånden) | 5 |
+| 5 | Pakken og næste skridt: hvad I skal sende, og hvornår det kan være klar | 7 |
 
-Regler: Overskrifterne siger fundet. Kundens sprog. Ingen slides om AI i almindelighed ud over slide 2.
-
-### Efter oplægget (samme dag)
+### Efter smagsprøven (samme dag)
 
 > Hej [navn]
 >
@@ -108,43 +116,71 @@ Regler: Overskrifterne siger fundet. Kundens sprog. Ingen slides om AI i alminde
 > - Det, de offentlige tal viste: [1 til 2 fund]
 > - Det, de ikke kan svare på: [hul]
 >
-> Hvis I vil gå videre, sender jeg et tilbud på én side. Det kræver, at I kan sende [datasæt] inden [dato], så det kan være klar til mødet [dato].
+> Hvis I vil gå videre, sender jeg et tilbud på én side. Det kræver, at I kan sende [datasæt] inden [dato], så overblikket kan være klar til mødet [dato].
 >
 > Venlige hilsner
 > Anders
 
-## Trin 2 og 3: Tilbuddet på én side
+## Tilbuddet på én side
 
-Sendes senest to hverdage efter oplægget.
+Sendes senest to hverdage efter smagsprøven.
 
 > **Tilbud til [kunde]: [deres spørgsmål]**
 > [Dato] · Gælder i 30 dage
 >
-> **Det, I får**
+> **Det, I får det første år**
 > - Et overblik over [emne] på én side, bygget på jeres egne tal fra [periode].
 > - Et oplæg på 45 minutter for ledelsen den [dato].
-> - [Hvis trin 3:] En halvdags workshop med ledelsen, hvor vi bruger AI på tallene og ender med 2 til 3 træk, I vil følge. Et notat på 2 sider bagefter.
+> - Et fast regneark, så I kan sende nye tal på samme måde hver gang.
+> - Kvartalet: nye tal i overblikket fire gange, en kort note og 30 minutters sparring før hvert kvartalsmøde.
 >
 > **Det, I sender**
 > [Datasæt], senest [dato]. Vi aftaler på forhånd, hvad der må vises.
 >
 > **Tidsplan**
-> Data modtaget [dato] · første udkast [dato] · oplæg [dato].
+> Data modtaget [dato] · første udkast [dato] · oplæg [dato] · første kvartal [dato].
 >
 > **Pris**
-> [15.000 / 22.000] kr. ekskl. moms. Fast pris. Halvdelen ved accept, resten efter oplægget.
+> 25.000 kr. ekskl. moms for det første år: 15.000 kr. i opstart (halvdelen ved accept, resten efter oplægget) og 2.500 kr. pr. kvartal. Aftalen løber i 12 måneder. Derefter fortsætter Kvartalet til 10.000 kr. om året, faktureret årligt, og kan opsiges til hvert årsskifte.
 >
 > **Rettigheder**
 > Data og det færdige overblik er jeres. Stillwork må genbruge metode, design og kode hos andre kunder, men aldrig jeres tal. Jeres navn nævnes kun, hvis I siger ja.
 >
-> **Bagefter**
-> I kan holde overblikket opdateret med Kvartalet: 2.500 kr. pr. kvartal, faktureret årligt. Det kan opsiges til hvert årsskifte.
->
 > Anders Nørgaard-Carlsen · Stillwork · stillwork.dk · CVR [nummer]
 
-## Trin 3: Workshoppen "Fra tal til retning"
+## Opstarten
 
-3,5 timer. Højst 8 deltagere. Dashboardet er på skærmen hele tiden.
+Følger metoden i `docs/konsulent-metode.md`, trin 3 til 5. Materialet låses to dage før oplægget. Oplægget er det ene fysiske møde i året, hvis kunden vil have det fysisk.
+
+## Kvartalet
+
+Det, kunden får hvert kvartal:
+
+1. Nye tal ind i overblikket (kunden udfylder det faste regneark, Anders opdaterer).
+2. En note på en halv side: hvad har flyttet sig, og følger trækkene planen?
+3. 30 minutters sparring på video med direktøren eller den ansvarlige før kvartalsmødet.
+
+Rytmen:
+
+- [ ] 3 uger før kvartalsmødet: påmindelse om data
+- [ ] 2 uger før: data modtaget, overblik opdateret, tal tjekket i hånden
+- [ ] 1 uge før: note sendt, sparring holdt
+- [ ] Efter mødet: skriv i pipeline-tabellen, hvad ledelsen brugte
+
+Påmindelsen:
+
+> Hej [navn]
+>
+> Jeres kvartalsmøde er den [dato]. Hvis I sender det udfyldte regneark senest [dato], er overblikket opdateret og noten klar en uge før.
+>
+> Venlige hilsner
+> Anders
+
+Grænse: Kvartalet må højst tage 2 timer pr. kunde. Bliver det mere, er regnearket eller prisen forkert, eller også er opgaven en anden.
+
+## Workshop "Fra tal til retning" (kun på forespørgsel)
+
+3,5 timer. Højst 8 deltagere. Overblikket er på skærmen hele tiden.
 
 | Tid | Del | Hvad sker der |
 |---|---|---|
@@ -160,39 +196,13 @@ Notatet på 2 sider (sendes inden for en uge): spørgsmålet, de tre vigtigste f
 
 Anders leder workshoppen. Ledelsen ejer strategien. Målet er hjælp til selvhjælp: deltagerne skal kunne stille AI de samme spørgsmål selv bagefter.
 
-## Trin 4: Kvartalet
-
-Det, kunden får hvert kvartal:
-
-1. Nye tal ind i overblikket (kunden sender, Anders opdaterer).
-2. En note på en halv side: hvad har flyttet sig, og følger trækkene planen?
-3. 30 minutters sparring med direktøren eller den ansvarlige før kvartalsmødet.
-
-Rytmen:
-
-- [ ] 3 uger før kvartalsmødet: påmindelse om data
-- [ ] 2 uger før: data modtaget, overblik opdateret, tal tjekket i hånden
-- [ ] 1 uge før: note sendt, sparring holdt
-- [ ] Efter mødet: skriv i pipeline-tabellen, hvad ledelsen brugte
-
-Påmindelsen:
-
-> Hej [navn]
->
-> Jeres kvartalsmøde er den [dato]. Hvis I sender [datasæt] senest [dato], er overblikket opdateret og noten klar en uge før.
->
-> Venlige hilsner
-> Anders
-
-Grænse: Kvartalet må højst tage 2 timer pr. kunde. Bliver det mere, er prisen forkert eller opgaven en anden.
-
 ## Pipeline
 
 Én linje pr. kunde. Opdateres efter hvert trin.
 
 | Kunde | Kontakt | Trin | Seneste | Næste skridt | Dato |
 |---|---|---|---|---|---|
-| Danske Landbrugsskoler | Christian | 2 (leveret gratis) | Oplæg 15/12 | Samtale om dashboard som deres eget + workshop | januar 2027 |
+| Danske Landbrugsskoler | Christian | Opstart (leveret gratis) | Oplæg 15/12 | Omgang 2: fælles overblik på sekretariatets tal + Kvartalet, ikke et lederforløb i dagtimerne | januar 2027 |
 
 ## Før første faktura
 
