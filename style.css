@@ -78,6 +78,7 @@ p { text-wrap: pretty; }
   backdrop-filter: saturate(1.4) blur(14px);
   border-bottom: 1px solid transparent;
   transition: border-color .3s;
+  overflow-x: clip; /* the wandering nav dot must not widen the page */
 }
 .site-head.scrolled { border-bottom-color: var(--rule); }
 .head-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
@@ -247,3 +248,22 @@ a.row b, .row b { font-weight: 800; letter-spacing: -.02em; }
 .rv { opacity: 0; transform: translateY(18px) rotate(-.5deg); transition: opacity .7s, transform .7s var(--ease); }
 .rv.in { opacity: 1; transform: none; }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; } }
+
+/* ---------- 3D figures (klodser.js). Without WebGL the element keeps whatever flat drawing is inside it ---------- */
+.stage { position: relative; -webkit-user-select: none; user-select: none; }
+.stage .klods { position: absolute; inset: 0; width: 100%; height: 100%; }
+.stage:has(.say) .klods { height: calc(100% - 24px); }
+.stage.is3d { cursor: grab; }
+.stage.is3d:active { cursor: grabbing; }
+.stage.is3d > svg { display: none; }
+.stage .say { position: absolute; left: 0; right: 0; bottom: 4px; text-align: center; font-size: 13px; line-height: 18px; font-weight: 700; color: var(--ink); pointer-events: none; }
+/* A figure that stays in view while the text beside it moves on, and changes with it */
+.follow { display: grid; gap: 18px; --on: var(--paper); }
+.follow > .stage { position: sticky; top: 62px; z-index: 5; height: 32vh; height: 32svh; min-height: 210px; background: var(--on); }
+.follow > .stage::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 22px; background: linear-gradient(var(--on), transparent); pointer-events: none; }
+.follow > .stage:not(.is3d) { display: none; }
+@media (min-width: 900px) {
+  .follow { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; align-items: start; }
+  .follow > .stage { order: 2; top: 100px; height: min(68vh, 560px); }
+  .follow > .stage::after { display: none; }
+}

@@ -41,6 +41,16 @@
 .chart .proj { fill: none; stroke: var(--ember); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .chart .ax { stroke: var(--ink); stroke-width: 2; }
 .chart text { font-size: 11px; fill: var(--graphite); }
+#view { height: clamp(230px, 34vh, 340px); display: none; }
+#view.is3d { display: block; }
+#view.is3d + svg { display: none; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 10px; font-size: 13px; color: var(--graphite); list-style: none; }
+.legend i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.legend .est { visibility: hidden; }
+.mode-understand .legend .est, .mode-decide .legend .est { visibility: visible; }
+.tag { position: absolute; left: 0; top: 0; background: var(--night); color: #fff; border-radius: 6px; padding: 5px 9px; font-size: 13px; line-height: 1.3; white-space: nowrap; pointer-events: none; opacity: 0; transition: opacity .2s; }
+.tag b { color: var(--cobalt); }
+.tag.on { opacity: 1; }
 .pin { position: absolute; transform: translate(-50%, -100%); background: var(--note); color: var(--ink); font-size: 13px; line-height: 1.35; padding: 7px 10px; width: 150px; box-shadow: 0 8px 18px -10px rgba(0,0,0,.5); opacity: 0; transition: opacity .4s, transform .4s var(--ease); pointer-events: none; }
 .pin::after { content: ""; position: absolute; left: 50%; bottom: -8px; margin-left: -8px; border: 8px solid transparent; border-bottom: 0; border-top-color: var(--note); }
 .mode-understand .pin { opacity: 1; transform: translate(-50%, calc(-100% - 6px)) rotate(-1.5deg); }
@@ -87,6 +97,9 @@
 @media (min-width: 760px) { .asklist { grid-template-columns: repeat(3, 1fr); gap: 24px; border-top: 0; } .asklist li { border-top: 2px solid var(--ink); border-bottom: 0; } }
 
 .process li { z-index: 1; }
+#how .follow { --on: var(--surface); margin-top: 12px; }
+#how .process { margin-top: 0; }
+@media (min-width: 900px) { #how .process li { min-height: 170px; } #how .follow > .stage { height: 420px; } }
 </style>
 <script>window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };</script>
 <script defer src="/_vercel/insights/script.js"></script>
@@ -124,9 +137,12 @@
     </div>
     <h3 id="dh" aria-live="polite">New sales are flat. Repeat customers bring in five times as much as in 2018.</h3>
     <div class="chart" id="chart">
+      <div class="stage" id="view"></div>
       <svg id="svg" viewBox="0 0 340 170" role="img" aria-label="Revenue per year, repeat customers and new sales"></svg>
       <div class="pin" id="pin">2021: the subscription launches.</div>
+      <div class="tag" id="tag" role="status"></div>
     </div>
+    <ul class="legend"><li><i style="background:var(--data-pale)"></i>New sales</li><li><i style="background:var(--ember)"></i>Repeat customers</li><li class="est"><i style="background:var(--cobalt)"></i>Estimate</li></ul>
     <div class="whatif">
       <label for="yr"><span>If the trend continues until</span><span id="yrv">2028</span></label>
       <input type="range" id="yr" min="2027" max="2032" value="2028">
@@ -141,12 +157,15 @@
 
   <section class="block sheet rv" id="how">
     <h2>How it runs</h2>
+    <div class="follow">
+    <div class="stage" id="steps"></div>
     <ol class="process" id="process">
       <li data-n="1"><b>A first conversation</b><span>What decision should this support, which questions keep coming back, and what must never be shown? No cost, no commitment.</span></li>
       <li data-n="2"><b>Your numbers on one page</b><span>I build it from the spreadsheets and reports you already have, in whatever shape they are in. Headings state the findings, every figure is checked by hand, and I present it to the leadership. One fixed price, agreed before I start.</span></li>
       <li data-n="3"><b>Yours to keep</b><span>I hand the page over with a fixed spreadsheet and a short recipe, and you update it yourselves with AI. The first time, I sit next to you.</span></li>
       <li data-n="4"><b>An hour every quarter</b><span>The leadership team uses AI on its own figures and a real decision it is facing. One theme at a time, from checking the answers to testing what happens if a trend continues, until you no longer need me for it. The strategy stays yours.</span></li>
     </ol>
+    </div>
   </section>
 
   <section class="block why">
@@ -201,13 +220,55 @@
     const t = (x, s) => { const e = el('text', { x, y: base + 15 }); e.textContent = s; svg.appendChild(e); };
     t(0, '2018'); t(4 * (bw + gap), '2022'); t((years.length - 1) * (bw + gap) - 6, '2026');
     if (extra) t((n - 1) * (bw + gap) - 6, String(2026 + extra));
-    // pin over 2021
+    feed(extra, plan, slope);
+    // pin over 2021. In 3D the scene places it itself
+    if (view) return repeat[8] + slope * extra;
     const pin = document.getElementById('pin');
     const r = svg.getBoundingClientRect(), sx = r.width / W;
     pin.style.left = ((3 * (bw + gap) + bw / 2) * sx) + 'px';
     pin.style.top = ((base - h(newSales[3]) - h(repeat[3])) * sx) + 'px';
     return repeat[8] + slope * extra;
   }
+  // ---------- The same chart in 3D ----------
+  let view = null, steps = null, C = null, picked = -1, gain = '';
+  const tag = document.getElementById('tag'), pinEl = document.getElementById('pin');
+  function feed(extra, plan, slope) {
+    if (!view) return;
+    const v = { span: 9 + extra, k: 7 / (plan ? 235 : extra ? 240 + extra * 16 : 210), mark: trend.n + trend.r, markOn: plan ? 1 : 0 };
+    for (let y = 0; y < C.YEARS; y++) {
+      const known = y < 9; v['on' + y] = y < 9 + extra ? 1 : 0;
+      v['n' + y] = known ? newSales[y] : plan && y === 9 ? plan.n : 97; v['r' + y] = known ? repeat[y] : plan && y === 9 ? plan.r : repeat[8] + slope * (y - 8);
+    }
+    view.set(v);
+  }
+  function follow(s) { // labels sit on top of the bars they belong to
+    const put = (el, y, lift) => { const p = fig.spot(s.c, y), q = s.project(p.x, p.y, p.z); el.style.left = q.x + 'px'; el.style.top = q.y - lift + 'px'; };
+    put(pinEl, 3, 6);
+    const y = mode === 'decide' ? (gain ? 9 : -1) : picked;
+    tag.classList.toggle('on', y >= 0); if (y < 0) return;
+    tag.innerHTML = mode === 'decide' ? `<b>${gain}</b>` : y < 9 ? `<b>${2018 + y}</b> ${newSales[y]} new, ${repeat[y]} repeat` : `<b>${2018 + y}</b> about ${Math.round(s.goal.v['n' + y] + s.goal.v['r' + y])} in all`;
+    const p = fig.spot(s.c, y), q = s.project(p.x, p.y, p.z), w = tag.offsetWidth;
+    tag.style.transform = `translate(${Math.min(s.W - w, Math.max(0, q.x - w / 2))}px, ${Math.max(0, q.y - 40)}px)`;
+  }
+  let fig = null;
+  import('/figurer.js').then(async F => {
+    const { createStage } = await import('/klodser.js');
+    C = F;
+    const box = document.getElementById('view'); box.style.display = 'block';
+    fig = F.chart(2018, 9, Math.min(24, Math.max(13, box.clientWidth / box.clientHeight * 7)));
+    view = createStage(box, [fig], { on: '--surface', tap: false, onframe: s => follow(s) });
+    if (!view) { box.style.display = ''; return; }
+    render();
+    let x0 = 0, y0 = 0;
+    box.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
+    box.addEventListener('click', e => { // tap a year to read its numbers
+      if (Math.hypot(e.clientX - x0, e.clientY - y0) > 8) return;
+      const x = e.clientX - box.getBoundingClientRect().left, n = view.goal.v.span; let best = 0, d = 1e9;
+      for (let y = 0; y < n; y++) { const p = fig.spot(view.c, y), q = view.project(p.x, p.y / 2, 0); if (Math.abs(q.x - x) < d) { d = Math.abs(q.x - x); best = y; } }
+      picked = picked === best ? -1 : best; view.dirty = true; view.set({});
+    });
+    steps = createStage(document.getElementById('steps'), [F.talk(), F.page(), F.key(), F.round()], { on: '--surface' }); line();
+  }).catch(e => console.warn('3D chart unavailable:', e));
   const heads = {
     see: 'New sales are flat. Repeat customers bring in five times as much as in 2018.',
     decide: 'Two or three moves, each followed on this page next quarter.'
@@ -223,7 +284,7 @@
     else setHead(heads[mode]);
   }
   document.querySelectorAll('.tabs button').forEach(b => b.addEventListener('click', () => {
-    mode = b.dataset.mode;
+    mode = b.dataset.mode; picked = -1;
     document.querySelectorAll('.tabs button').forEach(x => x.setAttribute('aria-selected', x === b));
     demo.classList.remove('mode-see', 'mode-understand', 'mode-decide'); demo.classList.add('mode-' + mode);
     render();
@@ -241,9 +302,10 @@
     const on = [...document.querySelectorAll('#moves button')].map(b => b.getAttribute('aria-pressed') === 'true');
     const p = { n: trend.n, r: trend.r };
     on.forEach((x, i) => { if (x) { p.n += effects[i].n; p.r += effects[i].r; } });
-    draw(1, p);
     const total = Math.round(p.n + p.r), base0 = Math.round(trend.n + trend.r), k = on.filter(Boolean).length;
-    if (!k) { setHead(`If nothing changes, 2027 lands around DKK ${base0} m. Pick the moves to try.`); plan.textContent = 'The dashed bar is next year. Pick a move and watch it change.'; return; }
+    gain = k ? `+${total - base0} m` : '';
+    draw(1, p);
+    if (!k) { setHead(`If nothing changes, 2027 lands around DKK ${base0} m. Pick the moves to try.`); plan.textContent = view ? 'The line is 2027 if nothing changes. Pick a move and see if the bar gets past it.' : 'The dashed bar is next year. Pick a move and watch it change.'; return; }
     setHead(`With ${k === 1 ? 'this move' : 'these ' + k + ' moves'}, 2027 lands around DKK ${total} m, ${total - base0} m more than doing nothing.`);
     plan.textContent = 'Estimate: ' + effects.filter((_, i) => on[i]).map(e => e.say).join('; ') + '. Each move gets its own line on next quarter\'s page, so you see if it worked.';
   }
@@ -256,11 +318,13 @@
 
   // Process line follows the scroll
   const proc = document.getElementById('process'), lis = proc.querySelectorAll('li');
-  const line = () => {
-    const r = proc.getBoundingClientRect(), mid = innerHeight * .65;
+  function line() {
+    const r = proc.getBoundingClientRect(), mid = innerHeight * .7;
     proc.style.setProperty('--p', Math.min(1, Math.max(0, (mid - r.top) / r.height)));
     lis.forEach(li => li.classList.toggle('done', li.getBoundingClientRect().top < mid));
-  };
+    const k = Math.max(0, proc.querySelectorAll('.done').length - 1);
+    steps?.go(k);
+  }
   addEventListener('scroll', line, { passive: true }); line();
 })();
 </script>

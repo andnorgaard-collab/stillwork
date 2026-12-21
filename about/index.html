@@ -26,13 +26,14 @@
 @media (prefers-color-scheme: dark) { .mk, .mk2 { background-image: linear-gradient(transparent 86%, var(--cobalt) 86%, var(--cobalt) 96%, transparent 96%); } }
 @media (prefers-reduced-motion: reduce) { .mk, .mk2 { animation: none; background-size: 100% 100%; } }
 
-/* The route: a rail with a rider that follows the scroll */
-.route { position: relative; margin-top: clamp(48px, 8vh, 80px); padding-left: 36px; display: grid; gap: 22px; max-width: 760px; }
+/* The route: the same blocks become the next stop as you scroll */
+.journey { margin-top: clamp(28px, 5vh, 56px); }
+.route { position: relative; padding-left: 36px; display: grid; gap: 22px; }
 .rail { position: absolute; left: 10px; top: 0; bottom: 0; width: 3px; background: var(--rule); border-radius: 3px; }
 .rail .fill { position: absolute; left: 0; top: 0; width: 100%; height: calc(var(--p, 0) * 100%); background: var(--ember); border-radius: 3px; }
 .rail .rider { position: absolute; left: 50%; top: calc(var(--p, 0) * 100%); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--cobalt); box-shadow: 0 0 0 4px var(--paper), 0 0 0 6px var(--cobalt); }
-.stop { position: relative; opacity: .35; transform: translateX(14px) scale(.98); transition: opacity .5s, transform .6s var(--ease); }
-.stop.on { opacity: 1; transform: none; }
+.stop { position: relative; opacity: .45; transition: opacity .5s; }
+.stop.on { opacity: 1; }
 .stop::before { content: ""; position: absolute; left: -33px; top: 30px; width: 11px; height: 11px; border-radius: 50%; background: var(--surface); border: 3px solid var(--rule); transition: border-color .3s, background .3s; }
 .stop.on::before { border-color: var(--ember); background: var(--ember); }
 .stop .when { font-size: 13px; font-weight: 800; color: var(--ember); }
@@ -40,21 +41,8 @@
 .stop img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 6px; margin-top: 14px; }
 .stop p { margin-top: 12px; color: var(--graphite); }
 .stop p a { color: var(--ink); font-weight: 700; }
-@media (prefers-reduced-motion: reduce) { .stop { opacity: 1; transform: none; } }
-
-/* Blinded kits shuffle: A and B are hidden behind the same box */
-.kits { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 14px; }
-.kits i { font-style: normal; aspect-ratio: 1; display: grid; place-items: center; border-radius: 6px; font-weight: 900; font-size: 18px; background: var(--night); color: transparent; position: relative; transition: color .3s, background .3s, transform .5s var(--ease); }
-.kits i::after { content: "?"; position: absolute; color: var(--cobalt); transition: opacity .3s; }
-.kits.peek i { background: var(--tint); color: var(--ink); }
-.kits.peek i::after { opacity: 0; }
-
-/* Stillwork bars grow when the stop is reached */
-.mini { display: flex; align-items: flex-end; gap: 6px; height: 90px; margin-top: 14px; border-bottom: 2px solid var(--ink); }
-.mini i { flex: 1; height: var(--h); background: var(--ember); transform-origin: bottom; transform: scaleY(.05); transition: transform .8s var(--ease); }
-.mini i:nth-child(-n+3) { background: var(--data-pale); }
-.stop.on .mini i { transform: none; }
-.mini i:nth-child(2) { transition-delay: .05s; } .mini i:nth-child(3) { transition-delay: .1s; } .mini i:nth-child(4) { transition-delay: .15s; } .mini i:nth-child(5) { transition-delay: .2s; } .mini i:nth-child(6) { transition-delay: .25s; } .mini i:nth-child(7) { transition-delay: .3s; }
+@media (min-width: 900px) { .route { gap: 16vh; } }
+@media (prefers-reduced-motion: reduce) { .stop { opacity: 1; } }
 
 .block { margin-top: clamp(56px, 10vh, 96px); max-width: 760px; }
 .good { list-style: none; display: grid; gap: 12px; margin-top: 16px; }
@@ -66,6 +54,7 @@
 
 .off { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 16px; }
 .off > div { display: flex; flex-direction: column; }
+.off .stage { height: 190px; margin: -10px -10px 8px; }
 .off svg { width: 120px; height: 64px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; margin-bottom: 10px; overflow: visible; }
 .off b { font-weight: 900; font-size: 20px; letter-spacing: -.02em; }
 .off span { color: var(--graphite); font-size: 15px; }
@@ -103,7 +92,9 @@
     <p class="lead">I'm Anders. I like taking something messy and making it work: a process nobody quite understands, a project with too many moving parts, a tool that almost does the job.</p>
   </section>
 
-  <section class="route" id="route" aria-label="The route so far">
+  <section class="follow journey" aria-label="The route so far">
+    <div class="stage" id="stage"><p class="say" id="say"></p></div>
+    <div class="route" id="route">
     <div class="rail" aria-hidden="true"><i class="fill"></i><b class="rider"></b></div>
     <article class="stop sheet">
       <span class="when">2015 to 2017</span>
@@ -120,15 +111,14 @@
     <article class="stop sheet">
       <span class="when">Now, by day</span>
       <h2>Clinical trial software</h2>
-      <div class="kits" aria-hidden="true"><i>A</i><i>B</i><i>A</i><i>B</i><i>B</i><i>A</i></div>
       <p>I build and validate RTSM systems in pharma: the IRT software that randomises patients, keeps trials blinded and makes sure the right medicine reaches the right site at the right time. Everything under GxP, where every click is documented and nothing is left to chance.</p>
     </article>
     <article class="stop sheet">
       <span class="when">Now, the rest of the time</span>
       <h2>Stillwork</h2>
-      <div class="mini" aria-hidden="true"><i style="--h:40%"></i><i style="--h:46%"></i><i style="--h:38%"></i><i style="--h:55%"></i><i style="--h:63%"></i><i style="--h:72%"></i><i style="--h:84%"></i></div>
       <p>Numbers on one page for leadership teams, small tools, and games for my two daughters. <a href="/consulting/">Data and AI for leadership</a> or <a href="/work/">everything I've made</a>.</p>
     </article>
+    </div>
   </section>
 
   <section class="block">
@@ -143,9 +133,9 @@
   <section class="block">
     <div class="label">Off the clock</div>
     <div class="off">
-      <div class="sheet rv"><svg class="bike" viewBox="0 0 120 64" aria-hidden="true"><g class="wh"><circle cx="26" cy="42" r="18"/><path d="M26 24v36M8 42h36M13 29l26 26M39 29 13 55"/></g><g class="wh"><circle cx="94" cy="42" r="18"/><path d="M94 24v36M76 42h36M81 29l26 26M107 29 81 55"/></g><path d="M26 42 46 18h34l14 24M46 18l14 24h20M60 42 80 18M42 12h10M76 12h10"/></svg><b>Gravel bike</b><span>The long way to most places.</span></div>
-      <div class="sheet rv"><svg class="house" viewBox="0 0 120 64" aria-hidden="true"><path d="M20 60V30L60 6l40 24v30z"/><path class="door" d="M52 60V40h16v20"/><path class="brick" d="M28 52h12M80 46h12M30 40h8"/></svg><b>An old house in Copenhagen</b><span>Being renovated, slowly.</span></div>
-      <div class="sheet rv"><svg class="cup" viewBox="0 0 120 64" aria-hidden="true"><path class="steam" d="M48 18c-6-6 6-8 0-14M60 18c-6-6 6-8 0-14M72 18c-6-6 6-8 0-14"/><path d="M38 26h44v14c0 12-8 20-22 20S38 52 38 40z"/><path d="M82 30c10 0 10 14 0 14"/></svg><b>Coffee</b><span>Made slightly too carefully.</span></div>
+      <div class="sheet rv"><div class="stage" data-fig="bike"><svg class="bike" viewBox="0 0 120 64" aria-hidden="true"><g class="wh"><circle cx="26" cy="42" r="18"/><path d="M26 24v36M8 42h36M13 29l26 26M39 29 13 55"/></g><g class="wh"><circle cx="94" cy="42" r="18"/><path d="M94 24v36M76 42h36M81 29l26 26M107 29 81 55"/></g><path d="M26 42 46 18h34l14 24M46 18l14 24h20M60 42 80 18M42 12h10M76 12h10"/></svg></div><b>Gravel bike</b><span>The long way to most places.</span></div>
+      <div class="sheet rv"><div class="stage" data-fig="house"><svg class="house" viewBox="0 0 120 64" aria-hidden="true"><path d="M20 60V30L60 6l40 24v30z"/><path class="door" d="M52 60V40h16v20"/><path class="brick" d="M28 52h12M80 46h12M30 40h8"/></svg></div><b>An old house in Copenhagen</b><span>Being renovated, slowly.</span></div>
+      <div class="sheet rv"><div class="stage" data-fig="cup"><svg class="cup" viewBox="0 0 120 64" aria-hidden="true"><path class="steam" d="M48 18c-6-6 6-8 0-14M60 18c-6-6 6-8 0-14M72 18c-6-6 6-8 0-14"/><path d="M38 26h44v14c0 12-8 20-22 20S38 52 38 40z"/><path d="M82 30c10 0 10 14 0 14"/></svg></div><b>Coffee</b><span>Made slightly too carefully.</span></div>
     </div>
   </section>
 
@@ -169,21 +159,23 @@
 <script class="page">
 (() => {
   document.querySelectorAll('.good svg path').forEach(p => p.setAttribute('pathLength', '1'));
-  const route = document.getElementById('route'), stops = route.querySelectorAll('.stop');
-  const kits = route.querySelector('.kits');
+  const route = document.getElementById('route'), stops = [...route.querySelectorAll('.stop')], say = document.getElementById('say');
+  const lines = ['An old postal van, made to work', 'Twelve people, one table', 'Which is A and which is B? Tap to unblind', 'The numbers, on one page'];
+  let stage = null, at = -1;
   const tick = () => {
-    const r = route.getBoundingClientRect(), mid = innerHeight * .6;
+    const r = route.getBoundingClientRect(), mid = innerHeight * (innerWidth < 900 ? .74 : .6);
     route.style.setProperty('--p', Math.min(1, Math.max(0, (mid - r.top) / r.height)));
-    stops.forEach(s => s.classList.toggle('on', s.getBoundingClientRect().top < mid));
+    let k = 0; stops.forEach((s, i) => { const on = s.getBoundingClientRect().top < mid; s.classList.toggle('on', on); if (on) k = i; });
+    if (k !== at) { at = k; say.textContent = lines[k]; stage?.go(k); }
   };
   addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
-  // Tap the kits to unblind them for a moment, then they shuffle and hide again
-  if (kits) {
-    const shuffle = () => [...kits.children].sort(() => Math.random() - .5).forEach(k => kits.appendChild(k));
-    kits.addEventListener('click', () => { kits.classList.add('peek'); setTimeout(() => { kits.classList.remove('peek'); shuffle(); }, 1200); });
-    kits.setAttribute('title', 'Tap to unblind');
-    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(() => { if (!document.hidden) shuffle(); }, 2600);
-  }
+  import('/figurer.js').then(async F => {
+    const { createStage } = await import('/klodser.js');
+    // One set of blocks for the whole route: van, table, blinded kits, page
+    stage = createStage(document.getElementById('stage'), [F.truck(), F.table(), F.kits(), F.page()], { start: Math.max(0, at) });
+    tick(); if (stage) stage.go(at);
+    document.querySelectorAll('.off .stage').forEach(el => createStage(el, [el.dataset.fig === 'cup' ? F.cup(false) : F[el.dataset.fig]()], { on: '--surface' }));
+  }).catch(e => console.warn('3D figures unavailable:', e));
 })();
 </script>
 </body>

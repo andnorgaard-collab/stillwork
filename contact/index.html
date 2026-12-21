@@ -23,6 +23,13 @@
 @media (prefers-color-scheme: dark) { .mk { background-image: linear-gradient(transparent 86%, var(--cobalt) 86%, var(--cobalt) 96%, transparent 96%); } }
 @media (prefers-reduced-motion: reduce) { .mk { animation: none; background-size: 100% 100%; } }
 .writer { margin-top: clamp(36px, 6vh, 56px); max-width: 720px; }
+.writer .stage { height: 230px; margin-top: 6px; }
+.writer .stage:not(.is3d) { display: none; }
+@media (min-width: 900px) {
+  .writer { max-width: none; display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); column-gap: 40px; }
+  .writer > * { grid-column: 1; }
+  .writer .stage { grid-column: 2; grid-row: 1 / span 5; height: 100%; min-height: 380px; }
+}
 .writer h2 { font-size: clamp(24px, 4vw, 32px); }
 .topics { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .topics button { font: inherit; font-size: 15px; font-weight: 700; border: 2px solid var(--rule); background: var(--surface); color: var(--ink); padding: 8px 14px; border-radius: 99px; cursor: pointer; transition: all .2s; }
@@ -62,6 +69,7 @@
       <button aria-pressed="false" data-t="idea">An idea or a tool</button>
       <button aria-pressed="false" data-t="hi">Just saying hi</button>
     </div>
+    <div class="stage" id="stage"></div>
     <div class="note"><p id="msg" aria-live="polite"></p></div>
     <div class="actions">
       <button class="btn" id="copy" type="button">Copy the text</button>
@@ -89,6 +97,9 @@
     idea: "Hi Anders,\nI have an idea for a small tool and wondered if you would like to hear about it.",
     hi: "Hi Anders,\nI came across stillwork.dk and wanted to say hi."
   };
+  // The figure shows the topic you picked, and becomes a paper plane when the text is copied
+  const order = ['board', 'ai', 'idea', 'hi'], SENT = 4;
+  let stage = null, back = 0;
   const msg = document.getElementById('msg');
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let timer = 0, current = 'board';
@@ -104,14 +115,18 @@
   }
   document.querySelectorAll('.topics button').forEach(b => b.addEventListener('click', () => {
     document.querySelectorAll('.topics button').forEach(x => x.setAttribute('aria-pressed', x === b));
-    current = b.dataset.t; type(texts[current]);
+    current = b.dataset.t; type(texts[current]); clearTimeout(back); stage?.go(order.indexOf(current));
   }));
   const copied = document.getElementById('copied');
   document.getElementById('copy').addEventListener('click', async () => {
-    try { await navigator.clipboard.writeText(texts[current]); copied.textContent = 'Copied'; }
+    try { await navigator.clipboard.writeText(texts[current]); copied.textContent = 'Copied. Now paste it on LinkedIn'; stage?.go(SENT); clearTimeout(back); back = setTimeout(() => stage?.go(order.indexOf(current)), 9000); }
     catch { copied.textContent = 'Select the text and copy it'; }
-    copied.classList.add('on'); setTimeout(() => copied.classList.remove('on'), 1800);
+    copied.classList.add('on'); setTimeout(() => copied.classList.remove('on'), 5000);
   });
+  import('/figurer.js').then(async F => {
+    const { createStage } = await import('/klodser.js');
+    stage = createStage(document.getElementById('stage'), [F.page(), F.robot(), F.bulb(), F.hand(), F.plane()], { on: '--surface', start: order.indexOf(current) });
+  }).catch(e => console.warn('3D figures unavailable:', e));
   // Start typing when the note comes into view
   const io = new IntersectionObserver(es => { if (es[0].isIntersecting) { type(texts[current]); io.disconnect(); } });
   io.observe(msg);
