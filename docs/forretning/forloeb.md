@@ -2,53 +2,64 @@
 
 Sådan sælges og leveres pakken til ledelser, så hvert forløb kan gentages. Metoden for selve dataarbejdet står i `docs/konsulent-metode.md`. Filen her handler om salget og rammerne om det. Den udgives ikke.
 
-Senest gennemgået: 21. december 2026. Forenklet til én pakke efter erfaringerne fra landbrugsskolerne (se metoden). Samme dag kom oplægget ved første møde og AI-læringen tilbage, fordi det er den del, Anders synes er spændende.
+Senest gennemgået: 21. december 2026. Samme dag blev modellen vendt: læringen er det faste produkt, og overblikket er indgangen, som kunden selv holder ved lige.
 
 ## Grundtanken
 
-Kvartalet er produktet. Alt før det er opstarten. Der sælges én pakke med et års binding, ikke fem trin og ikke timer. Anders har et fuldtidsjob og ca. 5 timer om ugen, så dagtimerne er den knappeste ressource.
+**Læringen er produktet. Overblikket er indgangen.** Ledelsen lærer at bruge AI på deres egne tal og beslutninger. Overblikket bygges i opstarten og overdrages, så kunden selv holder det ved lige med AI. Anders laver ikke dataopdateringer pr. kunde.
 
-Pakken har to ben, som hører sammen: **overblikket** (tallene på én side, holdt opdateret) og **AI-læringen** (ledelsen lærer selv at bruge AI på deres egne tal). Læringen sker i oplægget ved første møde og i hver kvartalssession, ikke som et kursus ved siden af. Hjælp til selvhjælp: efter et år skal ledelsen selv kunne stille AI spørgsmålene.
+Hvorfor sådan:
+- Det er den del, Anders er bedst til og får energi af: at udvikle mennesker og formidle AI til ledere.
+- Dataopdateringer er drift med frister, der følger kundernes kalender. Det skalerer dårligt ved siden af et fuldtidsjob.
+- Læringsmøderne har ét fælles tema pr. kvartal for alle kunder. Ét forløb forberedes og holdes mange gange.
+- Det, der gør det anderledes end et AI-kursus for ledere, er, at der arbejdes på kundens egne tal og rigtige beslutninger. Derfor bliver overblikket i pakken.
 
-## Pakken: "Ledelsens tal"
+Der sælges én pakke med et års binding, ikke timer. Anders har ca. 5 timer om ugen, og dagtimerne er den knappeste ressource.
+
+## Pakken: "AI i ledelsen"
 
 | Del | Hvad kunden får | Pris (ekskl. moms) | Anders' tid |
 |---|---|---|---|
 | Afklaring | 20 minutter i telefon eller på video | Gratis | 30 min |
 | Første møde | Oplægget "AI i ledelsen, på jeres emne": 45 minutter for ledelsen, med version 0.1 på offentlige tal vist live | Gratis | 3 timer + mødet |
-| Opstart | Overblik på én side på egne data, fast regneark til fremtidige tal, oplæg for ledelsen på deres egne tal, ledelsens egen opskrift (de spørgsmål og prompts, de kan bruge selv) | 15.000 kr. | 15 til 20 timer |
-| Kvartalet | Nye tal hvert kvartal, note på en halv side, 45 minutters arbejdssession på video, hvor ledelsen selv spørger AI om de nye tal | 2.500 kr. pr. kvartal | 2,5 til 3 timer pr. kvartal |
+| Opstart | Overblik på én side på egne data, oplæg for ledelsen på deres egne tal, overdragelse: fast regneark, opskrift og en session, hvor de selv opdaterer overblikket med AI | 15.000 kr. | 18 til 22 timer |
+| Kvartalet | Læringsmøde på 60 minutter på video med ledelsen. Ét tema pr. kvartal, en rigtig beslutning fra dem som eksempel, en lille opgave til næste gang | 2.500 kr. pr. kvartal | ca. 1,5 time pr. kunde + ca. 3 timer pr. tema i alt |
 
-**Første år: 25.000 kr.** (opstart + fire kvartaler). Der er 12 måneders binding. Derefter kører Kvartalet videre, faktureres årligt (10.000 kr.) og kan opsiges til hvert årsskifte.
+**Første år: 25.000 kr.** (opstart + fire læringsmøder). Der er 12 måneders binding. Derefter kører Kvartalet videre med et nyt års temaer, faktureres årligt (10.000 kr.) og kan opsiges til hvert årsskifte.
 
 **Workshop "Fra tal til retning" kun på forespørgsel:** 12.000 kr. (10.000 kr. i det første år). Det er en halv dag i dagtimerne, så den sælges ikke aktivt.
 
 ### Regnestykket
 
-Med 5 timer om ugen og ca. 6 nye kunder om året:
+Med 5 timer om ugen (ca. 230 timer om året):
 
-- Første år pr. kunde: ca. 30 timer, 25.000 kr. Derefter ca. 12 timer, 10.000 kr. om året.
-- Første møder: ca. 10 om året (ikke alle bliver kunder), ca. 5 timer hver med transport. Det er ca. 50 timer og 5 halve fridage om året.
-- Der er ca. 230 timer om året. Det rækker til ca. 5 nye kunder om året og ca. 10 faste kunder i alt. Derefter er der ikke tid til flere, uden at prisen stiger eller noget andet går.
+- Første møder: ca. 10 om året (ikke alle bliver kunder), ca. 5 timer hver med transport. Ca. 50 timer og 5 halve fridage. Sig ja til højst ét om måneden.
+- Opstarter: ca. 5 om året à ca. 20 timer. Ca. 100 timer.
+- Kvartalet: ca. 6 timer pr. kunde om året plus ca. 12 timer til fire temaer, som deles af alle. Ved 10 kunder ca. 72 timer.
+- Det rækker til ca. 5 nye kunder om året og 10 til 12 faste. Kvartalet giver ca. 1.650 kr. i timen, fordi der ikke er dataarbejde.
 - År 1 (5 kunder): ca. 125.000 kr. Fast grundindtægt ved 10 kunder: ca. 100.000 kr. om året.
 
-AI-læringen koster ca. én kunde mindre om året og et lavere loft end uden den. Det er prisen for at have den del med, der er sjovest. Det hele står og falder med, om der kommer fem nye kunder om året gennem netværket. Prisen gennemgås igen efter de første tre kunder.
+Det hele står og falder med to ting: at der kommer fem nye kunder om året gennem netværket, og at der hvert år er temaer til et nyt år, så kunderne bliver. Prisen gennemgås igen efter de første tre kunder.
 
 ### Hvor går grænsen for det gratis
 
-Det første møde må vise, hvad der er muligt. Den må ikke løse kundens opgave.
+Det første møde må vise, hvad der er muligt. Det må ikke løse kundens opgave.
 
 - **Gratis:** oplægget og version 0.1 på offentlige tal, vist på skærmen.
 - **Ikke gratis:** arbejde på kundens egne data, et overblik, de kan beholde, og konkrete anbefalinger til deres situation.
 - Version 0.1 gives ikke væk som link. Kunden får et resumé på én side.
 
+### Overdragelsen
+
+Efter opstarten ejer kunden overblikket og står selv inde for tallene. Det står i tilbuddet. Overdragelsen er den første øvelse i læringen:
+
+- **Det faste regneark** med de kolonner, overblikket bruger. Brud i data (nye opgørelser, nye enheder) skrives i en fane til noter.
+- **Opskriften:** de trin og prompts, der opdaterer overblikket fra regnearket, og de tjek, de skal lave bagefter (summer, sammenlign med sidste kvartal, se efter brud).
+- **En session på 45 minutter,** hvor en fra ledelsen eller sekretariatet selv opdaterer overblikket, mens Anders ser på.
+
 ### Hvorfor læringen ikke gør Anders overflødig
 
-Hvis ledelsen lærer at bruge AI selv, kan de så undvære Kvartalet? Delvist, og det er i orden. Det, de køber hvert kvartal, er, at tallene er samlet, tjekket i hånden og klar før mødet, og at nogen sætter tid af til at kigge på dem med dem. Den del lærer de ikke væk. Mister en kunde Kvartalet, fordi de kan det hele selv, er det den bedste reference, Stillwork kan få.
-
-### Det faste regneark
-
-Det er det, der gør Kvartalet til en time eller to og ikke en weekend. I opstarten laves et regneark med de kolonner, overblikket bruger, og kunden udfylder det samme ark hvert kvartal. Brud i data (nye opgørelser, nye enheder) skrives ind i en fane til noter.
+Hvis ledelsen lærer at bruge AI selv, kan de så undvære Kvartalet? Delvist, og det er i orden. Det, de køber, er et fast tidspunkt hvert kvartal, hvor ledelsen samlet bliver lidt bedre og bruger det på en rigtig beslutning, og et nyt tema hver gang. Mister en kunde Kvartalet, fordi de kan det hele selv, er det den bedste reference, Stillwork kan få.
 
 ## Kontakt
 
@@ -140,9 +151,8 @@ Sendes senest to hverdage efter oplægget.
 > **Det, I får det første år**
 > - Et overblik over [emne] på én side, bygget på jeres egne tal fra [periode].
 > - Et oplæg på 45 minutter for ledelsen den [dato].
-> - Et fast regneark, så I kan sende nye tal på samme måde hver gang.
-> - Jeres egen opskrift: de spørgsmål og prompts, I selv kan bruge på tallene.
-> - Kvartalet: nye tal i overblikket fire gange, en kort note og en arbejdssession på 45 minutter før hvert kvartalsmøde, hvor I selv bruger AI på de nye tal. Efter et år kan I gøre det selv.
+> - Overdragelse: et fast regneark, en opskrift og en session, hvor I selv lærer at opdatere overblikket med AI.
+> - Kvartalet: fire læringsmøder på 60 minutter, hvor ledelsen arbejder med AI på jeres egne tal og beslutninger. Ét tema pr. gang.
 >
 > **Det, I sender**
 > [Datasæt], senest [dato]. Vi aftaler på forhånd, hvad der må vises.
@@ -151,42 +161,56 @@ Sendes senest to hverdage efter oplægget.
 > Data modtaget [dato] · første udkast [dato] · oplæg [dato] · første kvartal [dato].
 >
 > **Pris**
-> 25.000 kr. ekskl. moms for det første år: 15.000 kr. i opstart (halvdelen ved accept, resten efter oplægget) og 2.500 kr. pr. kvartal. Aftalen løber i 12 måneder. Derefter fortsætter Kvartalet til 10.000 kr. om året, faktureret årligt, og kan opsiges til hvert årsskifte.
+> 25.000 kr. ekskl. moms for det første år: 15.000 kr. i opstart (halvdelen ved accept, resten efter oplægget) og 2.500 kr. pr. kvartal. Aftalen løber i 12 måneder. Derefter fortsætter Kvartalet med nye temaer til 10.000 kr. om året, faktureret årligt, og kan opsiges til hvert årsskifte.
 >
 > **Rettigheder**
-> Data og det færdige overblik er jeres. Stillwork må genbruge metode, design og kode hos andre kunder, men aldrig jeres tal. Jeres navn nævnes kun, hvis I siger ja.
+> Data og det færdige overblik er jeres, og efter overdragelsen står I selv inde for tallene. Stillwork må genbruge metode, design og kode hos andre kunder, men aldrig jeres tal. Jeres navn nævnes kun, hvis I siger ja.
 >
 > Anders Nørgaard-Carlsen · Stillwork · stillwork.dk · CVR [nummer]
 
 ## Opstarten
 
-Følger metoden i `docs/konsulent-metode.md`, trin 3 til 5. Materialet låses to dage før oplægget. Oplægget på kundens egne tal holdes på video sidst på eftermiddagen, medmindre kunden betaler for, at det er fysisk. Det første møde var det fysiske.
+Følger metoden i `docs/konsulent-metode.md`, trin 3 til 5, og slutter med overdragelsen (se ovenfor). Materialet låses to dage før oplægget. Oplægget på kundens egne tal holdes på video sidst på eftermiddagen, medmindre kunden betaler for, at det er fysisk. Det første møde var det fysiske.
 
-## Kvartalet
+## Kvartalet: læringsmøderne
 
-Det, kunden får hvert kvartal:
+60 minutter på video med ledelsen, gerne sidst på eftermiddagen. Samme tema hos alle kunder i samme kvartal, så forberedelsen deles.
 
-1. Nye tal ind i overblikket (kunden udfylder det faste regneark, Anders opdaterer).
-2. En note på en halv side: hvad har flyttet sig, og følger trækkene planen?
-3. En arbejdssession på 45 minutter på video med direktøren og gerne én til fra ledelsen før kvartalsmødet. Ledelsen styrer: de stiller AI deres egne spørgsmål til de nye tal, Anders hjælper og retter. Det, der virker, skrives ind i deres opskrift. Første kvartal styrer Anders mest, fjerde kvartal styrer de det hele.
+Hvert møde:
 
-Rytmen:
+| Minutter | Hvad |
+|---|---|
+| 10 | Hvordan gik opgaven fra sidst? Hvad brugte de AI til siden sidst? |
+| 15 | Kvartalets tema: én ting, vist på deres eget overblik |
+| 25 | Prøv selv: ledelsen tager en rigtig beslutning med, og de arbejder med den sammen med AI. Anders hjælper og retter |
+| 10 | Opgaven til næste gang, og hvad der skal i deres opskrift |
 
-- [ ] 3 uger før kvartalsmødet: påmindelse om data
-- [ ] 2 uger før: data modtaget, overblik opdateret, tal tjekket i hånden
-- [ ] 1 uge før: note sendt, arbejdssession holdt, opskriften opdateret
-- [ ] Efter mødet: skriv i pipeline-tabellen, hvad ledelsen brugte
+### Temaerne det første år (skitse)
+
+| Kvartal | Tema | Hvad de kan bagefter |
+|---|---|---|
+| 1 | Kan vi stole på det? | Tjekke AI's svar mod tallene, se brud og fejl, vide hvornår svaret er et udkast |
+| 2 | Spørg tallene | Give AI et ordentligt opdrag om deres egen beslutning og finde det, tallene ikke kan svare på |
+| 3 | Hvad nu hvis | Lave to til tre scenarier før en investering eller et budget og fremlægge dem for resten af ledelsen |
+| 4 | Gem og del opskriften | Gemme det, der virker, som faste opskrifter, give det videre i organisationen og vælge næste års fokus |
+
+Rytmen pr. kvartal:
+
+- [ ] 4 uger før: temaet forberedt én gang (ca. 3 timer), med et generisk eksempel
+- [ ] 2 uger før: påmindelse til hver kunde: "tag en rigtig beslutning med"
+- [ ] Mødet holdt, opgave sendt samme dag
+- [ ] Skriv i pipeline-tabellen, hvad ledelsen tog med
 
 Påmindelsen:
 
 > Hej [navn]
 >
-> Jeres kvartalsmøde er den [dato]. Hvis I sender det udfyldte regneark senest [dato], er overblikket opdateret og noten klar en uge før.
+> Vi ses den [dato] til kvartalets læringsmøde. Temaet er [tema]. Tag gerne en beslutning med, som I står med lige nu, så arbejder vi med den.
 >
 > Venlige hilsner
 > Anders
 
-Grænse: Kvartalet må højst tage 3 timer pr. kunde. Bliver det mere, er regnearket eller prisen forkert, eller også er opgaven en anden.
+Grænse: Kvartalet må højst tage 2 timer pr. kunde ud over den fælles forberedelse. Bliver det mere, er det fordi Anders er gået tilbage til at lave deres dataarbejde.
 
 ## Workshop "Fra tal til retning" (kun på forespørgsel)
 
@@ -200,7 +224,7 @@ Grænse: Kvartalet må højst tage 3 timer pr. kunde. Bliver det mere, er regnea
 | 1:30 | Pause | |
 | 1:45 | Scenarier | To eller tre "hvad nu hvis": fortsætter udviklingen, vender den, hvad gør vi så? |
 | 2:30 | Træk | Hver gruppe foreslår ét træk. Fælles valg af 2 til 3 |
-| 3:15 | Opfølgning | Hvordan ser vi, om trækkene virker? Det bliver det, Kvartalet følger |
+| 3:15 | Opfølgning | Hvordan ser vi, om trækkene virker? Det bliver eksemplerne i Kvartalets læringsmøder |
 
 Notatet på 2 sider (sendes inden for en uge): spørgsmålet, de tre vigtigste fund, de valgte træk, hvad der skal måles.
 
@@ -212,7 +236,7 @@ Anders leder workshoppen. Ledelsen ejer strategien. Målet er hjælp til selvhj�
 
 | Kunde | Kontakt | Trin | Seneste | Næste skridt | Dato |
 |---|---|---|---|---|---|
-| Danske Landbrugsskoler | Christian | Opstart (leveret gratis) | Oplæg 15/12 | Omgang 2: fælles overblik på sekretariatets tal + Kvartalet, ikke et lederforløb i dagtimerne | januar 2027 |
+| Danske Landbrugsskoler | Christian | Opstart (leveret gratis) | Oplæg 15/12 | Omgang 2: fælles overblik på sekretariatets tal, overdraget, + læringsmøder for ledelsen på video, ikke et lederforløb i dagtimerne | januar 2027 |
 
 ## Før første faktura
 
