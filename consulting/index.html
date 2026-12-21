@@ -37,6 +37,7 @@
 .chart .bar { transition: height .6s var(--ease), y .6s var(--ease), opacity .4s; }
 .chart .y { fill: var(--ember); }
 .chart .a { fill: var(--data-pale); }
+.chart .planbar { opacity: .6; }
 .chart .proj { fill: none; stroke: var(--ember); stroke-width: 1.5; stroke-dasharray: 3 3; }
 .chart .ax { stroke: var(--ink); stroke-width: 2; }
 .chart text { font-size: 11px; fill: var(--graphite); }
@@ -175,10 +176,10 @@
   const W = 340, base = 150, top = 10;
   const el = (n, a) => { const e = document.createElementNS(NS, n); for (const k in a) e.setAttribute(k, a[k]); return e; };
   let slots = 9 + 6, bw = 0, gap = 4;
-  function draw(extra) {
+  function draw(extra, plan) {
     svg.innerHTML = '';
     const n = years.length + extra; bw = (W - gap * (n - 1)) / n;
-    const mx = extra ? 300 : 215, h = v => v / mx * (base - top);
+    const mx = plan ? 250 : extra ? 300 : 215, h = v => v / mx * (base - top);
     years.forEach((y, i) => {
       const x = i * (bw + gap);
       svg.appendChild(el('rect', { class: 'bar a', x, y: base - h(newSales[i]), width: bw, height: h(newSales[i]) }));
@@ -186,7 +187,13 @@
     });
     // projection: repeat keeps its 2021 to 2026 growth
     const slope = (repeat[8] - repeat[3]) / 5;
-    for (let k = 1; k <= extra; k++) {
+    if (plan) {
+      const x = years.length * (bw + gap);
+      svg.appendChild(el('rect', { class: 'bar a planbar', x, y: base - h(plan.n), width: bw, height: h(plan.n) }));
+      svg.appendChild(el('rect', { class: 'bar y planbar', x, y: base - h(plan.n) - h(plan.r), width: bw, height: h(plan.r) }));
+      svg.appendChild(el('rect', { class: 'proj', x: x + 1, y: base - h(plan.n) - h(plan.r), width: bw - 2, height: h(plan.n) + h(plan.r) - 1 }));
+    }
+    for (let k = 1; k <= extra && !plan; k++) {
       const i = years.length - 1 + k, x = i * (bw + gap), yv = repeat[8] + slope * k;
       svg.appendChild(el('rect', { class: 'proj', x: x + 1, y: base - h(97) - h(yv), width: bw - 2, height: h(yv) + h(97) - 1 }));
     }
@@ -209,6 +216,7 @@
   const yr = document.getElementById('yr'), yrv = document.getElementById('yrv');
   function setHead(text) { dh.classList.add('swap'); setTimeout(() => { dh.textContent = text; dh.classList.remove('swap'); }, 180); }
   function render() {
+    if (mode === 'decide') { decide(); return; }
     const extra = mode === 'understand' ? (+yr.value - 2026) : 0;
     const v = draw(extra);
     if (mode === 'understand') setHead(`The jump starts in 2021, when the subscription launched. At this pace repeat customers bring in DKK ${Math.round(v)} m by ${yr.value}.`);
@@ -222,10 +230,26 @@
   }));
   yr.addEventListener('input', () => { yrv.textContent = yr.value; render(); });
   const plan = document.getElementById('plan');
+  // Each move has a rough, made-up effect on next year. Picked moves change the 2027 bar.
+  const effects = [
+    { n: -4, r: 10, say: 'renewals up 10, new deals down 4' },
+    { n: 5, r: 0, say: 'new deals up 5' },
+    { n: 0, r: 4, say: 'repeat customers up 4' }
+  ];
+  const trend = { n: 97, r: repeat[8] + (repeat[8] - repeat[3]) / 5 };
+  function decide() {
+    const on = [...document.querySelectorAll('#moves button')].map(b => b.getAttribute('aria-pressed') === 'true');
+    const p = { n: trend.n, r: trend.r };
+    on.forEach((x, i) => { if (x) { p.n += effects[i].n; p.r += effects[i].r; } });
+    draw(1, p);
+    const total = Math.round(p.n + p.r), base0 = Math.round(trend.n + trend.r), k = on.filter(Boolean).length;
+    if (!k) { setHead(`If nothing changes, 2027 lands around DKK ${base0} m. Pick the moves to try.`); plan.textContent = 'The dashed bar is next year. Pick a move and watch it change.'; return; }
+    setHead(`With ${k === 1 ? 'this move' : 'these ' + k + ' moves'}, 2027 lands around DKK ${total} m, ${total - base0} m more than doing nothing.`);
+    plan.textContent = 'Estimate: ' + effects.filter((_, i) => on[i]).map(e => e.say).join('; ') + '. Each move gets its own line on next quarter\'s page, so you see if it worked.';
+  }
   document.querySelectorAll('#moves button').forEach(b => b.addEventListener('click', () => {
     b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true');
-    const n = document.querySelectorAll('#moves [aria-pressed="true"]').length;
-    plan.textContent = n === 0 ? 'Pick the moves the leadership wants to try.' : n === 1 ? 'One move on the plan. It gets its own line on next quarter\'s page.' : `${n} moves on the plan. Each gets its own line on next quarter's page.`;
+    decide();
   }));
   addEventListener('resize', render);
   demo.classList.add('mode-see'); render();
