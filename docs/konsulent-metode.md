@@ -54,3 +54,19 @@ Bed kunden om det rigtige datasæt. Hos landbrugsskolerne sendte Christian sekto
 - [ ] Afsnit om det, vi ikke ved
 - [ ] Skjult side med `noindex` i `vercel.json`, tilføjet i CLAUDE.md
 - [ ] Aftalt om casen må nævnes på `/consulting/`
+
+## Erfaringer fra første forløb (gennemgået 21. december 2026)
+
+Det, der virkede og skal gentages:
+- **Kunden kom gennem netværket**, ikke gennem siden. Næste kunder kommer også derfra: reference og introduktioner er vigtigere end /consulting/.
+- **Version 0.1 mod den rigtige version** var den stærkeste fortælling. Den er billig at lave og viser på én gang, hvad AI kan, og hvorfor kundens egne tal er nødvendige. Brug den som salgsværktøj.
+- **"Det ved vi ikke endnu"** giver tillid og er det naturlige næste skridt. Hullerne i data er næste opgave.
+- **Kunden fik noget at gøre selv** (gætte tallene, to og to, tirsdag kl. 10.15). Det er det, de husker.
+
+Det, der kostede tid og skal undgås:
+- **Den generiske AI-del var den største del af arbejdet** (over 30 slides, mange rettelser dagen før). Den skal være en fast skabelon, der kun tilpasses med kundens spørgsmål og eksempler.
+- **Rettelser til sidste øjeblik.** Materialet låses to dage før oplægget. Derefter kun fejlrettelser.
+- **Tekst, Anders ikke selv har skrevet**, blev ikke brugt (talenoterne). Claude laver dataarbejdet og udkast. Fortællingen og ordene er Anders'.
+- **Vurder ud fra det, kunden ser**, ikke fra noter eller filer ved siden af.
+- **Data kom i kundens egen form** med brud og to opgørelser, der ikke passede sammen. Fremover aftales et fast regneark, som kunden udfylder hver gang. Det er det, der gør kvartalsopdateringen hurtig.
+- **Oplæg og workshops ligger i dagtimerne.** Med et fuldtidsjob er dagtimerne den knappeste ressource. Højst ét fysisk møde pr. kunde om året, resten på video sidst på eftermiddagen.
