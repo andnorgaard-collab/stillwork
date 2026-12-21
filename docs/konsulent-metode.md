@@ -69,4 +69,4 @@ Det, der kostede tid og skal undgås:
 - **Tekst, Anders ikke selv har skrevet**, blev ikke brugt (talenoterne). Claude laver dataarbejdet og udkast. Fortællingen og ordene er Anders'.
 - **Vurder ud fra det, kunden ser**, ikke fra noter eller filer ved siden af.
 - **Data kom i kundens egen form** med brud og to opgørelser, der ikke passede sammen. Fremover aftales et fast regneark, som kunden udfylder hver gang. Det er det, der gør kvartalsopdateringen hurtig.
-- **Oplæg og workshops ligger i dagtimerne.** Med et fuldtidsjob er dagtimerne den knappeste ressource. Højst ét fysisk møde pr. kunde om året, resten på video sidst på eftermiddagen.
+- **Oplæg og workshops ligger i dagtimerne.** Med et fuldtidsjob er dagtimerne den knappeste ressource. Det første oplæg må gerne være fysisk (det er der, AI-delen sælges), resten foregår på video sidst på eftermiddagen. Højst ét første møde om måneden.

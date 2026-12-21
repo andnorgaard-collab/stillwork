@@ -2,20 +2,22 @@
 
 Sådan sælges og leveres pakken til ledelser, så hvert forløb kan gentages. Metoden for selve dataarbejdet står i `docs/konsulent-metode.md`. Filen her handler om salget og rammerne om det. Den udgives ikke.
 
-Senest gennemgået: 21. december 2026. Forenklet til én pakke efter erfaringerne fra landbrugsskolerne (se metoden).
+Senest gennemgået: 21. december 2026. Forenklet til én pakke efter erfaringerne fra landbrugsskolerne (se metoden). Samme dag kom oplægget ved første møde og AI-læringen tilbage, fordi det er den del, Anders synes er spændende.
 
 ## Grundtanken
 
-Kvartalet er produktet. Alt før det er opstarten. Der sælges én pakke med et års binding, ikke fem trin og ikke timer. Anders har et fuldtidsjob og ca. 5 timer om ugen, så dagtimerne er den knappeste ressource: højst ét fysisk møde pr. kunde om året, resten på video sidst på eftermiddagen.
+Kvartalet er produktet. Alt før det er opstarten. Der sælges én pakke med et års binding, ikke fem trin og ikke timer. Anders har et fuldtidsjob og ca. 5 timer om ugen, så dagtimerne er den knappeste ressource.
+
+Pakken har to ben, som hører sammen: **overblikket** (tallene på én side, holdt opdateret) og **AI-læringen** (ledelsen lærer selv at bruge AI på deres egne tal). Læringen sker i oplægget ved første møde og i hver kvartalssession, ikke som et kursus ved siden af. Hjælp til selvhjælp: efter et år skal ledelsen selv kunne stille AI spørgsmålene.
 
 ## Pakken: "Ledelsens tal"
 
 | Del | Hvad kunden får | Pris (ekskl. moms) | Anders' tid |
 |---|---|---|---|
 | Afklaring | 20 minutter i telefon eller på video | Gratis | 30 min |
-| Smagsprøve | Version 0.1 på offentlige tal, vist på 30 minutters video | Gratis | 2 til 3 timer |
-| Opstart | Overblik på én side på egne data, fast regneark til fremtidige tal, 45 minutters oplæg for ledelsen | 15.000 kr. | 15 til 20 timer |
-| Kvartalet | Nye tal hvert kvartal, note på en halv side, 30 minutters sparring før kvartalsmødet | 2.500 kr. pr. kvartal | 1,5 til 2 timer pr. kvartal |
+| Første møde | Oplægget "AI i ledelsen, på jeres emne": 45 minutter for ledelsen, med version 0.1 på offentlige tal vist live | Gratis | 3 timer + mødet |
+| Opstart | Overblik på én side på egne data, fast regneark til fremtidige tal, oplæg for ledelsen på deres egne tal, ledelsens egen opskrift (de spørgsmål og prompts, de kan bruge selv) | 15.000 kr. | 15 til 20 timer |
+| Kvartalet | Nye tal hvert kvartal, note på en halv side, 45 minutters arbejdssession på video, hvor ledelsen selv spørger AI om de nye tal | 2.500 kr. pr. kvartal | 2,5 til 3 timer pr. kvartal |
 
 **Første år: 25.000 kr.** (opstart + fire kvartaler). Der er 12 måneders binding. Derefter kører Kvartalet videre, faktureres årligt (10.000 kr.) og kan opsiges til hvert årsskifte.
 
@@ -25,19 +27,24 @@ Kvartalet er produktet. Alt før det er opstarten. Der sælges én pakke med et 
 
 Med 5 timer om ugen og ca. 6 nye kunder om året:
 
-- Første år pr. kunde: ca. 25 timer, 25.000 kr. Derefter ca. 8 timer, 10.000 kr. om året.
-- År 1: ca. 150.000 kr. År 2 (6 nye + 6 faste): ca. 210.000 kr.
-- Fast grundindtægt efter to år (12 kunder): ca. 120.000 kr. om året for ca. 96 timer.
+- Første år pr. kunde: ca. 30 timer, 25.000 kr. Derefter ca. 12 timer, 10.000 kr. om året.
+- Første møder: ca. 10 om året (ikke alle bliver kunder), ca. 5 timer hver med transport. Det er ca. 50 timer og 5 halve fridage om året.
+- Der er ca. 230 timer om året. Det rækker til ca. 5 nye kunder om året og ca. 10 faste kunder i alt. Derefter er der ikke tid til flere, uden at prisen stiger eller noget andet går.
+- År 1 (5 kunder): ca. 125.000 kr. Fast grundindtægt ved 10 kunder: ca. 100.000 kr. om året.
 
-Det hele står og falder med, om der kommer seks nye kunder om året gennem netværket. Prisen gennemgås igen efter de første tre kunder.
+AI-læringen koster ca. én kunde mindre om året og et lavere loft end uden den. Det er prisen for at have den del med, der er sjovest. Det hele står og falder med, om der kommer fem nye kunder om året gennem netværket. Prisen gennemgås igen efter de første tre kunder.
 
 ### Hvor går grænsen for det gratis
 
-Smagsprøven må vise, hvad der er muligt. Den må ikke løse kundens opgave.
+Det første møde må vise, hvad der er muligt. Den må ikke løse kundens opgave.
 
-- **Gratis:** version 0.1 på offentlige tal, vist på skærmen.
+- **Gratis:** oplægget og version 0.1 på offentlige tal, vist på skærmen.
 - **Ikke gratis:** arbejde på kundens egne data, et overblik, de kan beholde, og konkrete anbefalinger til deres situation.
 - Version 0.1 gives ikke væk som link. Kunden får et resumé på én side.
+
+### Hvorfor læringen ikke gør Anders overflødig
+
+Hvis ledelsen lærer at bruge AI selv, kan de så undvære Kvartalet? Delvist, og det er i orden. Det, de køber hvert kvartal, er, at tallene er samlet, tjekket i hånden og klar før mødet, og at nogen sætter tid af til at kigge på dem med dem. Den del lærer de ikke væk. Mister en kunde Kvartalet, fordi de kan det hele selv, er det den bedste reference, Stillwork kan få.
 
 ### Det faste regneark
 
@@ -94,19 +101,21 @@ Bedste kunder: én ledelse eller ét sekretariat, der samler tal for mange enhed
 
 Efter samtalen: skriv svarene i pipeline-tabellen nederst.
 
-## Smagsprøven (30 minutter på video)
+## Første møde: oplægget "AI i ledelsen, på jeres emne" (45 minutter)
 
-Forberedelse efter metodens trin 2: version 0.1 på offentlige tal, 2 til 3 timer. Vises sidst på eftermiddagen på video, ikke som fysisk oplæg.
+Gerne fysisk, hos kunden. Det er her, ledelsen møder Anders og AI-delen for første gang. Oplægget er en fast skabelon, bygget på oplægget til landbrugsskolerne, så kun kundens spørgsmål, eksempler og version 0.1 skal laves nyt (ca. 3 timer, efter metodens trin 2). Anders' egne slides og egne ord. Sig ja til højst ét første møde om måneden, så fridagene holder.
 
 | # | Hvad | Minutter |
 |---|---|---|
 | 1 | Jeres spørgsmål, med jeres egne ord fra afklaringen | 3 |
-| 2 | Det fandt AI på 5 minutter: version 0.1, vist live, kilder på skærmen | 10 |
-| 3 | Det kan offentlige tal ikke svare på: hullerne, kun jeres egne tal kan lukke | 5 |
-| 4 | Sådan kunne det se ud med jeres tal, og sådan arbejder jeg (hvert tal tjekkes i hånden) | 5 |
-| 5 | Pakken og næste skridt: hvad I skal sende, og hvornår det kan være klar | 7 |
+| 2 | AI i ledelsen: hvad det kan i dag, og hvad det ikke kan. Eksempler fra deres verden | 10 |
+| 3 | Prøv selv: én rigtig opgave fra en i lokalet, løst live og kritiseret højt | 8 |
+| 4 | Det fandt AI på 5 minutter: version 0.1 på jeres emne, kilder på skærmen. Lad dem gætte tallene først | 10 |
+| 5 | Det kan offentlige tal ikke svare på: hullerne, kun jeres egne tal kan lukke | 4 |
+| 6 | Sådan kunne det se ud med jeres tal, og sådan lærer I at bruge AI på dem selv | 5 |
+| 7 | Pakken og næste skridt: hvad I skal sende, og hvornår det kan være klar | 5 |
 
-### Efter smagsprøven (samme dag)
+### Efter oplægget (samme dag)
 
 > Hej [navn]
 >
@@ -123,7 +132,7 @@ Forberedelse efter metodens trin 2: version 0.1 på offentlige tal, 2 til 3 time
 
 ## Tilbuddet på én side
 
-Sendes senest to hverdage efter smagsprøven.
+Sendes senest to hverdage efter oplægget.
 
 > **Tilbud til [kunde]: [deres spørgsmål]**
 > [Dato] · Gælder i 30 dage
@@ -132,7 +141,8 @@ Sendes senest to hverdage efter smagsprøven.
 > - Et overblik over [emne] på én side, bygget på jeres egne tal fra [periode].
 > - Et oplæg på 45 minutter for ledelsen den [dato].
 > - Et fast regneark, så I kan sende nye tal på samme måde hver gang.
-> - Kvartalet: nye tal i overblikket fire gange, en kort note og 30 minutters sparring før hvert kvartalsmøde.
+> - Jeres egen opskrift: de spørgsmål og prompts, I selv kan bruge på tallene.
+> - Kvartalet: nye tal i overblikket fire gange, en kort note og en arbejdssession på 45 minutter før hvert kvartalsmøde, hvor I selv bruger AI på de nye tal. Efter et år kan I gøre det selv.
 >
 > **Det, I sender**
 > [Datasæt], senest [dato]. Vi aftaler på forhånd, hvad der må vises.
@@ -150,7 +160,7 @@ Sendes senest to hverdage efter smagsprøven.
 
 ## Opstarten
 
-Følger metoden i `docs/konsulent-metode.md`, trin 3 til 5. Materialet låses to dage før oplægget. Oplægget er det ene fysiske møde i året, hvis kunden vil have det fysisk.
+Følger metoden i `docs/konsulent-metode.md`, trin 3 til 5. Materialet låses to dage før oplægget. Oplægget på kundens egne tal holdes på video sidst på eftermiddagen, medmindre kunden betaler for, at det er fysisk. Det første møde var det fysiske.
 
 ## Kvartalet
 
@@ -158,13 +168,13 @@ Det, kunden får hvert kvartal:
 
 1. Nye tal ind i overblikket (kunden udfylder det faste regneark, Anders opdaterer).
 2. En note på en halv side: hvad har flyttet sig, og følger trækkene planen?
-3. 30 minutters sparring på video med direktøren eller den ansvarlige før kvartalsmødet.
+3. En arbejdssession på 45 minutter på video med direktøren og gerne én til fra ledelsen før kvartalsmødet. Ledelsen styrer: de stiller AI deres egne spørgsmål til de nye tal, Anders hjælper og retter. Det, der virker, skrives ind i deres opskrift. Første kvartal styrer Anders mest, fjerde kvartal styrer de det hele.
 
 Rytmen:
 
 - [ ] 3 uger før kvartalsmødet: påmindelse om data
 - [ ] 2 uger før: data modtaget, overblik opdateret, tal tjekket i hånden
-- [ ] 1 uge før: note sendt, sparring holdt
+- [ ] 1 uge før: note sendt, arbejdssession holdt, opskriften opdateret
 - [ ] Efter mødet: skriv i pipeline-tabellen, hvad ledelsen brugte
 
 Påmindelsen:
@@ -176,7 +186,7 @@ Påmindelsen:
 > Venlige hilsner
 > Anders
 
-Grænse: Kvartalet må højst tage 2 timer pr. kunde. Bliver det mere, er regnearket eller prisen forkert, eller også er opgaven en anden.
+Grænse: Kvartalet må højst tage 3 timer pr. kunde. Bliver det mere, er regnearket eller prisen forkert, eller også er opgaven en anden.
 
 ## Workshop "Fra tal til retning" (kun på forespørgsel)
 
