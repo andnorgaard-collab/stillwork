@@ -46,15 +46,15 @@ export function house() {
 }
 
 // ---------- CoffeeBuddies: a cup, and six taste notes that move ----------
-export function cup(notes = true) {
+export function cup() {
   const o = [];
   ring(o, 18, 3.1, .25, .3, 1.5, 'white'); ring(o, 14, 1.9, .3, .3, 1.4, 'white');
   for (let j = 0; j < 6; j++) ring(o, 14, 1.75 + Math.sqrt(j) * .42, .75 + j * .62, .6, .42, j === 3 ? 'green' : 'white');
   ring(o, 12, 1.75, 4, .2, 1.4, 'wood'); ring(o, 6, .6, 4, .2, 1.3, 'wood');
   for (let k = 0; k < 7; k++) { const a = -1.5 + k * .5; o.push(b(2.75 + Math.cos(a) * 1.15, 2.5 + Math.sin(a) * 1.15, 0, .5, .66, .55, 'white', { rz: a })); }
   for (let k = 0; k < 15; k++) o.push(b(0, 0, 0, .45, .45, .45, 'grey', { part: 'steam', id: k }));
-  if (notes) for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) o.push(b(-4 + i * 1.6, .5 + j * .5, 5.2, 1.15, .47, 1.15, 'pale', { part: 'note', i, j }));
-  return { blocks: o, box: notes ? [-4.6, 0, -3, 4.6, 6.6, 5.8] : [-3.6, 0, -3, 4, 7, 3], yaw: .35, pitch: .34, move(q, c) {
+  for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) o.push(b(-4 + i * 1.6, .5 + j * .5, 5.2, 1.15, .47, 1.15, 'pale', { part: 'note', i, j }));
+  return { blocks: o, box: [-4.6, 0, -3, 4.6, 6.6, 5.8], yaw: .35, pitch: .34, move(q, c) {
     if (q.part === 'steam') { const p = (c.t * .22 + q.id / 15) % 1, s = Math.sin(p * Math.PI) * (.35 + p * .5) * (1 + c.hop); q.x = Math.sin(p * 7 + q.id * 2.1) * .7; q.z = Math.cos(p * 5 + q.id) * .6; q.y = 4.3 + p * 3.4; q.w = q.h = q.d = s; q.ry = p * 5; q.rx = p * 3; }
     if (q.part === 'note') { const v = 2.6 + Math.sin(q.i * 1.9 + c.t * .7) * 1.4 + (1 - Math.min(1, Math.abs(c.gx * 2.5 - (q.i - 2.5)))) * 1.6, g = clamp(v - q.j); q.h *= g; q.y = .24 + q.j * .5; q.w *= g > .02 ? 1 : 0; q.tone = v > 3.6 ? 'yellow' : 'green'; }
   } };
@@ -169,20 +169,6 @@ export function kits() {
     const A = place(beat), B = place(beat + 1), t = u, moved = A !== B ? Math.sin(t * Math.PI) : 0;
     const x = A[0] + (B[0] - A[0]) * t, y = A[1] + (B[1] - A[1]) * t, show = c.poke < 3 ? ease(clamp((c.poke - q.n * .06) * 2)) * (1 - ease(clamp((c.poke - 2.2 - q.n * .03) * 2))) : 0, r = show * Math.PI;
     q.x = x + q.dx * Math.cos(r) + q.dz * Math.sin(r); q.z = q.dz * Math.cos(r) - q.dx * Math.sin(r) + moved * (2.6 + q.n % 2 * 1.6); q.y = y + q.dy + .2; q.ry = r + (q.back ? Math.PI : 0);
-  } };
-}
-
-// ---------- A gravel bike ----------
-export function bike() {
-  const o = [];
-  const bar = (x0, y0, x1, y1, tone, t = .3, z = 0) => { const n = Math.max(1, Math.round(Math.hypot(x1 - x0, y1 - y0) / .7)); for (let k = 0; k < n; k++) { const u = (k + .5) / n; o.push(b(x0 + (x1 - x0) * u, y0 + (y1 - y0) * u, z, Math.hypot(x1 - x0, y1 - y0) / n, t, t, tone, { rz: Math.atan2(y1 - y0, x1 - x0) })); } };
-  for (const x of [-3, 3]) for (let k = 0; k < 20; k++) { const a = k / 20 * TAU; o.push(b(0, 0, 0, .32, .68, .4, 'dark', { part: 'wheel', cx: x, r: 2, a })); if (k % 2) o.push(b(0, 0, 0, 1.8, .07, .07, 'grey', { part: 'wheel', cx: x, r: .95, a })); }
-  bar(-3, 2.1, -.4, 2, 'green'); bar(-3, 2.1, -1.1, 4.6, 'green'); bar(-.4, 2, -1.2, 5, 'green'); bar(-.4, 2, 2.2, 4.4, 'green'); bar(-1.1, 4.6, 2.1, 4.8, 'green'); bar(3, 2.1, 2, 5.4, 'dark');
-  o.push(b(-1.3, 5.3, 0, 1.3, .3, .6, 'dark')); for (const z of [-.8, -.4, 0, .4, .8]) o.push(b(2, 5.6, z, .35, .3, .42, 'dark')); for (const z of [-.95, .95]) o.push(b(2.4, 5.4, z, .8, .28, .28, 'wood'));
-  for (let i = 0; i < 26; i++) o.push(b(0, .1, (i % 3 - 1) * 1.1 + rnd() * .4, .3 + rnd() * .4, .2, .3 + rnd() * .3, i % 4 ? 'grey' : 'pale', { part: 'road', id: rnd() * 11 }));
-  return { blocks: o, box: [-5, 0, -1.4, 5, 6, 1.4], yaw: .4, pitch: .16, move(q, c) {
-    const w = c.hop * 1.3;
-    if (q.part === 'wheel') { const a = q.a - c.t * 2.6; q.x = q.cx + Math.cos(a) * q.r; q.y = 2.1 + Math.sin(a) * q.r + w; q.rz = a; } else if (q.part === 'road') q.x = 5.5 - (q.id + c.t * 4.5) % 11; else q.y += w + Math.sin(c.t * 7) * .03;
   } };
 }
 
