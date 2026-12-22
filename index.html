@@ -67,7 +67,14 @@ nav a:hover { background: var(--line); }
 /* ---------- The 3D scene sits behind the whole page (forside3d.js) ---------- */
 #scene { position: fixed; left: 0; top: 0; width: 100%; height: 100vh; height: 100lvh; z-index: 0; opacity: 0; transition: opacity .8s; }
 .live #scene { opacity: 1; }
-.scrolly { position: relative; z-index: 1; height: calc(100svh + 150vh); }
+.scrolly { position: relative; z-index: 1; height: calc(max(100svh, 620px) + 135vh); }
+/* On a touch screen the browser itself holds the page to the steps: one swipe is one step, however hard it is */
+.snap { position: absolute; left: 0; width: 1px; height: 1px; pointer-events: none; }
+@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
+  .live { scroll-snap-type: y mandatory; }
+  .live .snap, .live .panel { scroll-snap-align: start; scroll-snap-stop: always; }
+  .live footer { scroll-snap-align: end; }
+}
 .hero { position: sticky; top: 0; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; touch-action: pan-y; -webkit-user-select: none; user-select: none; cursor: grab; }
 .hero:active { cursor: grabbing; }
 /* The blocks fade into the page behind the headline, so it is always easy to read */
@@ -163,6 +170,7 @@ footer small { display: block; color: var(--soft); font-size: 13px; }
 
 <canvas id="scene" aria-hidden="true"></canvas>
 <div class="scrolly" id="scrolly">
+<i class="snap" style="top:0"></i><i class="snap" style="top:45vh"></i><i class="snap" style="top:90vh"></i><i class="snap" style="top:135vh"></i>
 <section class="hero" id="hero" aria-labelledby="hero-h">
   <div class="txt wrap">
     <h1 id="hero-h">Bring data and AI into how you run and grow the business. <span class="b" id="flip" aria-live="polite"><mark>Start with the numbers you already have.</mark></span></h1>
@@ -279,31 +287,48 @@ function start() {
   function go(v, jump) { goal = v; setStage(Math.min(3, Math.round(v))); scene.go(v, jump || reduce); }
 
   // ---------- Scroll decides how far the blocks have come ----------
-  const aims = [0, .33, .66, 1], hold = t => Math.min(1, Math.max(0, (t - .22) / .56));
+  const aims = [0, 1 / 3, 2 / 3, 1], hold = (t, rest) => Math.min(1, Math.max(0, (t - rest) / (1 - 2 * rest)));
   function fromScroll() {
     const y = scrollY; scene.scroll(y);
     if (y > 0) touched = true;
-    if (y < heroEnd) { const p = 3 * Math.max(0, y) / heroEnd, i = Math.min(2, Math.floor(p)); go(i + hold(p - i)); return; }
+    if (y < heroEnd) { const p = 3 * Math.max(0, y) / heroEnd, i = Math.min(2, Math.floor(p)); go(i + hold(p - i, .04)); return; }
     let i = 0; while (i < 2 && y >= keys[i + 1]) i++;
-    const t = hold((y - keys[i]) / (keys[i + 1] - keys[i]));
+    const t = hold((y - keys[i]) / (keys[i + 1] - keys[i]), .22);
     if (reduce) { if (y > 40) go(3 + i + Math.round(t)); return; }
     go(3 + i + t);
   }
-  // When the scroll comes to rest inside the intro, glide to the nearest step,
-  // so a flick never leaves the page halfway between two steps.
-  let fingers = 0, rest = 0, gliding = false;
-  const settleSoon = () => { clearTimeout(rest); rest = setTimeout(settle, 160); };
-  addEventListener('touchstart', e => { fingers = e.touches.length; }, { passive: true });
-  addEventListener('touchend', e => { fingers = e.touches.length; settleSoon(); }, { passive: true });
-  addEventListener('touchcancel', e => { fingers = e.touches.length; }, { passive: true });
+  // Mouse and trackpad: when the scroll comes to rest inside the intro, glide on to the next step in the
+  // direction it was going, so a small scroll is never pulled back. Touch screens use CSS scroll snap instead.
+  const touch = matchMedia('(pointer: coarse)').matches;
+  let rest = 0, gliding = false, from = 0;
+  const settleSoon = () => { if (touch || reduce) return; clearTimeout(rest); rest = setTimeout(settle, 140); };
   function settle() {
-    if (reduce || fingers > 0 || gliding) return;
-    const p = scrollY / heroEnd;
-    if (p <= .01 || p >= .99) return;
-    const near = aims.reduce((a, b) => Math.abs(b - p) < Math.abs(a - p) ? b : a);
-    if (Math.abs(near * heroEnd - scrollY) < 4) return;
-    gliding = true; scrollTo({ top: near * heroEnd, behavior: 'smooth' });
-    setTimeout(() => { gliding = false; }, 700);
+    if (gliding) return;
+    const p = scrollY / heroEnd * 3, down = p > from;
+    if (p >= 2.99) { from = 3; return; }
+    const to = Math.abs(p - from) < .04 ? from : down ? Math.ceil(p - .04) : Math.floor(p + .04);
+    from = to;
+    if (Math.abs(aims[to] * heroEnd - scrollY) < 3) return;
+    gliding = true; scrollTo({ top: aims[to] * heroEnd, behavior: 'smooth' });
+    setTimeout(() => { gliding = false; }, 600);
+  }
+  // If scroll snap pulls a short or slow swipe back to where it began, go on in the direction of the finger,
+  // so a deliberate swipe always leads somewhere.
+  if (touch && !reduce) {
+    let y0 = 0, from0 = 0, y1 = 0, held = false, wait = 0;
+    const stops = () => [...aims.map(a => a * heroEnd), ...[...document.querySelectorAll('.panel')].map(el => el.getBoundingClientRect().top + scrollY), document.documentElement.scrollHeight - innerHeight];
+    const rested = () => {
+      if (held) return;
+      const moved = y0 - y1; y0 = y1;
+      if (Math.abs(moved) < 30 || Math.abs(scrollY - from0) > 4) return;
+      const all = stops(), next = moved > 0 ? all.find(y => y > scrollY + 8) : all.findLast(y => y < scrollY - 8);
+      if (next !== undefined) scrollTo({ top: next, behavior: 'smooth' });
+    };
+    const later = () => { clearTimeout(wait); wait = setTimeout(rested, 90); };
+    addEventListener('touchstart', e => { held = true; clearTimeout(wait); y0 = y1 = e.touches[0].clientY; from0 = scrollY; }, { passive: true });
+    addEventListener('touchmove', e => { y1 = e.touches[0].clientY; }, { passive: true });
+    for (const n of ['touchend', 'touchcancel']) addEventListener(n, e => { held = e.touches.length > 0; later(); }, { passive: true });
+    addEventListener('scroll', () => { if (!held) later(); }, { passive: true });
   }
   stepBtns.forEach((b, i) => b.addEventListener('click', () => {
     touched = true;

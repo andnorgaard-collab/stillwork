@@ -468,7 +468,9 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     const gap = (now - last) / 1000, dt = Math.min(.05, Math.max(.001, gap)); last = now;
     // Drop the resolution if the phone cannot keep up
     if (gap < .25 && dpr > 1) { slow += gap > .026 ? 1 : 0; if (++frames === 60) { if (slow > 30) { dpr = Math.max(1, dpr - .5); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); } slow = frames = 0; } }
-    const ds = clamp((goal - s) * (1 - Math.exp(-dt * 6)), -1.5 * dt, 1.5 * dt);
+    // Follow the finger closely, and catch up faster the further the page is ahead
+    const pace = 1.6 + Math.max(0, Math.abs(goal - s) - .6) * 2.5;
+    const ds = clamp((goal - s) * (1 - Math.exp(-dt * 9)), -pace * dt, pace * dt);
     s = Math.abs(goal - s) < .0008 ? goal : s + ds;
     born = Math.min(1, born + dt / 2.2);
     orbit += (orbitGoal - orbit) * (1 - Math.exp(-dt * 8)); sway += (swayGoal - sway) * (1 - Math.exp(-dt * 4));
