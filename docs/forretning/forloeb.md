@@ -31,15 +31,32 @@ Der sælges én pakke med et års binding, ikke timer. Anders har ca. 5 timer om
 
 ### Regnestykket
 
-Med 5 timer om ugen (ca. 230 timer om året):
+Genberegnet 22. december 2026 med salg og administration inde i de 5 timer om ugen (ca. 230 timer om året).
 
-- Første møder: ca. 10 om året (ikke alle bliver kunder), ca. 5 timer hver med transport. Ca. 50 timer og 5 halve fridage. Sig ja til højst ét om måneden.
-- Opstarter: ca. 5 om året à ca. 20 timer. Ca. 100 timer.
-- Kvartalet: ca. 6 timer pr. kunde om året plus ca. 12 timer til fire temaer, som deles af alle. Ved 10 kunder ca. 72 timer.
-- Det rækker til ca. 5 nye kunder om året og 10 til 12 faste. Kvartalet giver ca. 1.650 kr. i timen, fordi der ikke er dataarbejde.
-- År 1 (5 kunder): ca. 125.000 kr. Fast grundindtægt ved 10 kunder: ca. 100.000 kr. om året.
+Tid om året:
 
-Det hele står og falder med to ting: at der kommer fem nye kunder om året gennem netværket, og at der hvert år er temaer til et nyt år, så kunderne bliver. Prisen gennemgås igen efter de første tre kunder.
+| Post | Timer |
+|---|---|
+| Salg: LinkedIn-opslag, ca. 20 afklaringer, ca. 10 første møder med transport, tilbud | ca. 85 |
+| Administration: fakturaer, bogføring, moms | ca. 15 |
+| Opstarter à ca. 20 timer | 80 til 100 |
+| Læringsmøder à ca. 1,5 time pr. kunde pr. kvartal | resten |
+| Temaer: ca. 12 timer om året, plus et nyt års temaer fra år 2 | 12 til 24 |
+
+Omsætning ved 15.000 kr. i opstart og 2.500 kr. pr. kvartal, når hver ledelse er sin egen kunde:
+
+| | Nye kunder | Faste kunder | Omsætning |
+|---|---|---|---|
+| År 1 | 5 | 0 (de nye når i snit to kvartaler) | ca. 100.000 kr. |
+| År 2 | 4 | 4 (én stopper) | ca. 120.000 kr. |
+| Fuld drift | 4 | ca. 9 | ca. 150.000 kr. |
+
+Ca. 150.000 kr. om året er loftet med 5 timer om ugen og én ledelse pr. kunde. Efter udgifter (ca. 10.000 til 15.000 kr.: abonnementer, fakturaprogram, forsikring, transport) og skat oven i en fuldtidsløn bliver ca. halvdelen tilbage, mindre ved topskat.
+
+Det løfter loftet:
+- **Netværk:** ét læringsmøde for flere ledelser på én gang, fx gennem et sekretariat eller en brancheorganisation. Hver ledelse betaler 2.500 kr. pr. kvartal, men Anders holder ét møde. Med seks ledelser i et netværk giver én time ca. 15.000 kr. Det er den eneste vej til ca. 200.000 kr. på 5 timer om ugen uden at hæve prisen. (Forslag, ikke besluttet.)
+- **Højere pris:** 20.000 kr. i opstart og 4.000 kr. pr. kvartal giver ca. 220.000 kr. ved fuld drift. Fravalgt 21. december 2026, tages op igen efter de første tre kunder.
+- **Flere timer:** 7 til 8 timer om ugen.
 
 ### Hvor går grænsen for det gratis
 
