@@ -1,16 +1,12 @@
 // The front page scene: 1,374 spreadsheet cells in 3D.
-// Raw (a storm) -> Clean (a sheet that flips over) -> See (nine bars, one block per unit) -> Decide (repeat sales step forward).
-// Further down the page the same blocks build a lighthouse (4), a robot at work (5) and a sailing boat (6).
-// Everything is a function of one number, s, from 0 to 6. index.html decides where s should go; this file draws it.
+// Raw (a storm) -> See (nine bars, one block per unit) -> Decide (repeat sales step forward).
+// Further down the page the same blocks build a lighthouse (3), a robot at work (4) and a sailing boat (5).
+// Everything is a function of one number, s, from 0 to 5. index.html decides where s should go; this file draws it.
 import * as T from '/vendor/three.min.js';
 
-const COLS = 27, ROWS = 51;            // the sheet: three columns per year
 const PITCH = 4.3, UNIT = 0.088;       // distance between years, height of one unit
-const CW = 2.3, CH = 1.2;              // cell spacing on the sheet
-const TILT = 1.2;                      // how far the sheet leans back, in radians
 
 const RAW = ['1.204', 'FINAL_v7', '87', '#REF!', 'Q3??', '412', '=SUM(B2)', '3.9%', 'Total', 'n/a', '2.016', '#DIV/0!', 'kr.', '118', 'see tab 4', '1.1k', '76', 'DRAFT', '305', '44', '6.8', '16%', '?', '701', 'old', '12', '133', '240', '#N/A', '4.2', 'Sum', '198'];
-const isJunk = v => !/^[\d.]+%?$/.test(v);
 
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => t * t * (3 - 2 * t);
@@ -54,13 +50,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     }
   }));
   const N = list.length;
-  let fixes = 0;
-  list.forEach((c, i) => {
-    const col = Math.floor(i / ROWS), row = i % ROWS;
-    c.gx = (col - (COLS - 1) / 2) * CW;
-    c.gy = 1 + row * CH * Math.cos(TILT);
-    c.gz = 16 - row * CH * Math.sin(TILT);
-    c.wave = clamp(row / ROWS * .8 + Math.abs(col - 13) / 13 * .2);
+  list.forEach(c => {
     // The storm
     c.r = 3 + Math.pow(rnd(), .75) * 21; c.th = rnd() * Math.PI * 2; c.om = (.10 + 1.5 / (c.r + 3)) * .8;
     { const u = rnd(); c.hy = 1.2 + u * 21; c.r = 2.5 + (c.r - 2.5) * (.28 + .72 * Math.pow(Math.abs(u - .12), .8) * 1.1); } // a funnel: narrow at the floor, wide at the top
@@ -68,9 +58,8 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     c.ax = new T.Vector3(rnd() - .5, rnd() - .5, rnd() - .5).normalize(); c.spin = (rnd() - .5) * .9; c.a0 = (rnd() - .5) * 1.5;
     c.late = rnd();
     c.ox = c.oy = c.oz = c.vx = c.vy = c.vz = 0;
-    c.raw = Math.floor(rnd() * RAW.length); c.junk = isJunk(RAW[c.raw]); c.err = RAW[c.raw][0] === '#';
+    c.raw = Math.floor(rnd() * RAW.length); c.err = RAW[c.raw][0] === '#';
     c.num = Math.floor(rnd() * 96);
-    if (c.junk) fixes++;
   });
 
   // ---------- The three figures ----------
@@ -166,11 +155,11 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   const geo = new T.RoundedBoxGeometry(1, 1, 1, 1, .045);
   const attr = (f, n) => new T.InstancedBufferAttribute(new Float32Array(list.flatMap(f)), n);
   geo.setAttribute('aLab', attr(c => [c.raw, 32 + c.num], 2));
-  geo.setAttribute('aKind', attr(c => [c.err ? 1 : 0, c.junk ? 1 : 0, c.rep], 3));
+  geo.setAttribute('aKind', attr(c => [c.err ? 1 : 0, c.rep], 2));
 
   const uni = {
     uLabels: { value: labels }, uLabel: { value: 1 }, uGlow: { value: 0 }, uFog: { value: new T.Vector2(60, 110) },
-    uInk: { value: new T.Color() }, uErr: { value: new T.Color() }, uFix: { value: new T.Color() }, uDesk: { value: new T.Vector3() }
+    uInk: { value: new T.Color() }, uErr: { value: new T.Color() }, uDesk: { value: new T.Vector3() }
   };
   function cellMaterial(mirror) {
     const m = new T.MeshStandardMaterial({ roughness: .38, metalness: 0 });
@@ -179,26 +168,26 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
       Object.assign(sh.uniforms, uni);
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', `#include <common>
-          attribute vec2 aLab; attribute vec3 aKind;
-          varying vec3 vL; varying vec3 vN; varying vec3 vK; varying float vY; varying float vD; flat varying vec2 vLab;`)
+          attribute vec2 aLab; attribute vec2 aKind;
+          varying vec3 vL; varying vec3 vN; varying vec2 vK; varying float vY; varying float vD; flat varying vec2 vLab;`)
         .replace('#include <project_vertex>', `#include <project_vertex>
           vL = position; vN = normal; vK = aKind; vLab = aLab; vD = -mvPosition.z;
           vY = (modelMatrix * instanceMatrix * vec4(position, 1.)).y;`);
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', `#include <common>
-          uniform sampler2D uLabels; uniform float uLabel, uGlow; uniform vec2 uFog; uniform vec3 uInk, uErr, uFix, uDesk;
-          varying vec3 vL; varying vec3 vN; varying vec3 vK; varying float vY; varying float vD; flat varying vec2 vLab;`)
-        // The front of a cell holds the messy value, the back the clean one. Flipping the cell cleans it.
+          uniform sampler2D uLabels; uniform float uLabel, uGlow; uniform vec2 uFog; uniform vec3 uInk, uErr, uDesk;
+          varying vec3 vL; varying vec3 vN; varying vec2 vK; varying float vY; varying float vD; flat varying vec2 vLab;`)
+        // The front of a cell holds the messy value, the back the clean one, which faces out in the bars.
         .replace('#include <color_fragment>', `#include <color_fragment>
           { bool back = vN.z < 0.;
             vec2 p = clamp(vec2(vL.x + .5, back ? .5 - vL.y : vL.y + .5), 0.01, .99);
             float id = floor((back ? vLab.y : vLab.x) + .5);
             vec2 q = vec2((mod(id, 8.) + p.x) / 8., 1. - (floor(id / 8.) + 1. - p.y) / 16.);
             float ink = texture2D(uLabels, q).r * step(.6, abs(vN.z)) * uLabel;
-            vec3 col = back ? mix(uInk, uFix, vK.y) : mix(uInk, uErr, vK.x);
+            vec3 col = back ? uInk : mix(uInk, uErr, vK.x);
             diffuseColor.rgb = mix(diffuseColor.rgb, col, ink); }`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
-          totalEmissiveRadiance += diffuseColor.rgb * uGlow * vK.z;`)
+          totalEmissiveRadiance += diffuseColor.rgb * uGlow * vK.y;`)
         // Fade into the page itself, after tone mapping, so there is never an edge.
         .replace('#include <dithering_fragment>', `#include <dithering_fragment>
           float keep = 1. - smoothstep(uFog.x, uFog.y, vD);
@@ -254,10 +243,10 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     const css = getComputedStyle(document.documentElement), get = n => css.getPropertyValue(n).trim();
     const dark = matchMedia('(prefers-color-scheme: dark)').matches;
     const c = v => new T.Color(v);
-    pal.cell = c(dark ? '#2b343f' : '#ffffff'); pal.err = c(dark ? '#4a2622' : '#ffe3db'); pal.fix = c(dark ? '#1d4a42' : '#cfeae3');
+    pal.cell = c(dark ? '#2b343f' : '#ffffff'); pal.err = c(dark ? '#4a2622' : '#ffe3db');
     pal.fresh = c(dark ? '#3d6d66' : '#a5d3c9'); pal.rep = c(dark ? '#2fae93' : '#0a7a67');
     pal.faded = c(dark ? '#3b4c56' : '#b4c3c8');
-    uni.uInk.value.set(get('--ink')); uni.uErr.value.set(dark ? '#ff8a6b' : '#c6361b'); uni.uFix.value.set(dark ? '#7fe3cc' : '#0e6b5c');
+    uni.uInk.value.set(get('--ink')); uni.uErr.value.set(dark ? '#ff8a6b' : '#c6361b');
     pal.white = c(dark ? '#aeb9c2' : '#ffffff'); pal.paper = c(dark ? '#8f9aa5' : '#ffffff'); pal.green = pal.rep; pal.dark = c(dark ? '#11161c' : '#1b2430');
     pal.lamp = c('#ffb800'); pal.rock = c(dark ? '#3a434e' : '#8d98a4'); pal.rock2 = c(dark ? '#4a5561' : '#a9b3bd');
     pal.sea = c(dark ? '#1c5a55' : '#8fcabf'); pal.foam = c(dark ? '#3f8a80' : '#d9f0eb'); pal.red = c(dark ? '#c2583f' : '#f08a70'); pal.wood = c(dark ? '#8a6420' : '#e2b04a');
@@ -279,7 +268,6 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   // Each step has a point of view and a box that must fit inside the free part of the screen.
   const views = [
     { yaw: -.15, pitch: .2, box: [-10, 0, -7, 10, 23, 7] },
-    { yaw: .16, pitch: .5, box: [-11, 0, 2, 11, 7, 16] },
     { yaw: -.72, pitch: .3, box: [-19, 0, -1, 19, 17.5, 3] },
     { yaw: .36, pitch: .24, box: [-19.5, 0, -3, 19.5, 10.5, 8] },
     { yaw: .5, pitch: .3, box: [-7.5, 0, -5, 7.5, 21.5, 5] },
@@ -313,11 +301,11 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   const look = new T.Vector3();
   let orbit = 0, orbitGoal = 0, sway = 0, swayGoal = 0;
   function aim(s) {
-    const i = Math.min(5, Math.floor(s)), f = ease(clamp(s - i)), A = solved[i], B = solved[i + 1], m = k => lerp(A[k], B[k], f);
+    const i = Math.min(4, Math.floor(s)), f = ease(clamp(s - i)), A = solved[i], B = solved[i + 1], m = k => lerp(A[k], B[k], f);
     const yaw = m('yaw') + orbit + sway, pitch = m('pitch'), dist = m('dist') * (1 + Math.sin(f * Math.PI) * .12);
     look.set(...[0, 1, 2].map(k => lerp(A.c[k], B.c[k], f)));
     const a = {}; for (const k of 'xywh') a[k] = lerp(A.a[k], B.a[k], f);
-    const top = (v, k) => v.a.y - (k > 3 ? scrolled : Math.max(0, scrolled - heroEnd));
+    const top = (v, k) => v.a.y - (k > 2 ? scrolled : Math.max(0, scrolled - heroEnd));
     a.y = lerp(top(A, i), top(B, i + 1), f);
     camera.fov = 2 * Math.atan(Math.tan(FOV / 2) * H / a.h) * 180 / Math.PI; camera.aspect = W / H;
     camera.position.set(Math.sin(yaw) * Math.cos(pitch), Math.sin(pitch), Math.cos(yaw) * Math.cos(pitch)).multiplyScalar(dist).add(look);
@@ -325,9 +313,9 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     camera.lookAt(look);
     camera.setViewOffset(W, H, W / 2 - a.x - a.w / 2, H / 2 - a.y - a.h / 2, W, H);
     camera.updateMatrixWorld();
-    // Fog sits close on the sheet, so it runs out into the page, and far behind the bars.
-    const near = [4, 0, 40, 40, 40, 40, 40].map(v => v + dist), far = [30, 25, 90, 90, 90, 90, 90].map(v => v + dist);
-    uni.uFog.value.set(lerp(near[i], near[i + 1], f), lerp(far[i], far[i + 1], f));
+    // Fog sits close on the storm, so it runs out into the page, and far behind everything else.
+    const clear = s < 1 ? f : 1;
+    uni.uFog.value.set(dist + lerp(4, 40, clear), dist + lerp(30, 90, clear));
   }
 
   // ---------- One frame ----------
@@ -367,27 +355,18 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   }
   const pB = new T.Vector3(), sB = new T.Vector3(), cB = new T.Color(), qSpin = new T.Quaternion();
   function place(s, time, intro) {
-    const seg = Math.min(5, Math.floor(s)), f = clamp(s - seg);
+    const seg = Math.min(4, Math.floor(s)), f = clamp(s - seg);
     for (let i = 0; i < N; i++) {
       const c = list[i];
-      if (seg === 0) {
+      if (seg === 0) { // out of the storm, straight into the bars, from the first year to the last
         const th = c.th + time * c.om, open = 1 + (1 - intro) * 2.2;
         const x0 = Math.cos(th) * c.r * open, z0 = Math.sin(th) * c.r * .8 * open, y0 = c.hy + Math.sin(time * .7 + c.bob) * .6 + (1 - intro) * (14 + c.late * 30);
-        const t = ease(clamp((f / .72) * 1.45 - c.late * .45)), flip = ease(clamp((f - .5) / .5 * 1.7 - c.wave * .7));
-        const lift = Math.sin(t * Math.PI) * 4, hop = Math.sin(flip * Math.PI) * 1.5;
-        p.set(lerp(x0 + c.ox, c.gx, t), lerp(y0 + c.oy, c.gy, t) + lift + hop, lerp(z0 + c.oz, c.gz, t));
-        q.setFromAxisAngle(c.ax, c.a0 + time * c.spin);
-        q2.setFromAxisAngle(X, -TILT + flip * Math.PI); q.slerp(q2, t);
-        sc.set(2.2, 1.1, .3);
-        col.copy(c.err ? pal.err : pal.cell); if (c.junk) col.lerp(pal.fix, flip);
-      } else if (seg === 1) {
-        const t = ease(clamp(f * 1.6 - (c.y / 9 * .35 + c.layer / 23 * .25)));
-        const arc = Math.sin(t * Math.PI);
-        p.set(lerp(c.gx, c.bx, t), lerp(c.gy, c.by, t) + arc * (5 + c.late * 5), lerp(c.gz, c.bz, t));
-        q.setFromAxisAngle(X, Math.PI - TILT * (1 - t) + ease(t) * Math.PI * 2);
+        const t = ease(clamp(f * 1.7 - (c.y / 8 * .45 + c.layer / 11 * .25)));
+        p.set(lerp(x0 + c.ox, c.bx, t), lerp(y0 + c.oy, c.by, t) + Math.sin(t * Math.PI) * (3 + c.late * 4), lerp(z0 + c.oz, c.bz, t));
+        q.setFromAxisAngle(c.ax, c.a0 + time * c.spin); q.slerp(FLIP, t);
         sc.set(lerp(2.2, c.w, t), lerp(1.1, c.h, t), lerp(.3, c.d, t));
-        col.copy(c.junk ? pal.fix : pal.cell).lerp(c.rep ? pal.rep : pal.fresh, t);
-      } else if (seg === 2) {
+        col.copy(c.err ? pal.err : pal.cell).lerp(c.rep ? pal.rep : pal.fresh, t);
+      } else if (seg === 1) {
         const t = ease(clamp(f * 1.5 - c.y / 9 * .5));
         p.set(c.bx, lerp(c.by, c.sy, ease(clamp(t * 1.5 - .5))) + (c.rep ? Math.sin(t * Math.PI) * 2.5 : 0), lerp(c.bz, c.sz, ease(clamp(t * 1.5))));
         q.setFromAxisAngle(X, Math.PI);
@@ -396,10 +375,10 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
       } else {
         // Between figures every block takes a detour through the air
         const t = ease(clamp(f * 1.5 - c.late * .5)), air = Math.sin(t * Math.PI);
-        if (seg === 3) { p.set(c.bx, c.sy, c.sz); q.setFromAxisAngle(X, Math.PI); sc.set(c.w, c.h, c.d); col.copy(c.rep ? pal.rep : pal.faded); }
-        else if (t < 1) figure(seg - 4, i, time, p, q, sc, col);
+        if (seg === 2) { p.set(c.bx, c.sy, c.sz); q.setFromAxisAngle(X, Math.PI); sc.set(c.w, c.h, c.d); col.copy(c.rep ? pal.rep : pal.faded); }
+        else if (t < 1) figure(seg - 3, i, time, p, q, sc, col);
         if (t > 0) {
-          figure(seg - 3, i, time, pB, q3, sB, cB);
+          figure(seg - 2, i, time, pB, q3, sB, cB);
           p.lerp(pB, t); q.slerp(q3, t); sc.lerp(sB, t); col.lerp(cB, t);
           if (air > .001) {
             const a = air * 1.1, x = p.x, z = p.z; p.x = x * Math.cos(a) + z * Math.sin(a); p.z = z * Math.cos(a) - x * Math.sin(a);
@@ -407,18 +386,18 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
           }
         }
       }
-      if (picked >= 0 && seg > 0 && seg < 3 && c.y !== picked) col.lerp(pal.faded, .75 * pickAmt);
+      if (picked >= 0 && seg === 1 && c.y !== picked) col.lerp(pal.faded, .75 * pickAmt);
       mat.compose(p, q, sc); mat.toArray(cells.instanceMatrix.array, i * 16); col.toArray(mcol.array, i * 3);
     }
     cells.instanceMatrix.needsUpdate = true; mcol.needsUpdate = true;
-    uni.uLabel.value = 1 - ease(clamp((s - 1.3) / .6)) * .94;
-    uni.uGlow.value = pal.glow * ease(clamp(s - 1.2)) * (1 - ease(clamp(s - 3)));
-    const front = ease(clamp(s - 2));
-    years.forEach((m, y) => { m.material.opacity = ease(clamp((s - 1.55) * 3 - y * .06)) * (1 - ease(clamp((s - 3) * 4))); m.visible = m.material.opacity > .01; m.position.z = lerp(3, 9.6, front); });
-    const d = ease(clamp((s - 2.55) / .45)) * (1 - ease(clamp((s - 3) * 4)));
+    uni.uLabel.value = 1 - ease(clamp((s - .3) / .6)) * .94;
+    uni.uGlow.value = pal.glow * ease(clamp(s - .2)) * (1 - ease(clamp(s - 2)));
+    const front = ease(clamp(s - 1));
+    years.forEach((m, y) => { m.material.opacity = ease(clamp((s - .55) * 3 - y * .06)) * (1 - ease(clamp((s - 2) * 4))); m.visible = m.material.opacity > .01; m.position.z = lerp(3, 9.6, front); });
+    const d = ease(clamp((s - 1.55) / .45)) * (1 - ease(clamp((s - 2) * 4)));
     line.visible = tipBall.visible = d > .01;
     if (line.visible) { line.geometry.setDrawRange(0, Math.floor(lineCount * d / 60) * 60); curve.getPointAt(clamp(d), tipBall.position); }
-    const b = ease(clamp((s - 3.75) / .25)) * (1 - ease(clamp((s - 4) * 5)));
+    const b = ease(clamp((s - 2.75) / .25)) * (1 - ease(clamp((s - 3) * 5)));
     beam.visible = b > .01;
     if (beam.visible) { beamMat.opacity = b * pal.beam; beam.rotation.y = beamAt; beam.rotation.x = .1; }
   }
@@ -440,7 +419,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   let picked = -1, pickAmt = 0;
   function pick(x, y) {
     const r = cast(x, y); let best = -1, near = 1e9;
-    const apart = s > 2.5;
+    const apart = s > 1.5;
     newSales.forEach((n, k) => {
       const cx = (k - 4) * PITCH;
       (apart ? [[n, -2.5], [repeat[k], 6.5]] : [[n + repeat[k], 0]]).forEach(([v, z]) => {
@@ -453,7 +432,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   }
   // Where on screen a year's top is, for the HTML label
   function anchor(k) {
-    const apart = ease(clamp(s - 2)), h = lerp(newSales[k] + repeat[k], Math.max(repeat[k], 0), apart) * UNIT;
+    const apart = ease(clamp(s - 1)), h = lerp(newSales[k] + repeat[k], Math.max(repeat[k], 0), apart) * UNIT;
     hit.set((k - 4) * PITCH, h + 1.6, lerp(0, 6.5, apart)).project(camera);
     return { x: (hit.x + 1) / 2 * W, y: (1 - hit.y) / 2 * H };
   }
@@ -484,7 +463,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
         c.ox += c.vx * dt; c.oy = Math.max(1 - c.hy, c.oy + c.vy * dt); c.oz += c.vz * dt;
       }
     }
-    const alive = s > 3 && !reduce;
+    const alive = s > 2 && !reduce;
     if (alive) {
       clock += dt; poked += dt;
       // With no finger or mouse around, the figures look about on their own
@@ -506,7 +485,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   if (document.fonts) document.fonts.load('800 72px "Public Sans"').then(() => { drawLabels(); theme(); wake(); }).catch(() => {});
 
   return {
-    count: N, fixes,
+    count: N,
     layout(r, end) { layout(r, end); wake(); },
     go(v, jump) { if (v !== goal) { orbitGoal = 0; } goal = v; if (jump) s = v; dirty = true; wake(); },
     show(v) { visible = v; if (v) wake(); else if (raf) { cancelAnimationFrame(raf); raf = 0; } },
