@@ -54,7 +54,7 @@ Omsætning ved 15.000 kr. i opstart og 2.500 kr. pr. kvartal, når hver ledelse 
 Ca. 150.000 kr. om året er loftet med 5 timer om ugen og én ledelse pr. kunde. Efter udgifter (ca. 10.000 til 15.000 kr.: abonnementer, fakturaprogram, forsikring, transport) og skat oven i en fuldtidsløn bliver ca. halvdelen tilbage, mindre ved topskat.
 
 Det løfter loftet:
-- **Netværk:** ét læringsmøde for flere ledelser på én gang, fx gennem et sekretariat eller en brancheorganisation. Hver ledelse betaler 2.500 kr. pr. kvartal, men Anders holder ét møde. Med seks ledelser i et netværk giver én time ca. 15.000 kr. Det er den eneste vej til ca. 200.000 kr. på 5 timer om ugen uden at hæve prisen. (Forslag, ikke besluttet.)
+- **Netværk:** ét læringsmøde for flere ledelser på én gang, fx gennem et sekretariat eller en brancheorganisation. Hver ledelse betaler 2.500 kr. pr. kvartal, men Anders holder ét møde. Med seks ledelser i et netværk giver én time ca. 15.000 kr. Det er den eneste vej til ca. 200.000 kr. på 5 timer om ugen uden at hæve prisen. Testes først på landbrugsskolerne i januar 2027 (besluttet 22. december 2026), før det skrives ind i pakken.
 - **Højere pris:** 20.000 kr. i opstart og 4.000 kr. pr. kvartal giver ca. 220.000 kr. ved fuld drift. Fravalgt 21. december 2026, tages op igen efter de første tre kunder.
 - **Flere timer:** 7 til 8 timer om ugen.
 
@@ -253,7 +253,7 @@ Anders leder workshoppen. Ledelsen ejer strategien. Målet er hjælp til selvhj�
 
 | Kunde | Kontakt | Trin | Seneste | Næste skridt | Dato |
 |---|---|---|---|---|---|
-| Danske Landbrugsskoler | Christian | Opstart (leveret gratis) | Oplæg 15/12 | Omgang 2: fælles overblik på sekretariatets tal, overdraget, + læringsmøder for ledelsen på video, ikke et lederforløb i dagtimerne | januar 2027 |
+| Danske Landbrugsskoler | Christian | Opstart (leveret gratis) | Oplæg 15/12 | Omgang 2: fælles overblik på sekretariatets tal, overdraget, + læringsmøder for ledelsen på video, ikke et lederforløb i dagtimerne. Test netværksformatet her: ét læringsmøde for flere skolers ledelser, 2.500 kr. pr. skole pr. kvartal (besluttet 22/12) | januar 2027 |
 
 ## Før første faktura
 
