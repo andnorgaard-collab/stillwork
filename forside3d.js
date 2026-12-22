@@ -65,6 +65,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   // ---------- The three figures ----------
   // A figure is N blocks: position, size, turn, colour name and which moving part it belongs to.
   const block = (x, y, z, w, h, d, tone, part = '', turn = 0, extra = 0) => ({ x, y, z, w, h, d, tone, part, turn, extra });
+  // No gaps between the squares: a gap thinner than a pixel flickers when the waves move.
   // Fill up with sea: the squares closest to the middle, so it ends as a round piece of water
   function sea(parts, size, hole) {
     const spots = [];
@@ -73,7 +74,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
       if (d >= hole) spots.push([d + rnd() * .8, x, z]);
     }
     spots.sort((m, n) => m[0] - n[0]);
-    for (let i = 0; parts.length < N; i++) parts.push(block(spots[i][1], .5, spots[i][2], size - .06, 1, size - .06, i % 11 === 0 ? 'foam' : 'sea', 'sea'));
+    for (let i = 0; parts.length < N; i++) parts.push(block(spots[i][1], .5, spots[i][2], size, 1, size, i % 11 === 0 ? 'foam' : 'sea', 'sea'));
     return parts;
   }
   const ring = (parts, n, r, y, h, d, tone, part = '') => {
@@ -127,8 +128,8 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     }
     for (let k = 0; k < 14; k++) put(.6, 4 + k * 1.03, 0, .32, 1, .32, 'dark');
     for (let k = 0; k < 8; k++) put(-.4 - k * .85, 4.5, 0, .84, .26, .26, 'dark');
-    for (let b = 0; b < 12; b++) { const n = Math.ceil((12 - b) * .55); for (let a = 0; a < n; a++) put(-.1 - a * 1.03, 5.3 + b * .98, .5 * Math.sin((a + .5) / n * 2.6) * (1 - b / 14), 1, .95, .14, b === 3 || b === 4 ? 'green' : 'white'); }
-    for (let b = 0; b < 11; b++) { const n = Math.ceil((11 - b) * .46); for (let a = 0; a < n; a++) put(1.35 + a * 1.03, 4.4 + b * .98, .45 * Math.sin((a + .5) / n * 2.6) * (1 - b / 14), 1, .95, .14, 'white'); }
+    for (let b = 0; b < 12; b++) { const n = Math.ceil((12 - b) * .55); for (let a = 0; a < n; a++) put(-.1 - a * 1.03, 5.3 + b * .98, .5 * Math.sin((a + .5) / n * 2.6) * (1 - b / 14), 1.03, .98, .14, b === 3 || b === 4 ? 'green' : 'white'); }
+    for (let b = 0; b < 11; b++) { const n = Math.ceil((11 - b) * .46); for (let a = 0; a < n; a++) put(1.35 + a * 1.03, 4.4 + b * .98, .45 * Math.sin((a + .5) / n * 2.6) * (1 - b / 14), 1.03, .98, .14, 'white'); }
     for (let k = 0; k < 4; k++) o.push(block(.2 - k * .55, 18.1, 0, .64, .8 - k * .12, .12, 'lamp', 'flag', 0, k));
     return sea(o, 1.05, 0);
   }
@@ -153,12 +154,14 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   drawLabels();
 
   const geo = new T.RoundedBoxGeometry(1, 1, 1, 1, .045);
+  // 1 for water, 0 for everything else. Water has soft sides and casts no shadow on itself, or its many thin edges flicker.
+  const water = new T.InstancedBufferAttribute(new Float32Array(N), 1); water.setUsage(T.DynamicDrawUsage); geo.setAttribute('aWater', water);
   const attr = (f, n) => new T.InstancedBufferAttribute(new Float32Array(list.flatMap(f)), n);
   geo.setAttribute('aLab', attr(c => [c.raw, 32 + c.num], 2));
   geo.setAttribute('aKind', attr(c => [c.err ? 1 : 0, c.rep], 2));
 
   const uni = {
-    uLabels: { value: labels }, uLabel: { value: 1 }, uGlow: { value: 0 }, uFog: { value: new T.Vector2(60, 110) },
+    uLabels: { value: labels }, uLabel: { value: 1 }, uGlow: { value: 0 }, uSide: { value: 1 }, uFog: { value: new T.Vector2(60, 110) },
     uInk: { value: new T.Color() }, uErr: { value: new T.Color() }, uDesk: { value: new T.Vector3() }
   };
   function cellMaterial(mirror) {
@@ -168,14 +171,14 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
       Object.assign(sh.uniforms, uni);
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', `#include <common>
-          attribute vec2 aLab; attribute vec2 aKind;
+          attribute vec2 aLab; attribute vec2 aKind; attribute float aWater; varying float vWater;
           varying vec3 vL; varying vec3 vN; varying vec2 vK; varying float vY; varying float vD; flat varying vec2 vLab;`)
         .replace('#include <project_vertex>', `#include <project_vertex>
-          vL = position; vN = normal; vK = aKind; vLab = aLab; vD = -mvPosition.z;
+          vL = position; vN = normal; vK = aKind; vWater = aWater; vLab = aLab; vD = -mvPosition.z;
           vY = (modelMatrix * instanceMatrix * vec4(position, 1.)).y;`);
       sh.fragmentShader = sh.fragmentShader
         .replace('#include <common>', `#include <common>
-          uniform sampler2D uLabels; uniform float uLabel, uGlow; uniform vec2 uFog; uniform vec3 uInk, uErr, uDesk;
+          uniform sampler2D uLabels; uniform float uLabel, uGlow, uSide; uniform vec2 uFog; uniform vec3 uInk, uErr, uDesk; varying float vWater;
           varying vec3 vL; varying vec3 vN; varying vec2 vK; varying float vY; varying float vD; flat varying vec2 vLab;`)
         // The front of a cell holds the messy value, the back the clean one, which faces out in the bars.
         .replace('#include <color_fragment>', `#include <color_fragment>
@@ -188,6 +191,12 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
             diffuseColor.rgb = mix(diffuseColor.rgb, col, ink); }`)
         .replace('#include <emissivemap_fragment>', `#include <emissivemap_fragment>
           totalEmissiveRadiance += diffuseColor.rgb * uGlow * vK.y;`)
+        .replace('#include <opaque_fragment>', `
+          outgoingLight = mix(outgoingLight, diffuseColor.rgb * uSide, vWater * smoothstep(.0, .9, 1. - abs(normalize(vN).y)));
+          #include <opaque_fragment>`)
+        // A wave trough can lift the reflection above the water it belongs to. Only draw it below the floor.
+        .replace('#include <clipping_planes_fragment>', `#include <clipping_planes_fragment>
+          ${mirror ? 'if (vY > 0.) discard;' : ''}`)
         // Fade into the page itself, after tone mapping, so there is never an edge.
         .replace('#include <dithering_fragment>', `#include <dithering_fragment>
           float keep = 1. - smoothstep(uFog.x, uFog.y, vD);
@@ -202,6 +211,11 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   cells.instanceColor.setUsage(T.DynamicDrawUsage);
   cells.castShadow = cells.receiveShadow = true;
   cells.frustumCulled = false;
+  cells.customDepthMaterial = new T.MeshDepthMaterial();
+  cells.customDepthMaterial.onBeforeCompile = sh => {
+    sh.vertexShader = sh.vertexShader.replace('#include <common>', '#include <common>\nattribute float aWater;')
+      .replace('#include <project_vertex>', '#include <project_vertex>\nif (aWater > .5) gl_Position = vec4(2., 2., 2., 1.);');
+  };
   // The polished floor: the same cells once more, upside down
   const mirror = new T.InstancedMesh(geo, cellMaterial(true), N);
   mirror.instanceMatrix = cells.instanceMatrix; mirror.instanceColor = cells.instanceColor;
@@ -252,6 +266,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     pal.sea = c(dark ? '#1c5a55' : '#8fcabf'); pal.foam = c(dark ? '#3f8a80' : '#d9f0eb'); pal.red = c(dark ? '#c2583f' : '#f08a70'); pal.wood = c(dark ? '#8a6420' : '#e2b04a');
     const d = c(get('--desk')); renderer.setClearColor(d, 1);
     const s = d.clone().convertLinearToSRGB(); uni.uDesk.value.set(s.r, s.g, s.b);
+    uni.uSide.value = dark ? .5 : .78;
     pal.beam = dark ? .5 : .62;
     pal.glow = dark ? .38 : 0;
     scene.environmentIntensity = dark ? .4 : .62; sun.intensity = dark ? 2.1 : 2.3;
@@ -328,7 +343,13 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     const b = figures[v][i]; let x = b.x, y = b.y, z = b.z, turn = b.turn, roll = 0;
     const hop = Math.sin(Math.min(1, poked * 1.5) * Math.PI) * 2.2;
     const boatPart = b.part === 'boat' || b.part === 'flag';
-    if (b.part === 'sea') y += v === 2 ? swell(x + time * 2.4 * Math.cos(helm), z - time * 2.4 * Math.sin(helm), time) + (poked < 1 ? Math.sin(Math.hypot(x, z) * .9 - poked * 14) * (1 - poked) * .7 : 0) : swell(x, z, time);
+    if (b.part === 'sea') {
+      if (v < 2) y += swell(x, z, time * .75);
+      else { // calm water that slides past the boat, calmest along the hull
+        const far = Math.hypot(x, z);
+        y += swell(x + sailX, z + sailZ, time * .7) * lerp(.3, .7, ease(clamp((far - 5) / 9))) + (poked < 1 ? Math.sin(far * .9 - poked * 14) * (1 - poked) * .4 : 0);
+      }
+    }
     else if (v === 1) {
       const breathe = Math.sin(time * 2.2) * .08;
       if (b.part === 'body') y += (y > 1.5 ? breathe : 0) + hop;
@@ -344,20 +365,21 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
       if (b.part === 'mess') roll = b.extra;
     } else if (boatPart) {
       if (b.part === 'flag') z += Math.sin(time * 5 - b.extra * 1.1) * .1 * b.extra;
-      // Roll and pitch with the sea, then point where the visitor steers
-      const h = swell(time * 2.4 * Math.cos(helm), -time * 2.4 * Math.sin(helm), time) * .9 + hop, pi = Math.sin(time * 1.5) * .05, ro = Math.sin(time * 1.1) * .06 + (helmGoal - helm) * .35;
+      // Smooth sailing: a slow, small rock that never depends on the visitor. Finger or mouse only turns the bow.
+      const h = Math.sin(time * .8) * .1 + hop * .2, pi = Math.sin(time * .7) * .014, ro = Math.sin(time * .55) * .02;
       const y1 = y - ro * z + pi * x, z1 = z + ro * y, x1 = x - pi * y;
-      x = x1 * Math.cos(helm) + z1 * Math.sin(helm); z = z1 * Math.cos(helm) - x1 * Math.sin(helm); y = y1 + h + .75; turn = helm; roll = pi;
+      x = x1 * Math.cos(helm) + z1 * Math.sin(helm); z = z1 * Math.cos(helm) - x1 * Math.sin(helm); y = y1 + h + .5; turn = helm; roll = pi;
     }
-    P.set(x, y, z); Q.setFromAxisAngle(Y, turn);
+    P.set(x, y, z); Q.setFromAxisAngle(Y, turn); wet = b.part === 'sea' ? 1 : 0;
     if (roll) Q.multiply(tiltQ.setFromAxisAngle(Z, roll));
     Q.multiply(FLIP); S.set(b.w, b.h, b.d); C.copy(pal[b.tone]);
   }
+  let wet = 0; // is the block that figure() placed last water?
   const pB = new T.Vector3(), sB = new T.Vector3(), cB = new T.Color(), qSpin = new T.Quaternion();
   function place(s, time, intro) {
     const seg = Math.min(4, Math.floor(s)), f = clamp(s - seg);
     for (let i = 0; i < N; i++) {
-      const c = list[i];
+      const c = list[i]; wet = 0;
       if (seg === 0) { // out of the storm, straight into the bars, from the first year to the last
         const th = c.th + time * c.om, open = 1 + (1 - intro) * 2.2;
         const x0 = Math.cos(th) * c.r * open, z0 = Math.sin(th) * c.r * .8 * open, y0 = c.hy + Math.sin(time * .7 + c.bob) * .6 + (1 - intro) * (14 + c.late * 30);
@@ -378,8 +400,9 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
         if (seg === 2) { p.set(c.bx, c.sy, c.sz); q.setFromAxisAngle(X, Math.PI); sc.set(c.w, c.h, c.d); col.copy(c.rep ? pal.rep : pal.faded); }
         else if (t < 1) figure(seg - 3, i, time, p, q, sc, col);
         if (t > 0) {
+          const was = wet;
           figure(seg - 2, i, time, pB, q3, sB, cB);
-          p.lerp(pB, t); q.slerp(q3, t); sc.lerp(sB, t); col.lerp(cB, t);
+          wet = lerp(was, wet, t); p.lerp(pB, t); q.slerp(q3, t); sc.lerp(sB, t); col.lerp(cB, t);
           if (air > .001) {
             const a = air * 1.1, x = p.x, z = p.z; p.x = x * Math.cos(a) + z * Math.sin(a); p.z = z * Math.cos(a) - x * Math.sin(a);
             p.y += air * (3 + c.late * 9); q.multiply(qSpin.setFromAxisAngle(c.ax, t * Math.PI * 2));
@@ -387,9 +410,9 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
         }
       }
       if (picked >= 0 && seg === 1 && c.y !== picked) col.lerp(pal.faded, .75 * pickAmt);
-      mat.compose(p, q, sc); mat.toArray(cells.instanceMatrix.array, i * 16); col.toArray(mcol.array, i * 3);
+      water.array[i] = wet; mat.compose(p, q, sc); mat.toArray(cells.instanceMatrix.array, i * 16); col.toArray(mcol.array, i * 3);
     }
-    cells.instanceMatrix.needsUpdate = true; mcol.needsUpdate = true;
+    cells.instanceMatrix.needsUpdate = true; mcol.needsUpdate = true; water.needsUpdate = true;
     uni.uLabel.value = 1 - ease(clamp((s - .3) / .6)) * .94;
     uni.uGlow.value = pal.glow * ease(clamp(s - .2)) * (1 - ease(clamp(s - 2)));
     const front = ease(clamp(s - 1));
@@ -439,14 +462,14 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
 
   // ---------- The loop: it only runs when something moves ----------
   const gaze = { x: 0, y: 0 }, gazeGoal = { x: 0, y: 0, until: -9 };
-  let poked = 9, helm = 0, helmGoal = 0, beamAt = .9;
+  let poked = 9, helm = 0, helmGoal = 0, sailX = 0, sailZ = 0, beamAt = .9;
   let s = 0, goal = 0, clock = 0, last = 0, raf = 0, visible = true, dirty = true, born = reduce ? 1 : 0, slow = 0, frames = 0, onframe = null;
   function render() { aim(s); place(s, clock, 1 - Math.pow(1 - born, 3)); renderer.render(scene, camera); dirty = false; if (onframe) onframe(s); }
   function tick(now) {
     raf = 0;
     const gap = (now - last) / 1000, dt = Math.min(.05, Math.max(.001, gap)); last = now;
     // Drop the resolution if the phone cannot keep up
-    if (gap < .25 && dpr > 1) { slow += gap > .026 ? 1 : 0; if (++frames === 60) { if (slow > 30) { dpr = Math.max(1, dpr - .5); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); } slow = frames = 0; } }
+    if (gap < .25 && dpr > 1.5) { slow += gap > .026 ? 1 : 0; if (++frames === 60) { if (slow > 30) { dpr = Math.max(1.5, dpr - .5); renderer.setPixelRatio(dpr); renderer.setSize(W, H, false); } slow = frames = 0; } }
     // Follow the finger closely, and catch up faster the further the page is ahead
     const pace = 1.6 + Math.max(0, Math.abs(goal - s) - .6) * 2.5;
     const ds = clamp((goal - s) * (1 - Math.exp(-dt * 9)), -pace * dt, pace * dt);
@@ -469,7 +492,8 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
       // With no finger or mouse around, the figures look about on their own
       const own = clock > gazeGoal.until, gx = own ? Math.sin(clock * .6) * .8 : gazeGoal.x, gy = own ? 0 : gazeGoal.y, k = 1 - Math.exp(-dt * 5);
       gaze.x += (gx - gaze.x) * k; gaze.y += (gy - gaze.y) * k;
-      helmGoal = -gaze.x * .75; helm += (helmGoal - helm) * (1 - Math.exp(-dt * 1.6));
+      helmGoal = -gaze.x * .5; helm += (helmGoal - helm) * (1 - Math.exp(-dt * .9));
+      sailX += Math.cos(helm) * 1.3 * dt; sailZ -= Math.sin(helm) * 1.3 * dt; // distance covered, so a turn never makes the water jump
       const to = own ? beamAt + dt * .7 : gaze.x * 1.5 + .5, turns = Math.PI * 2;
       if (own) beamAt = to; else { let d = (to - beamAt) % turns; if (d > Math.PI) d -= turns; if (d < -Math.PI) d += turns; beamAt += d * k; }
       if (poked < 1) beamAt += dt * 9 * (1 - poked);

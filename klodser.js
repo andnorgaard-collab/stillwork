@@ -195,7 +195,7 @@ function loop(now) {
   raf = 0; const gap = (now - last) / 1000, dt = clamp(gap, .001, .05); last = now;
   let busy = false;
   for (const s of stages) if (s.visible) busy = s.tick(dt, now) || busy;
-  if (gap < .25 && dpr > 1) { slow += gap > .026 ? 1 : 0; if (++frames === 60) { if (slow > 30) { dpr = Math.max(1, dpr - .5); stages.forEach(s => s.size()); } slow = frames = 0; } }
+  if (gap < .25 && dpr > 1.5) { slow += gap > .026 ? 1 : 0; if (++frames === 60) { if (slow > 30) { dpr = Math.max(1.5, dpr - .5); stages.forEach(s => s.size()); } slow = frames = 0; } }
   if (busy && !document.hidden) raf = requestAnimationFrame(loop);
 }
 function wake() { if (!raf && !document.hidden) { last = performance.now() - 16; raf = requestAnimationFrame(loop); } }
