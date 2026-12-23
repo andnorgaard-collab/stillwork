@@ -91,7 +91,22 @@ p { text-wrap: pretty; }
 .site-nav a[aria-current="page"] { color: var(--ink); background: var(--paper-deep); font-weight: 500; }
 /* Nav hint: a small ember dot wanders around the links */
 .site-nav .orbit { position: absolute; left: 0; top: 0; width: 5px; height: 5px; border-radius: 999px; background: var(--ember); pointer-events: none; opacity: .9; }
-@media (max-width: 540px) { .wordmark { width: 84px; } .head-in { gap: 10px; flex-wrap: wrap; } .site-nav { font-size: 13px; } .site-nav a { padding: 6px 6px; } }
+/* DK / ENG (sprog/sprog.js). The language on <html> decides which one is lit, so it is right from the first paint */
+.lang { display: flex; padding: 4px; border-radius: 8px; background: var(--surface); box-shadow: var(--sheet-shadow); }
+.lang button { font: 800 13px/22px var(--sans); color: var(--graphite); background: none; border: 0; border-radius: 5px; padding: 6px 10px; cursor: pointer; }
+.lang button:hover { color: var(--ink); }
+.lang button:focus-visible { outline: 3px solid var(--ember); outline-offset: 1px; }
+html[lang="da"] .lang [data-lang="da"], html[lang="en"] .lang [data-lang="en"] { background: var(--cobalt); color: var(--on-mark); }
+.head-in .site-nav { margin-left: auto; }
+/* Phones: wordmark and language on top, the menu on its own line. Only the menu stays when the page scrolls */
+@media (max-width: 640px) {
+  .site-head { top: -54px; }
+  .wordmark { width: 96px; }
+  .head-in { gap: 8px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 8px; }
+  .lang { margin-left: auto; }
+  .head-in .site-nav { order: 3; flex: 1 0 100%; justify-content: space-between; font-size: 14px; }
+  .site-nav a { padding: 6px 10px; }
+}
 
 main { flex: 1; }
 

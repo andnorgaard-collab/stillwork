@@ -1,0 +1,55 @@
+// Talons and Eagles share most of their words
+(() => {
+  const n = x => +x === 1 ? '' : 'e'; // 1 kamp, 2 kampe
+  sprog.add({
+    'Thursday Talons · Pick-up Hoops': 'Thursday Talons · Basket for sjov', 'Dragør Eagles · Tuesday Hoops': 'Dragør Eagles · Tirsdagsbasket',
+    'Thursday Talons: a demo check-in board for pick-up basketball. Thursdays at 20:00. Check in, show up, climb the board.': 'Thursday Talons: en demo af en tilmeldingstavle til basket for sjov. Torsdage kl. 20.00. Meld dig til, mød op, og kravl op ad tavlen.',
+    'Dragør Eagles basketball. Tuesdays at 20:00. Check in, show up, climb the board.': 'Dragør Eagles basketball. Tirsdage kl. 20.00. Meld dig til, mød op, og kravl op ad tavlen.',
+    'Thursday Talons crest: a screaming eagle bursting out of a basketball': 'Thursday Talons\' våbenskjold: en skrigende ørn bryder ud af en basketball',
+    'Dragør Eagles crest: a screaming eagle bursting out of a basketball': 'Dragør Eagles\' våbenskjold: en skrigende ørn bryder ud af en basketball',
+    'Pick-up Hoops': 'Basket for sjov', 'Tuesday Hoops': 'Tirsdagsbasket',
+    'Thursdays · 20:00': 'Torsdage · 20.00', 'Tuesdays · 20:00': 'Tirsdage · 20.00', 'Check in or check out': 'Meld til eller fra', 'No ghosts': 'Ingen spøgelser',
+    'Demo board: try it out. Anyone with the link can join and check in, so pick a nickname. Want one for your own crew?': 'Demotavle: prøv den af. Alle med linket kan være med og melde sig til, så vælg et kaldenavn. Vil du have en til dit eget hold?',
+    'Say hi': 'Skriv til mig',
+    'Next run': 'Næste kamp', 'ballers in': 'er med', 'Loading': 'Henter', "Who's coming": 'Hvem kommer',
+    'Attendance': 'Fremmøde', 'The': 'På', 'Board': 'tavlen', 'Box scores': 'Statistik', 'Past': 'Tidligere', 'runs': 'kampe',
+    'Thursday Talons · a demo board': 'Thursday Talons · en demotavle', 'Built by': 'Bygget af',
+    'Full 5 on 5! 🔥': 'Fuldt hold, 5 mod 5! 🔥', 'No ballers yet. Be the first.': 'Ingen spillere endnu. Vær den første.',
+    'Who are you?': 'Hvem er du?', 'Pick your name': 'Vælg dit navn', "That's me": 'Det er mig', 'New player name': 'Navn på ny spiller', 'New here? Your name': 'Ny her? Dit navn', 'Join the squad': 'Kom med',
+    'IN': 'MED', 'OUT': 'MELDT FRA', 'MAYBE': 'MÅSKE MED', 'not checked in yet': 'ikke meldt til endnu', "I'm in 🏀": 'Jeg er med 🏀', "I'm out": 'Jeg kan ikke',
+    'The board fills up after the first Thursday.': 'Tavlen bliver fyldt efter den første torsdag.', 'The board fills up after the first Tuesday.': 'Tavlen bliver fyldt efter den første tirsdag.',
+    'Baller': 'Spiller', 'Runs': 'Kampe', 'Streak': 'Stime', 'Best': 'Bedst', 'Rate': 'Pct.', 'New': 'Ny',
+    '👻 Ghost of the court': '👻 Banens spøgelse', 'Nobody checked in': 'Ingen meldte sig til', 'No runs on the books yet.': 'Ingen kampe endnu.',
+    'Could not save. Try again': 'Kunne ikke gemme. Prøv igen', 'You’re in! 🏀': 'Du er med! 🏀', 'Got it. Next time!': 'Modtaget. Vi ses næste gang!',
+    'That name is taken': 'Navnet er taget', 'Could not join. Try again': 'Det lykkedes ikke. Prøv igen',
+    'The court isn’t built yet: the database tables are missing. Run the setup SQL in Supabase once, then reload.': 'Banen er ikke bygget endnu: tabellerne mangler i databasen. Kør setup-SQL i Supabase én gang, og genindlæs.',
+    'Can’t reach the court right now. Check your connection and reload.': 'Kan ikke få fat i banen lige nu. Tjek din forbindelse, og genindlæs.', 'Offline': 'Offline',
+    // Eagles only
+    'Out with injury': 'Ude med skade', 'Injury': 'På', 'List': 'skadeslisten', 'Heads up · Christmas break': 'Obs · Juleferie',
+    '22 Dec': '22. dec.', '5 Jan': '5. jan.',
+    'We take a break over Christmas and New Year, so there are no runs on 22 and 29 December. We are back on Tuesday 5 January at 20:00. Check in for that one below. Merry Christmas! 🎄': 'Vi holder fri hen over jul og nytår, så der er ingen kamp den 22. og 29. december. Vi er tilbage tirsdag den 5. januar kl. 20.00. Meld dig til den herunder. Glædelig jul! 🎄',
+    'Early bird: first to check in': 'Morgenhane: først til at melde sig til', 'Times first to check in': 'Gange som den første, der meldte sig til',
+    "I'm back 💪": 'Jeg er tilbage 💪', 'Hurt? Put yourself on the injury list 🤕': 'Skadet? Sæt dig selv på skadeslisten 🤕',
+    'What happened?': 'Hvad skete der?', 'Ankle, back, knee…': 'Ankel, ryg, knæ…', 'Back by (if you know)': 'Tilbage den (hvis du ved det)', 'Put me on the list': 'Sæt mig på listen', 'Cancel': 'Annullér',
+    'Nobody hurt': 'Ingen skadede', 'Full squad. Stay healthy!': 'Alle mand klar. Pas på jer selv!', 'Get well soon 🩹': 'God bedring 🩹', 'I’M BACK! 💪': 'JEG ER TILBAGE! 💪',
+    'GAME ON! 🔥': 'SÅ SPILLER VI! 🔥', 'Game time! 🏀': 'Så er det nu! 🏀', 'Get to the court': 'Kom ned på banen',
+    'Lace up! Tip-off any second': 'Bind skoene! Vi går i gang lige om lidt', 'Tip-off is close': 'Snart går vi i gang', 'Until tip-off': 'Til vi går i gang',
+    'BOOOHHHH…': 'BUUUHHHH…', 'YEAH BALLER!': 'JAAA, SÅDAN!', 'Already in! 🏀': 'Du er allerede med! 🏀', 'Maybe it is 🥸': 'Så siger vi måske 🥸'
+  }, [
+    [/^Game on! (\d+) more for 5 on 5( · (\d+) maybe 🥸)?$/, (_, a, b, m) => `Vi spiller! ${a} mere til 5 mod 5${m ? ` · ${m} måske 🥸` : ''}`],
+    [/^Need (\d+) more to play( · (\d+) maybe 🥸)?$/, (_, a, b, m) => `Mangler ${a} for at spille${m ? ` · ${m} måske 🥸` : ''}`],
+    [/^Full 5 on 5! 🔥 · (\d+) maybe 🥸$/, 'Fuldt hold, 5 mod 5! 🔥 · $1 måske 🥸'],
+    [/^Yo, (.+)! You're$/, 'Hej $1! Du er'], [/^for (.+)\.$/, (_, d) => `${d.replace(/\.$/, '')}.`], [/^Not (.+)\?$/, 'Ikke $1?'], [/^Welcome, (.+)!$/, 'Velkommen, $1!'],
+    [/^🏆 High score · most runs(?: · (\d+)-way tie)?$/, (_, t) => '🏆 Rekord · flest kampe' + (t ? ` · ${t} deler` : '')],
+    [/^🔥 On fire · current streak(?: · (\d+)-way tie)?$/, (_, t) => '🔥 Brandvarm · stime lige nu' + (t ? ` · ${t} deler` : '')],
+    [/^⚡ Record streak(?: · (\d+)-way tie)?$/, (_, t) => '⚡ Længste stime' + (t ? ` · ${t} deler` : '')],
+    [/^🐓 Early bird · first to check in(?: · (\d+)-way tie)?$/, (_, t) => '🐓 Morgenhane · først til at melde sig' + (t ? ` · ${t} deler` : '')],
+    [/^(\d+) runs? (each|all time)$/, (_, a, e) => `${a} kamp${n(a)} ${e === 'each' ? 'hver' : 'i alt'}`],
+    [/^(\d+) (Thurs|Tues)days in a row( and counting)?$/, (_, a, d, more) => `${a} ${d === 'Tues' ? 'tirsdage' : 'torsdage'} i træk${more ? ', og det fortsætter' : ''}`],
+    [/^Showed up (\d+) of (\d+) (Thurs|Tues)days$/, (_, a, b, d) => `Mødte op ${a} af ${b} ${d === 'Tues' ? 'tirsdage' : 'torsdage'}`],
+    [/^First in (\d+) times?( each)?$/, (_, a, e) => `Først ${a} gang${n(a)}${e ? ' hver' : ''}`],
+    [/^On fire: (\d+) in a row$/, 'Brandvarm: $1 i træk'], [/^Details: (.*)$/, 'Detaljer: $1'],
+    [/^🤕 You're on the injury list( \(.*\))?(?:, back by (.+?))?\. Your Tuesdays don't count against you\.$/, (_, note, d) => `🤕 Du er på skadeslisten${note || ''}${d ? `, tilbage ${d.replace(/\.$/, '')}` : ''}. Dine tirsdage tæller ikke imod dig.`],
+    [/^(· )?Out (this week|(\d+) weeks?)(?: · back by (.+)| · return unknown)$/, (_, dot, w, k, d) => `${dot || ''}Ude ${k ? `i ${k} uge${+k === 1 ? '' : 'r'}` : 'siden denne uge'} · ${d ? `tilbage ${d}` : 'ukendt tilbagekomst'}`]
+  ]);
+})();

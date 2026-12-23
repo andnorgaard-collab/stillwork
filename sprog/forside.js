@@ -1,0 +1,30 @@
+sprog.add({
+  'Stillwork: your numbers on one page': 'Stillwork: jeres tal på én side',
+  'Stillwork helps leadership teams bring data and AI into how they run and grow the business: an overview to decide from, and tools they can use themselves.': 'Stillwork hjælper ledelser med at bruge data og AI til at drive og udvikle forretningen: et overblik at beslutte ud fra og værktøjer, de selv kan bruge.',
+  'Bring data and AI into how you run and grow the business.': 'Brug data og AI til at drive og udvikle forretningen.',
+  'Start with the numbers you already have.': 'Begynd med de tal, I\u00a0allerede har.',
+  'See what is actually moving.': 'Se, hvad der faktisk rykker.',
+  'Then decide what to invest in.': 'Beslut så, hvad I vil investere i.',
+  'An example in 3D: a storm of messy spreadsheet cells is stacked into nine years of sales, and split in two. New sales are flat. Repeat sales grow every year.': 'Et eksempel i 3D: en storm af rodede regnearksceller bliver stablet til ni års salg og delt i to. Nysalget står stille. Genkøbet vokser hvert år.',
+  'Why?': 'Hvorfor?',
+  'New sales are flat. The growth is repeat customers, since the subscription launched in 2021.': 'Nysalget står stille. Væksten er faste kunder, siden abonnementet kom i 2021.',
+  'Next move': 'Næste træk',
+  'Move one salesperson from new deals to renewals. Measure it next quarter.': 'Flyt én sælger fra nysalg til fornyelser. Mål det næste kvartal.',
+  'From raw numbers to a decision': 'Fra rå tal til en beslutning',
+  'Start': 'Start', 'See': 'Se', 'Decide': 'Beslut', 'Next step': 'Næste trin',
+  'Sales figures from all over the place. Every block is one of them.': 'Salgstal fra alle mulige steder. Hver klods er ét af dem.',
+  'The same blocks, stacked by year:': 'De samme klodser, stablet pr. år:',
+  'new sales': 'nysalg', 'and': 'og', 'repeat customers': 'faste kunder',
+  'Now split in two.': 'Nu delt i to.', 'New sales': 'Nysalget', 'stand still,': 'står stille,', 'grow.': 'vokser.',
+  'the whole business on one page, as a basis for decisions.': 'hele forretningen på én side, som grundlag for beslutninger.',
+  'A lighthouse for the business: it shows what is coming, and where to look.': 'Et fyrtårn for forretningen: det viser, hvad der er på vej, og hvor I skal kigge.',
+  'Understand': 'Forstå',
+  "where AI can take work off your hands, and where it can't.": 'hvor AI kan tage arbejde fra jer, og hvor den ikke kan.',
+  'The robot sorts the routine paperwork. The judgement stays with you.': 'Robotten sorterer rutinepapirerne. Vurderingen er stadig jeres.',
+  'on the next steps together, with tools you can keep using yourselves.': 'de næste skridt sammen, med værktøjer I selv kan bruge videre.',
+  'You are at the helm. We help you set the course.': 'I står ved roret. Vi hjælper med at lægge kursen.',
+  'See how it works': 'Se, hvordan det foregår', 'Get in touch': 'Skriv til os',
+  'Stillwork, Copenhagen.': 'Stillwork, København.'
+}, [
+  [/^(\d+) new, (\d+) repeat$/, '$1 nysalg, $2 genkøb']
+]);

@@ -1,0 +1,23 @@
+sprog.add({
+  'Work · Stillwork': 'Projekter · Stillwork',
+  'Tools and projects by Anders Nørgaard-Carlsen, including the Sitefellow beta.': 'Værktøjer og projekter af Anders Nørgaard-Carlsen, blandt andet betaen af Sitefellow.',
+  'Tools and': 'Værktøjer og', 'projects.': 'projekter.',
+  "Things I've built or am building. Some are ready to use, some are still on the bench.": 'Ting, jeg har bygget eller er ved at bygge. Noget er klar til brug, andet ligger stadig på værkstedsbordet.',
+  'Show': 'Vis', 'All': 'Alle', 'Tools': 'Værktøjer', 'For my daughters': 'Til mine døtre', 'Earlier': 'Tidligere',
+  'Each figure shows what the project does. Drag to turn it, tap to open.': 'Hver figur viser, hvad projektet gør. Træk for at dreje den, tryk for at åbne.',
+  'Numbers on one page': 'Tal på én side', 'For hire': 'Kan bestilles',
+  "An organisation's own spreadsheets on one page, and a working session on what to do about them.": 'En organisations egne regneark på én side og en arbejdssession om, hvad de skal føre til.',
+  'Beta': 'Beta',
+  'Software for people who build together. One timeline for phases, tasks, decisions, rooms and conversations.': 'Software til folk, der bygger sammen. Én tidslinje til faser, opgaver, beslutninger, rum og samtaler.',
+  'Live': 'I drift',
+  'Rate coffees on six taste notes, find your own profile and see what your friends are brewing.': 'Bedøm kaffe på seks smagsnoter, find din egen profil, og se, hvad dine venner brygger.',
+  'Demo': 'Demo',
+  'A check-in and attendance board for a pick-up basketball crew, with streaks, a high score and a ghost of the court. Try the demo.': 'En tavle til tilmelding og fremmøde for et hold, der spiller basket for sjov, med stimer, rekorder og et spøgelse på banen. Prøv demoen.',
+  'A typing game for my two girls: a typing adventure for the older one and a letter hunt for the five-year-old.': 'Et tastespil til mine to piger: et tasteeventyr til den store og en bogstavjagt til den femårige.',
+  '2015 to 2017': '2015 til 2017', '2019 to 2023': '2019 til 2023',
+  'The food truck I built from an old German postal van, with a 2,200-litre smoker in tow.': 'Den foodtruck, jeg byggede af en gammel tysk postbil, med en rygeovn på 2.200 liter på slæb.',
+  'Project lead': 'Projektleder',
+  'Four years of EU-funded and social projects at Hotel- og Restaurantskolen, built on committed communities.': 'Fire år med EU-støttede og sociale projekter på Hotel- og Restaurantskolen, bygget på forpligtende fællesskaber.',
+  'Next up': 'Det næste', 'In the workshop': 'På værkstedet',
+  'Small tools for everyday problems at home and at work. More will land here soon.': 'Små værktøjer til hverdagens problemer hjemme og på arbejdet. Der kommer snart mere her.'
+});

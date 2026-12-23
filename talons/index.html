@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/sprog/sprog.js"></script>
+<script src="/sprog/hold.js"></script>
 <title>Thursday Talons · Pick-up Hoops</title>
 <meta name="description" content="Thursday Talons: a demo check-in board for pick-up basketball. Thursdays at 20:00. Check in, show up, climb the board.">
 <meta name="theme-color" content="#2b0f4c">
@@ -57,6 +59,10 @@
   @media (prefers-reduced-motion: reduce) { .shape { animation: none; transform: rotate(var(--r, 0deg)); } }
 
   /* Hero */
+  .lang { position: absolute; z-index: 5; top: 14px; right: 18px; display: flex; border: 3px solid var(--black); background: var(--white); box-shadow: 4px 4px 0 var(--black); }
+  .lang button { font: inherit; font-size: 14px; font-weight: 800; line-height: 1; color: #111014; background: none; border: 0; padding: 9px 11px; cursor: pointer; }
+  .lang button:focus-visible { outline: 3px solid var(--red); outline-offset: 2px; }
+  html[lang="da"] .lang [data-lang="da"], html[lang="en"] .lang [data-lang="en"] { background: var(--gold); }
   .hero { position: relative; padding: 28px 0 8px; display: grid; grid-template-columns: auto 1fr; gap: 6px 18px; align-items: center; }
   .crest { width: 250px; height: 250px; overflow: visible; filter: drop-shadow(7px 7px 0 var(--black)); animation: bob 3.2s ease-in-out infinite; }
   .crest .burst { transform-box: fill-box; transform-origin: center; animation: spin 40s linear infinite; }
@@ -69,7 +75,7 @@
   .sticker { font-family: var(--display); font-size: 14px; padding: 6px 12px; background: var(--red); color: var(--white); border: 3px solid var(--black); box-shadow: 4px 4px 0 var(--black); transform: rotate(-2deg); }
   .sticker:nth-child(2) { background: var(--teal); color: var(--black); transform: rotate(1.5deg); }
   .sticker:nth-child(3) { background: var(--gold); color: var(--black); transform: rotate(-1deg); }
-  @media (max-width: 560px) { .crest { width: 126px; height: 126px; } .hero { gap: 6px 12px; } .title { font-size: clamp(30px, 8.6vw, 44px); } }
+  @media (max-width: 560px) { .crest { width: 126px; height: 126px; } .hero { gap: 6px 12px; padding-top: 62px; } .title { font-size: clamp(30px, 8.6vw, 44px); } }
 
   /* Panels */
   .panel { position: relative; margin-top: 30px; background: var(--white); color: var(--black); border: 4px solid var(--black); box-shadow: 10px 10px 0 var(--black), 10px 10px 0 4px var(--teal); padding: 22px 20px 24px; }
@@ -158,6 +164,7 @@
 <body>
 <div class="bg" id="bg" aria-hidden="true"><div class="halftone"></div><div class="halftone h2"></div><div class="band b1"></div><div class="band b2"></div><div class="band b3"></div></div>
 <div class="wrap">
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="da" lang="da" aria-label="Dansk">DK</button><button type="button" data-lang="en" lang="en" aria-label="English">ENG</button></div>
   <header class="hero">
     <svg class="crest" viewBox="0 0 400 400" role="img" aria-label="Thursday Talons crest: a screaming eagle bursting out of a basketball">
 <g class="burst"><path d="M200 4 L226 62 L276 20 L280 86 L344 68 L322 130 L388 140 L342 188 L396 228 L332 246 L362 306 L296 298 L300 364 L244 328 L222 392 L186 336 L142 386 L132 320 L68 346 L84 282 L18 280 L60 228 L6 190 L66 166 L32 108 L98 110 L92 44 L150 76 Z" fill="#12c8b6" stroke="#111014" stroke-width="6" stroke-linejoin="round"/>
@@ -265,7 +272,7 @@
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const ymd = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
   const parse = (s) => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d); };
-  const pretty = (s, opts = { weekday: 'short', day: 'numeric', month: 'short' }) => parse(s).toLocaleDateString('en-GB', opts);
+  const pretty = (s, opts = { weekday: 'short', day: 'numeric', month: 'short' }) => parse(s).toLocaleDateString(sprog.locale, opts);
 
   // Thursday 20:00 is game time; the current game stays "next" until 22:00 that evening.
   function nextGame(now = new Date()) {
@@ -415,6 +422,7 @@
     if (act === 'switch') { meId = null; try { localStorage.removeItem(ME_KEY); } catch (e) {} render(); }
   });
   document.addEventListener('keydown', (e) => { if (e.key === 'Enter' && e.target.id === 'newName') join(); });
+  addEventListener('sprog', render); // dates follow the language
 
   function fail(err) {
     console.error(err);

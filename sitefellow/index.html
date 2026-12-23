@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="/sprog/sprog.js"></script>
+<script>sprog.add({ 'Sitefellow is a beta tool for people who build together: one timeline for phases, tasks, decisions, rooms and conversations.': 'Sitefellow er et betaværktøj til folk, der bygger sammen: én tidslinje til faser, opgaver, beslutninger, rum og samtaler.' });</script>
 <title>Sitefellow · beta</title>
 <meta name="description" content="Sitefellow is a beta tool for people who build together: one timeline for phases, tasks, decisions, rooms and conversations.">
 <meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
@@ -177,7 +179,7 @@
 <div class="wrap">
   <header class="top">
     <a class="brand" href="/sitefellow/"><b>Sitefellow</b><span class="label">Beta</span></a>
-    <div class="right-top"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en">EN</button><button type="button" data-lang="da">DA</button></div>
+    <div class="right-top"><div class="lang" role="group" aria-label="Language"><button type="button" data-lang="da" lang="da" aria-label="Dansk">DK</button><button type="button" data-lang="en" lang="en" aria-label="English">ENG</button></div>
     <a class="back" href="/work/" aria-label="stillwork">
       <svg viewBox="0 0 64 64" fill="none" aria-hidden="true"><path d="M50 18C42 9 22 9 14 22C6 35 12 52 30 55C46 58 57 46 55 31C54 24 50 19 44 16" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="33" cy="33" r="8" fill="var(--ember)"/></svg>
       stillwork
@@ -213,7 +215,6 @@
 <script>
 (() => {
   const KEY = 'sitefellow-beta-v1';
-  const LKEY = 'sitefellow-lang';
   const DAY = 86400000;
   const $ = (s, el = document) => el.querySelector(s);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -278,8 +279,7 @@
       badFile: 'Filen ligner ikke en Sitefellow-eksport.', confirmReset: 'Vil du erstatte alt med demoprojektet?', untitled: 'Unavngivet projekt'
     }
   };
-  let lang = 'en';
-  try { lang = localStorage.getItem(LKEY) || ((navigator.language || '').toLowerCase().startsWith('da') ? 'da' : 'en'); } catch (e) {}
+  let lang = sprog.lang; // the choice is shared with the rest of stillwork.dk
   const T = () => I18N[lang];
   const fmt = (s) => s ? parse(s).toLocaleDateString(lang === 'da' ? 'da-DK' : 'en-GB', { day: 'numeric', month: 'short' }) : '';
 
@@ -412,16 +412,13 @@
 
   function setLang(l) {
     lang = l;
-    try { localStorage.setItem(LKEY, l); } catch (e) {}
     // An untouched demo follows the language; real projects keep their own text.
     if (S.demo && S.demo !== l) { S = demo(l); history_.length = 0; save(); }
     render();
   }
 
   function renderStatic() {
-    document.documentElement.lang = lang;
     document.querySelectorAll('[data-t]').forEach(el => { el.textContent = T()[el.dataset.t]; });
-    document.querySelectorAll('[data-lang]').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang === lang));
     $('#stats').setAttribute('aria-label', T().status);
   }
 
@@ -696,8 +693,6 @@
   let drag = null, suppressClick = false;
   document.addEventListener('click', (e) => {
     if (suppressClick) { suppressClick = false; return; }
-    const lb = e.target.closest('[data-lang]');
-    if (lb) { setLang(lb.dataset.lang); return; }
     const tb = e.target.closest('[data-tab]');
     if (tb) { setTab(tb.dataset.tab); return; }
     const a = e.target.closest('[data-act]'); if (!a) return;
@@ -753,6 +748,7 @@
   document.addEventListener('pointerup', () => endDrag(true));
   document.addEventListener('pointercancel', () => endDrag(false));
 
+  addEventListener('sprog', () => setLang(sprog.lang));
   $('#undoBtn').onclick = undo;
   document.addEventListener('keydown', (e) => {
     if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.key.toLowerCase() !== 'z' || dlg.open) return;
