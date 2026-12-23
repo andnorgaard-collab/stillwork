@@ -1,4 +1,4 @@
-// DK / ENG on every page. The site opens in Danish, but the pages are written in English: in Danish, every text on the page is looked up
+// DK / ENG on the Stillwork pages (not the apps). The site opens in Danish, but the pages are written in English: in Danish, every text on the page is looked up
 // in a dictionary: the shared one below plus the page's own file (/sprog/<page>.js), loaded right after this one.
 // Texts that scripts put on the page later are caught too, so a page only has to know about this when it
 // measures text or types it out: then it uses T('English text') and listens for the 'sprog' event.
