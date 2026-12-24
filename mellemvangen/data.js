@@ -1,8 +1,8 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-12-23T09:52',
-  updatedNote: 'Nyt 17/12: Casper Kowalczyk har sendt brevet til Nordpil (att. Bashar) efter Anders\' rettelse om bygherreleverancerne. Nordpil er bedt om at forklare valget af VIP Byg og grundlaget for økonomivurderingen og om at give et oplæg til, om og hvordan renoveringen kan gennemføres, inden jul. I forbeholder jer at kræve honoraret på 179.750 kr. tilbage. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
+  updated: '2026-12-24T09:52',
+  updatedNote: 'Nyt 23/12: Bashar har bekræftet over for Casper, at Nordpil har modtaget brevet, og vender tilbage i det nye år. Han holder juleferie til og med 4/1. Fristen for Nordpils svar er rykket til 5/1 2027. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
   frame: 1700000,
 
   tasks: [
@@ -33,7 +33,7 @@ window.SAG = {
   actions: [
     {id:'A23',t:'Aftal med Nordpil, hvem der overtager sagen under Lyubomirs barsel',s:'Lyubomir holder barsel 7/12 2026 til 12/2 2027, midt i kontrakt og byggestart. Spurgt på mail 3/12. Anders ringede og skrev til Bashar 7/12 og bad om et opkald 7/12 eller 8/12. Intet svar pr. 10/12',who:'Anders og Melanie',status:'Åben',due:'2026-12-08'},
     {id:'A25',t:'Bed Nordpil om MUFF Bygs tilbud og tilbudsliste',s:'Mailen om økonomien og overtagelse blev sendt 3/12. Ønsket om MUFF Bygs tilbudsliste er endnu ikke sendt',who:'Anders og Melanie',status:'Åben',due:'2026-12-04'},
-    {id:'A33',t:'Nordpil: svar på advokatens brev',s:'Brevet blev sendt 17/12. Nordpil skal forklare valget af VIP Byg og grundlaget for økonomivurderingen og give et oplæg til, om og hvordan renoveringen kan gennemføres. Svar ønsket inden jul',who:'Nordpil',status:'Afventer andre',due:'2026-12-23'},
+    {id:'A33',t:'Nordpil: svar på advokatens brev',s:'Brevet blev sendt 17/12. Nordpil skal forklare valget af VIP Byg og grundlaget for økonomivurderingen og give et oplæg til, om og hvordan renoveringen kan gennemføres. Svar ønsket inden jul. Bashar bekræftede modtagelsen 23/12 og vender tilbage i det nye år efter juleferie til og med 4/1',who:'Nordpil',status:'Afventer andre',due:'2027-01-05'},
     {id:'A32',t:'Tal med Casper Kowalczyk om brevet til Nordpil',s:'Casper ringede 17/12, og brevet blev rettet og sendt til Nordpil samme eftermiddag',who:'Casper Kowalczyk',status:'Afsluttet',due:'2026-12-15'},
     {id:'A31',t:'Nordpil: forslag til en løsning',s:'Lovet senest mandag 14/12. Intet modtaget pr. 15/12, så advokatens brev går videre som aftalt',who:'Nordpil',status:'Afsluttet',due:'2026-12-14'},
     {id:'A30',t:'Samtale med advokat Casper Kowalczyk fredag 11/12 kl. 9 (Teams)',s:'Holdt 11/12. Casper har sendt en voldgiftskendelse om rådgiverens ansvar for budgetoverskridelser',who:'Anders og Melanie',status:'Afsluttet',due:'2026-12-11'},
@@ -82,6 +82,7 @@ window.SAG = {
   ],
 
   log: [
+    {d:'2026-12-23',who:'Bashar, Nordpil',txt:'Bekræfter over for Casper Kowalczyk, at brevet er modtaget, og vender tilbage i det nye år. Holder juleferie 23/12 til og med 4/1.',vis:true},
     {d:'2026-12-17',who:'Casper Kowalczyk, Mazanti-Andersen',txt:'Brev sendt til Nordpil (att. Bashar). Det beder om grundlaget for valget af VIP Byg og for vurderingen af økonomien, og om et oplæg inden jul til, om og hvordan renoveringen kan gennemføres. I har betalt 179.750 kr. i honorar og forbeholder jer at kræve det tilbage.',vis:true},
     {d:'2026-12-17',who:'Anders',txt:'Bad om én rettelse i brevet: de 2,7 mio. kr. er uden optioner, uden køkken og uden en stor del af materialerne, som Adamson havde lagt over som bygherreleverancer.',vis:true},
     {d:'2026-12-17',who:'Casper Kowalczyk, Mazanti-Andersen',txt:'Svar til Melanie: Nordpils rådgiveransvarsforsikring dækker næppe krav om tilbagebetaling af honorar. Voldgiftskendelsen af 10/6 2026 støtter, at honorar kan kræves tilbage, men der var overskridelsen synlig i rådgiverens egne beregninger; her viste den sig først ved udbuddet.',vis:true},
@@ -165,6 +166,7 @@ window.SAG = {
   ],
 
   feed: [
+    {d:'2026-12-24',who:'Claude',txt:'Nordpil har kvitteret for brevet. Fristen for deres svar er rykket til 5/1 2027.'},
     {d:'2026-12-18',who:'Claude',txt:'Aktion om advokatsamtalen lukket. Ny aktion: Nordpils svar på brevet, ønsket inden jul.'},
     {d:'2026-12-17',who:'Mazanti-Andersen',txt:'Brev til Nordpil sendt.'},
     {d:'2026-12-17',who:'Claude',txt:'Ingen svar fra advokaten siden tirsdag. Anders har rykket for et opkald, så brevet til Nordpil kan gå.'},
