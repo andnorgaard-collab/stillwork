@@ -74,6 +74,8 @@ css += '@media (max-width: 999px) { ' + rule('.hero::before', 'background: linea
 # Overstregning bag mørk tekst, understregning når teksten er lys
 thin = 'background-image: linear-gradient(transparent 90%, var(--mark) 90%, var(--mark) 98%, transparent 98%);'
 css += ''.join(f'html[data-udtryk="neon"] {x} {{ {thin} }}\n' for x in ('.hero h1 mark', '.mk', '.mk2'))
+# Kun i forhåndsvisningen: bjælken i bunden tager plads fra skærmen
+css += '@media (max-width: 640px) { ' + rule('.hero', 'min-height: 520px;') + rule('.scrolly', 'height: calc(max(100svh, 520px) + 120vh);') + '}\n'
 (out / 'udtryk.css').write_text(css)
 
 FONTS = '<link href="https://fonts.googleapis.com/css2?family=Public+Sans:ital,wght@0,400;0,500;0,700;0,800;0,900;1,400&family=Big+Shoulders:wght@900&family=Familjen+Grotesk:wght@400;500;700&family=Special+Gothic+Expanded+One&family=Special+Gothic:wght@400;500;700&family=Bagel+Fat+One&family=Gabarito:wght@400;500;700;800&display=swap" rel="stylesheet">'

@@ -52,6 +52,7 @@ Claude holder filen opdateret: når en ændring tilføjer, flytter eller fjerner
 ## Identitet
 - Design tokens står øverst i `style.css` med dark mode via `prefers-color-scheme`. Fra december 2026 (v3, "one page"): `--paper` er det grå skrivebord, `--surface` det hvide ark, `--ember` er datagrøn accent, `--cobalt` er gul overstregning. Navnene er beholdt, værdierne er nye. Brug variablerne, ikke nye farver. `.sheet` er et hvidt ark, `.rv` glider ind, når det kommer på skærmen (styres af `site.js`).
 - Skrift: Public Sans fra Google Fonts, kraftige overskrifter (vægt 900). Instrument og IBM Plex er udfaset på kernesiderne.
+- Klodsernes farver og skrift kan styres fra siden med `--b-<navn>` og `--b-font` (se `theme()` i `forside3d.js` og `colours()` i `klodser.js`), `--b-deep: 1` giver natlys på en dyb bundfarve. Uden dem bruges standardfarverne. Tre bud på et nyt udtryk (Plakat, Neon, Bolsje, 25. december 2026) ligger i `docs/udtryk/`: `byg.py` laver en forhåndsvisning af de rigtige sider. Afventer Anders' valg.
 - Forsiden har sin egen CSS i samme udtryk. Brand-siden beskriver stadig den gamle identitet.
 - Eksempler og eksempeltal er generiske fra erhvervslivet (omsætning, kunder, salg). Ingen skoler, elever, klubber eller landbrugsskole-casen på de offentlige sider.
 - Skriv "leadership" eller "leadership team" (på dansk "ledelse"), ikke "board" eller "bestyrelse", når det handler om kunderne. Anders vil ikke have ordet board.
