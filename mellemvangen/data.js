@@ -1,7 +1,7 @@
 /* Mellemvangen 59 · sagsdata. Opdateres dagligt kl. 10 af Claude.
    Priser er Claudes bedste estimat af markedspriser i København (inkl. moms), indtil rigtige tilbud erstatter dem. */
 window.SAG = {
-  updated: '2026-12-24T09:52',
+  updated: '2026-12-25T09:52',
   updatedNote: 'Nyt 23/12: Bashar har bekræftet over for Casper, at Nordpil har modtaget brevet, og vender tilbage i det nye år. Han holder juleferie til og med 4/1. Fristen for Nordpils svar er rykket til 5/1 2027. Budgettet er uændret og bygger fortsat på Adamson som laveste bud.',
   frame: 1700000,
 
