@@ -8,6 +8,8 @@ const PITCH = 4.3, UNIT = 0.088;       // distance between years, height of one 
 
 const RAW = ['1.204', 'FINAL_v7', '87', '#REF!', 'Q3??', '412', '=SUM(B2)', '3.9%', 'Total', 'n/a', '2.016', '#DIV/0!', 'kr.', '118', 'see tab 4', '1.1k', '76', 'DRAFT', '305', '44', '6.8', '16%', '?', '701', 'old', '12', '133', '240', '#N/A', '4.2', 'Sum', '198'];
 
+// The font on the blocks follows the page
+const labelFont = () => getComputedStyle(document.documentElement).getPropertyValue('--b-font').trim() || '"Public Sans", system-ui, sans-serif';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -146,7 +148,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     g.fillStyle = '#000'; g.fillRect(0, 0, 2048, 2048);
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
     values.forEach((v, i) => {
-      g.font = `800 ${v.length > 7 ? 46 : v.length > 5 ? 56 : 72}px "Public Sans", system-ui, sans-serif`;
+      g.font = `800 ${v.length > 7 ? 46 : v.length > 5 ? 56 : 72}px ${labelFont()}`;
       g.fillText(v, (i % 8) * 256 + 128, Math.floor(i / 8) * 128 + 68);
     });
     labels.needsUpdate = true;
@@ -255,15 +257,16 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   const pal = {};
   function theme() {
     const css = getComputedStyle(document.documentElement), get = n => css.getPropertyValue(n).trim();
-    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
-    const c = v => new T.Color(v);
-    pal.cell = c(dark ? '#2b343f' : '#ffffff'); pal.err = c(dark ? '#4a2622' : '#ffe3db');
-    pal.fresh = c(dark ? '#3d6d66' : '#a5d3c9'); pal.rep = c(dark ? '#2fae93' : '#0a7a67');
-    pal.faded = c(dark ? '#3b4c56' : '#b4c3c8');
-    uni.uInk.value.set(get('--ink')); uni.uErr.value.set(dark ? '#ff8a6b' : '#c6361b');
-    pal.white = c(dark ? '#aeb9c2' : '#ffffff'); pal.paper = c(dark ? '#8f9aa5' : '#ffffff'); pal.green = pal.rep; pal.dark = c(dark ? '#11161c' : '#1b2430');
-    pal.lamp = c('#ffb800'); pal.rock = c(dark ? '#3a434e' : '#8d98a4'); pal.rock2 = c(dark ? '#4a5561' : '#a9b3bd');
-    pal.sea = c(dark ? '#1c5a55' : '#8fcabf'); pal.foam = c(dark ? '#3f8a80' : '#d9f0eb'); pal.red = c(dark ? '#c2583f' : '#f08a70'); pal.wood = c(dark ? '#8a6420' : '#e2b04a');
+    const dark = get('--b-deep') === '1' || matchMedia('(prefers-color-scheme: dark)').matches; // --b-deep: a page with a deep ground colour is lit like night
+    // A --b-<name> token on the page wins, otherwise the block gets the standard colour (light, dark)
+    const c = v => new T.Color(v), b = (name, light, night = light) => c(get('--b-' + name) || (dark ? night : light));
+    pal.cell = b('cell', '#ffffff', '#2b343f'); pal.err = b('err', '#ffe3db', '#4a2622');
+    pal.fresh = b('fresh', '#a5d3c9', '#3d6d66'); pal.rep = b('rep', '#0a7a67', '#2fae93'); pal.faded = b('faded', '#b4c3c8', '#3b4c56');
+    uni.uInk.value.set(get('--b-ink') || get('--ink')); uni.uErr.value.copy(b('errink', '#c6361b', '#ff8a6b'));
+    pal.white = b('white', '#ffffff', '#aeb9c2'); pal.paper = b('paper', '#ffffff', '#8f9aa5'); pal.green = pal.rep; pal.dark = b('dark', '#1b2430', '#11161c');
+    pal.lamp = b('lamp', '#ffb800'); pal.rock = b('rock', '#8d98a4', '#3a434e'); pal.rock2 = b('rock2', '#a9b3bd', '#4a5561');
+    pal.sea = b('sea', '#8fcabf', '#1c5a55'); pal.foam = b('foam', '#d9f0eb', '#3f8a80'); pal.red = b('red', '#f08a70', '#c2583f'); pal.wood = b('wood', '#e2b04a', '#8a6420');
+    lineMat.color.copy(b('curve', '#f4b400')); lineMat.emissive.copy(lineMat.color); beamMat.color.copy(b('beam', '#ffc21a'));
     const d = c(get('--desk')); renderer.setClearColor(d, 1);
     const s = d.clone().convertLinearToSRGB(); uni.uDesk.value.set(s.r, s.g, s.b);
     uni.uSide.value = dark ? .5 : .78;
@@ -273,7 +276,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     floor.material.opacity = dark ? .5 : .17;
     years.forEach((m, y) => {
       const g = m.userData.c.getContext('2d'); g.clearRect(0, 0, 256, 128);
-      g.fillStyle = get('--ink'); g.font = '800 84px "Public Sans", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = get('--ink'); g.font = '800 84px ' + labelFont(); g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText("'" + (18 + y), 128, 68); m.material.map.needsUpdate = true;
     });
     dirty = true;
@@ -506,7 +509,8 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
 
   theme();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme(); wake(); });
-  if (document.fonts) document.fonts.load('800 72px "Public Sans"').then(() => { drawLabels(); theme(); wake(); }).catch(() => {});
+  addEventListener('udtryk', () => { theme(); wake(); document.fonts?.load('800 72px ' + labelFont()).then(() => { drawLabels(); theme(); wake(); }).catch(() => {}); });
+  if (document.fonts) document.fonts.load('800 72px ' + labelFont()).then(() => { drawLabels(); theme(); wake(); }).catch(() => {});
 
   return {
     count: N,
