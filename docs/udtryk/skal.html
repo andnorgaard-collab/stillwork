@@ -3,36 +3,40 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Stillwork i tre udtryk</title>
-<meta name="claude:search" content="Stillworks forside og undersider vist i tre forskellige farveskemaer og skrifter. Tryk på Plakat, Neon eller Bolsje i bunden for at skifte, mens siden bliver stående samme sted, og på I dag for at se det nuværende udtryk. 3D-klodserne skifter farve med.">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders:wght@900&family=Special+Gothic+Expanded+One&family=Bagel+Fat+One&family=Public+Sans:wght@800&display=swap" rel="stylesheet">
+<title>Stillwork i fem udtryk</title>
+<meta name="claude:search" content="Stillworks forside og undersider vist i fem forskellige farveskemaer med hver sin skrift og sit logo. Tryk på et tal i bunden for at skifte, mens siden bliver stående samme sted, og på I dag for at se det nuværende udtryk. 3D-klodserne skifter farve med.">
 <style>
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; overflow: hidden; }
 body { display: flex; flex-direction: column; height: 100dvh; background: #111; }
 iframe { flex: 1; width: 100%; min-height: 0; border: 0; display: block; }
-.valg { display: grid; grid-template-columns: 1.1fr 1.1fr 1.1fr .8fr; }
-.valg button { border: 0; height: 50px; cursor: pointer; font-size: 16px; position: relative; padding: 0 4px; }
-.valg button[aria-pressed="true"]::before { content: ""; position: absolute; left: 50%; top: 7px; width: 26px; height: 4px; margin-left: -13px; background: currentColor; }
+.valg { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.valg button { border: 0; height: 50px; cursor: pointer; font: 600 12px/1.3 system-ui, sans-serif; position: relative; padding: 8px 0 0; }
+.valg button[aria-pressed="true"]::before { content: ""; position: absolute; left: 50%; top: 4px; width: 26px; height: 4px; margin-left: -13px; background: currentColor; }
 .valg button:focus-visible { outline: 3px solid currentColor; outline-offset: -6px; }
-.p { background: #ffb0d3; color: #3a0620; font: 900 23px "Big Shoulders", sans-serif; }
-.n { background: #2438f5; color: #fff; font: 400 15px "Special Gothic Expanded One", sans-serif; }
-.b { background: #c2ea84; color: #3b0f38; font: 400 20px "Bagel Fat One", sans-serif; }
-.i { background: #e8ebee; color: #141a24; font: 800 14px "Public Sans", sans-serif; }
+.valg b { display: block; font: inherit; font-size: 19px; line-height: 1; }
+.pudder { background: #f8e4e8; color: #35101f; }
+.himmel { background: #dbeaf5; color: #10263f; }
+.syren { background: #e9e4f3; color: #14302a; }
+.hvid { background: #fff; color: #17181c; }
+.petrol { background: #174750; color: #fdeee6; }
+.i { background: #d5d9dd; color: #141a24; }
 </style>
 </head>
 <body>
-<iframe id="side" title="Stillwork" src="forside.html#plakat"></iframe>
+<iframe id="side" title="Stillwork" src="forside.html#pudder"></iframe>
 <div class="valg" role="group" aria-label="Vælg udtryk">
-  <button class="p" type="button" data-u="plakat" aria-pressed="true">Plakat</button>
-  <button class="n" type="button" data-u="neon" aria-pressed="false">Neon</button>
-  <button class="b" type="button" data-u="bolsje" aria-pressed="false">Bolsje</button>
-  <button class="i" type="button" data-u="" aria-pressed="false">I dag</button>
+  <button class="pudder" type="button" data-u="pudder" aria-pressed="true"><b>1</b>Pudder</button>
+  <button class="himmel" type="button" data-u="himmel" aria-pressed="false"><b>2</b>Himmel</button>
+  <button class="syren" type="button" data-u="syren" aria-pressed="false"><b>3</b>Syren</button>
+  <button class="hvid" type="button" data-u="hvid" aria-pressed="false"><b>4</b>Hvid</button>
+  <button class="petrol" type="button" data-u="petrol" aria-pressed="false"><b>5</b>Petrol</button>
+  <button class="i" type="button" data-u="" aria-pressed="false"><b>0</b>I dag</button>
 </div>
 <script>
 {
   const side = document.getElementById('side'), knapper = [...document.querySelectorAll('.valg button')];
-  let nu = 'plakat';
+  let nu = 'pudder';
   const send = () => side.contentWindow.postMessage({ udtryk: nu }, '*');
   // Siden melder sig, når den er hentet, også efter et klik på et link inde i den
   addEventListener('message', e => { if (e.data && e.data.klar) send(); });
