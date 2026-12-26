@@ -47,13 +47,8 @@
 @media (prefers-reduced-motion: reduce) { .stop { opacity: 1; } }
 
 .block { margin-top: clamp(56px, 10vh, 96px); max-width: 760px; }
-.good { list-style: none; display: grid; gap: 12px; margin-top: 16px; }
-.good li { display: flex; gap: 16px; align-items: center; }
-.good svg { width: 48px; height: 48px; flex: none; fill: none; stroke: var(--ember); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-.good .sq { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.2s var(--ease) .3s; }
-.good .in .sq, .good li.in .sq { stroke-dashoffset: 0; }
-.good b { font-weight: 800; font-size: 18px; line-height: 1.3; letter-spacing: -.01em; }
-
+.profile h2 { font-size: clamp(33px, 5vw, 48px); }
+.profile p { margin-top: 16px; font-size: 18px; line-height: 29px; }
 .site h2 { margin-top: 8px; }
 .site p { margin-top: 14px; color: var(--graphite); font-size: 17px; }
 </style>
@@ -73,6 +68,14 @@
     <div class="label">About</div>
     <h1>From a food truck to <span class="mk">clinical trials.</span></h1>
     <p class="lead">I'm Anders. I like taking something messy and making it work: a process nobody quite understands, a project with too many moving parts, a tool that almost does the job.</p>
+  </section>
+
+  <section class="block profile rv">
+    <h2>I'm at my best when something is messy and a lot of people need to make it work together.</h2>
+    <p>I find out what it is really about, put it on one page so everyone can see the same thing, and build something people can use.</p>
+    <p>I have cooked in a food truck I built myself, led EU projects for vulnerable young people, and today I build and validate systems for clinical trials. It sounds like three different lives, but the job has been the same every time: getting people with different goals to pull in the same direction.</p>
+    <p>From the food truck I have the habit of trying things on real people and fixing them before the next service. From the projects I know that people grow when they are needed. And from pharma I have respect for the detail: every number has to be traceable.</p>
+    <p>I use AI to get faster from an idea to something that works. I check the numbers myself, and I say so if AI is not the right answer.</p>
   </section>
 
   <section class="follow journey" aria-label="The route so far">
@@ -104,15 +107,6 @@
     </div>
   </section>
 
-  <section class="block">
-    <div class="label">What I'm good at</div>
-    <ul class="good">
-      <li class="sheet rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="sq" d="M6 10c8-6 14 8 22 2s10 10 14 6M6 24c6 4 12-6 20 0s12-4 16 2M6 38h36"/></svg><b>Turning complex processes into clear, simple tools.</b></li>
-      <li class="sheet rv"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="10" cy="24" r="6"/><circle cx="38" cy="12" r="6"/><circle cx="38" cy="36" r="6"/><path class="sq" d="M16 24 32 12M16 24l16 12"/></svg><b>Bridging people, systems and data so projects actually move.</b></li>
-      <li class="sheet rv"><svg viewBox="0 0 48 48" aria-hidden="true"><path class="sq" d="M8 40 20 26l8 6L40 10"/><path class="sq" d="M30 10h10v10"/></svg><b>Getting from idea to something real, quickly and without fuss.</b></li>
-    </ul>
-  </section>
-
   <section class="block sheet rv site">
     <div class="label">This site</div>
     <h2>Every now and then I have to remind myself: <span class="mk2">this is still work.</span></h2>
@@ -132,7 +126,6 @@
 <script src="/site.js" defer></script>
 <script class="page">
 (() => {
-  document.querySelectorAll('.good svg path').forEach(p => p.setAttribute('pathLength', '1'));
   const route = document.getElementById('route'), stops = [...route.querySelectorAll('.stop')], say = document.getElementById('say');
   const lines = ['An old postal van, made to work', 'Twelve people, one table', 'Which is A and which is B? Tap to unblind', 'The numbers, on one page'];
   let stage = null, at = -1;
