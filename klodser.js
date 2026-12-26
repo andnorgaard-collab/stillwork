@@ -12,9 +12,6 @@ const lerp = (a, b, t) => a + (b - a) * t;
 const FOV = .5, FLY = 1.5; // camera angle, seconds a change of figure takes
 
 let gl = null, env = null, labels = null, dpr = Math.min(devicePixelRatio || 1, 2);
-const token = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
-const deep = () => token('--b-deep') === '1' || darkMode.matches; // a page with a deep ground colour is lit like night
-const labelFont = () => token('--b-font') || '"Public Sans", system-ui, sans-serif';
 const stages = new Set(), pal = {}, texts = [''];
 
 function boot() {
@@ -25,24 +22,22 @@ function boot() {
   const c = document.createElement('canvas'); c.width = c.height = 1024;
   labels = new T.CanvasTexture(c); labels.colorSpace = T.NoColorSpace; labels.anisotropy = 4;
   colours();
-  addEventListener('udtryk', () => { colours(); stages.forEach(s => { s.dress(); }); wake(); document.fonts?.load('800 60px ' + labelFont()).then(() => { drawLabels(); stages.forEach(s => { s.dirty = true; }); wake(); }).catch(() => {}); });
   darkMode.addEventListener('change', () => { colours(); stages.forEach(s => { s.dress(); }); wake(); });
-  document.fonts?.load('800 60px ' + labelFont()).then(() => { drawLabels(); stages.forEach(s => { s.dirty = true; }); wake(); }).catch(() => {});
+  document.fonts?.load('900 60px "Sofia Sans Condensed"').then(() => { drawLabels(); stages.forEach(s => { s.dirty = true; }); wake(); }).catch(() => {});
 }
 function colours() {
-  // A --b-<name> token on the page wins, otherwise the block gets the standard colour (light, dark)
-  const css = getComputedStyle(document.documentElement), d = deep(), set = (k, light, dark) => { pal[k] = new T.Color(css.getPropertyValue('--b-' + k).trim() || (d ? dark : light)); };
-  set('white', '#ffffff', '#aeb9c2'); set('paper', '#f4f6f8', '#8f9aa5'); set('line', '#141a24', '#eef1f5'); set('grey', '#a9b3bd', '#4a5561');
-  set('dark', '#1b2430', '#262f3a'); set('green', '#0a7a67', '#2fae93'); set('pale', '#a5d3c9', '#3d6d66');
-  set('yellow', '#ffb800', '#ffb800'); set('red', '#f08a70', '#c2583f'); set('wood', '#d9a441', '#8a6420');
-  set('skin', '#e8b98f', '#b98a63'); set('orange', '#f2803a', '#d96f2e');
+  const d = darkMode.matches, set = (k, light, dark) => { pal[k] = new T.Color(d ? dark : light); };
+  set('white', '#ffffff', '#d7e6f2'); set('paper', '#ffffff', '#d7e6f2'); set('line', '#10263f', '#e4f0fa'); set('grey', '#6f879c', '#35506d');
+  set('dark', '#10263f', '#07111d'); set('green', '#ea4b2f', '#f2583c'); set('pale', '#7db4dc', '#6fa5cd'); // green and pale are the data colours: tomato and sky
+  set('yellow', '#ff9fb6', '#ff9fb6'); set('red', '#ea4b2f', '#f2583c'); set('wood', '#ff9fb6', '#e2849c');
+  set('skin', '#e8b98f', '#b98a63'); set('orange', '#ff9fb6', '#ff9fb6');
 }
 // Short texts on the front of a block: letters, years, a question mark
 const label = t => { let i = texts.indexOf(t); if (i < 0) { i = texts.push(t) - 1; if (labels) drawLabels(); } return i; };
 function drawLabels() {
   const c = labels.image, g = c.getContext('2d');
   g.fillStyle = '#000'; g.fillRect(0, 0, 1024, 1024); g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
-  texts.forEach((t, i) => { g.font = `800 ${t.length > 2 ? 44 : 76}px ${labelFont()}`; g.fillText(t, (i % 8) * 128 + 64, Math.floor(i / 8) * 128 + 69); });
+  texts.forEach((t, i) => { g.font = `900 ${t.length > 2 ? 44 : 76}px "Sofia Sans Condensed", system-ui, sans-serif`; g.fillText(t, (i % 8) * 128 + 64, Math.floor(i / 8) * 128 + 69); });
   labels.needsUpdate = true;
 }
 
@@ -104,7 +99,7 @@ class Stage {
   dress() {
     const back = new T.Color(getComputedStyle(document.documentElement).getPropertyValue(this.opt.on || '--paper').trim()).convertLinearToSRGB();
     this.uni.uBack.value.set(back.r, back.g, back.b);
-    this.scene.environmentIntensity = deep() ? .42 : .62; this.floor.material.opacity = deep() ? .5 : .17; this.dirty = true;
+    this.scene.environmentIntensity = darkMode.matches ? .42 : .62; this.floor.material.opacity = darkMode.matches ? .5 : .17; this.dirty = true;
   }
   size() {
     this.W = this.canvas.clientWidth; this.H = this.canvas.clientHeight; if (!this.W || !this.H) { this.views ||= this.figures.map(() => ({ yaw: 0, pitch: 0, dist: 1, c: [0, 0, 0] })); return; }

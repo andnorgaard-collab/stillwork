@@ -1,47 +1,47 @@
-/* Stillwork identity, v2. Tokens first: every page and project reads from these. */
+/* Stillwork identity. Tokens first: every page and project reads from these. */
 :root {
-  /* v3, December 2026: the "one page" identity. Paper is the desk, surface is the sheet. */
-  --paper: #e8ebee;
-  --paper-deep: #dde1e6;
-  --surface: #ffffff;
-  --ink: #141a24;
-  --graphite: #5b6472;
-  --rule: #d9dde3;
-  --pencil: #9aa3b0;
-  --ember: #0e6b5c;      /* data green: the accent */
-  --cobalt: #f4b400;     /* marker yellow: the loud moment */
-  --moss: #2f8f5b;
-  --data-pale: #b9dcd4;
-  --tint: #eef5f3;
-  --note: #fff3c4;
-  --night: #141a24;
-  --on-mark: #141a24;
-  --serif: "Public Sans", system-ui, sans-serif;
-  --sans: "Public Sans", system-ui, sans-serif;
-  --mono: "Public Sans", system-ui, sans-serif;
-  --radius: 8px;
+  /* v4, December 2026: "Himmel", light sky against tomato. Paper is the sky, surface is the sheet. */
+  --paper: #dbeaf5;
+  --paper-deep: #b3cde0;
+  --surface: #f6fafd;
+  --ink: #10263f;
+  --graphite: #48617a;
+  --rule: #b3cde0;
+  --pencil: #48617a;
+  --ember: #b8321b;      /* tomato, dark enough for text: the accent */
+  --cobalt: #ff9fb6;     /* pink marker and buttons: the loud moment */
+  --moss: #2f6fa8;       /* deep blue: live, done, up */
+  --data-pale: #7db4dc;
+  --tint: #f6fafd;
+  --note: #ffd9e1;
+  --night: #10263f;
+  --on-mark: #10263f;
+  --logo: #d63d22;
+  --logo-on: #ffffff;
+  --display: "Sofia Sans Condensed", "Arial Narrow", system-ui, sans-serif;
+  --sans: "Sofia Sans", system-ui, sans-serif;
+  --radius: 4px;
   --gutter: clamp(18px, 4vw, 40px);
   --ease: cubic-bezier(.2, .7, .2, 1);
-  --sheet-shadow: 0 1px 0 var(--rule), 0 18px 40px -24px rgba(20,26,36,.45);
+  --sheet-shadow: none;
   color-scheme: light dark;
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #0f1318;
-    --paper-deep: #151a21;
-    --surface: #181d24;
-    --ink: #eef1f5;
-    --graphite: #9aa3b0;
-    --rule: #2b323c;
-    --pencil: #5d6672;
-    --ember: #4fc1a8;
-    --cobalt: #f4b400;
-    --moss: #6fcf97;
-    --data-pale: #22504a;
-    --tint: #18302c;
-    --note: #3a3220;
-    --night: #05070a;
-    --sheet-shadow: 0 1px 0 var(--rule), 0 18px 40px -24px rgba(0,0,0,.8);
+    --paper: #0e1d30;
+    --paper-deep: #2d4763;
+    --surface: #172b43;
+    --ink: #e4f0fa;
+    --graphite: #94afc8;
+    --rule: #2d4763;
+    --pencil: #94afc8;
+    --ember: #ff8a70;
+    --moss: #7db4dc;
+    --data-pale: #6fa5cd;
+    --tint: #172b43;
+    --note: #5c2f49;
+    --night: #07111d;
+    --logo-on: #0e1d30;
   }
 }
 @view-transition { navigation: auto; }
@@ -83,8 +83,8 @@ p { text-wrap: pretty; }
 .site-head.scrolled { border-bottom-color: var(--rule); }
 .head-in { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 18px; padding-bottom: 18px; }
 .site-head a:has(.wordmark) { display: block; border-radius: 6px; }
-.wordmark { width: 124px; height: auto; color: var(--ink); display: block; view-transition-name: wordmark; }
-.wordmark .dot { fill: var(--ember); }
+.wordmark { width: 150px; height: auto; color: var(--ink); display: block; view-transition-name: wordmark; }
+.wordmark .still, .foot-mark .still { fill: var(--logo); }
 .site-nav { display: flex; gap: 2px; font-size: 15px; line-height: 22px; position: relative; padding: 4px; border: 1px solid var(--rule); border-radius: 999px; background: color-mix(in srgb, var(--surface) 70%, transparent); view-transition-name: nav; }
 .site-nav a { text-decoration: none; color: var(--graphite); position: relative; padding: 6px 14px; border-radius: 999px; transition: color .2s, background .2s; }
 .site-nav a:hover { color: var(--ink); }
@@ -92,8 +92,8 @@ p { text-wrap: pretty; }
 /* Nav hint: a small ember dot wanders around the links */
 .site-nav .orbit { position: absolute; left: 0; top: 0; width: 5px; height: 5px; border-radius: 999px; background: var(--ember); pointer-events: none; opacity: .9; }
 /* DK / ENG (sprog/sprog.js). The language on <html> decides which one is lit, so it is right from the first paint */
-.lang { display: flex; padding: 4px; border-radius: 8px; background: var(--surface); box-shadow: var(--sheet-shadow); }
-.lang button { font: 800 13px/22px var(--sans); color: var(--graphite); background: none; border: 0; border-radius: 5px; padding: 6px 10px; cursor: pointer; }
+.lang { display: flex; padding: 4px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--sheet-shadow); }
+.lang button { font: 800 13px/22px var(--sans); color: var(--graphite); background: none; border: 0; border-radius: 3px; padding: 6px 10px; cursor: pointer; }
 .lang button:hover { color: var(--ink); }
 .lang button:focus-visible { outline: 3px solid var(--ember); outline-offset: 1px; }
 html[lang="da"] .lang [data-lang="da"], html[lang="en"] .lang [data-lang="en"] { background: var(--cobalt); color: var(--on-mark); }
@@ -101,7 +101,7 @@ html[lang="da"] .lang [data-lang="da"], html[lang="en"] .lang [data-lang="en"] {
 /* Phones: wordmark and language on top, the menu on its own line. Only the menu stays when the page scrolls */
 @media (max-width: 640px) {
   .site-head { top: -54px; }
-  .wordmark { width: 96px; }
+  .wordmark { width: 112px; }
   .head-in { gap: 8px; flex-wrap: wrap; padding-top: 10px; padding-bottom: 8px; }
   .lang { margin-left: auto; }
   .head-in .site-nav { order: 3; flex: 1 0 100%; justify-content: space-between; font-size: 14px; }
@@ -112,7 +112,7 @@ main { flex: 1; }
 
 /* Type */
 .label {
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 12px;
   line-height: 16px;
   letter-spacing: 0.12em;
@@ -120,7 +120,7 @@ main { flex: 1; }
   color: var(--graphite);
 }
 h1 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 400;
   font-size: clamp(52px, 11.5vw, 112px);
   line-height: 0.94;
@@ -129,7 +129,7 @@ h1 {
 }
 h1 em, h2 em { color: var(--graphite); }
 h2 {
-  font-family: var(--serif);
+  font-family: var(--display);
   font-weight: 400;
   font-size: clamp(32px, 5vw, 44px);
   line-height: 1.08;
@@ -166,7 +166,7 @@ a:hover .arrow { transform: translateX(4px); }
 .pulse::after { content: ""; position: absolute; inset: 0; border-radius: inherit; background: var(--moss); animation: pulse 2.4s ease-out infinite; }
 @keyframes pulse { from { transform: scale(1); opacity: .6; } to { transform: scale(3); opacity: 0; } }
 
-.status { font-family: var(--mono); font-size: 12px; line-height: 16px; color: var(--graphite); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
+.status { font-family: var(--sans); font-size: 12px; line-height: 16px; color: var(--graphite); display: inline-flex; align-items: center; gap: 8px; white-space: nowrap; }
 .status::before { content: ""; width: 7px; height: 7px; border-radius: 999px; background: var(--moss); }
 .status.soon::before { background: var(--pencil); }
 
@@ -174,10 +174,10 @@ a:hover .arrow { transform: translateX(4px); }
 .rows { list-style: none; border-top: 1px solid var(--rule); }
 .rows > li { border-bottom: 1px solid var(--rule); }
 .row { display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 4px 16px; align-items: baseline; padding: 20px 0; text-decoration: none; }
-.row .n { font-family: var(--serif); font-style: italic; font-size: 28px; line-height: 27px; color: var(--pencil); transition: color .2s; }
+.row .n { font-family: var(--display); font-style: italic; font-size: 28px; line-height: 27px; color: var(--pencil); transition: color .2s; }
 .row small { display: block; font-size: 15px; line-height: 24px; color: var(--graphite); margin-top: 2px; }
 a.row { grid-template-columns: 56px minmax(0, 1fr) minmax(0, 1.5fr) auto 20px; column-gap: 24px; transition: padding .3s var(--ease); }
-a.row b { font-family: var(--serif); font-weight: 400; font-size: 32px; line-height: 1.1; }
+a.row b { font-family: var(--display); font-weight: 400; font-size: 32px; line-height: 1.1; }
 a.row .desc { color: var(--graphite); font-size: 16px; line-height: 25px; }
 a.row:hover { padding-left: 10px; padding-right: 6px; }
 a.row:hover .n { color: var(--ember); }
@@ -196,13 +196,13 @@ section.block { margin-top: clamp(72px, 12vh, 120px); }
 /* Footer */
 .site-foot { margin-top: clamp(80px, 14vh, 140px); border-top: 1px solid var(--rule); padding: 40px 0 32px; font-size: 15px; line-height: 24px; color: var(--graphite); }
 .foot-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; flex-wrap: wrap; }
-.foot-mark { display: flex; align-items: center; gap: 14px; font-family: var(--serif); font-size: 24px; line-height: 1.1; color: var(--ink); }
+.foot-mark { display: flex; align-items: center; gap: 14px; font-family: var(--display); font-size: 24px; line-height: 1.1; color: var(--ink); }
 .foot-mark svg { width: 34px; height: 34px; flex: none; }
 .foot-mark em { color: var(--graphite); }
 .foot-links { display: flex; gap: 8px 24px; flex-wrap: wrap; }
 .foot-links a { text-decoration: none; }
 .foot-links a:hover { color: var(--ink); }
-.foot-base { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: 40px; font-family: var(--mono); font-size: 12px; line-height: 16px; letter-spacing: .04em; }
+.foot-base { display: flex; justify-content: space-between; gap: 8px 24px; flex-wrap: wrap; margin-top: 40px; font-family: var(--sans); font-size: 12px; line-height: 16px; letter-spacing: .04em; }
 
 /* A calm entrance: content rises in, one piece after the other */
 @media (prefers-reduced-motion: no-preference) {
@@ -219,13 +219,13 @@ section.block { margin-top: clamp(72px, 12vh, 120px); }
 @media (prefers-reduced-motion: reduce) { .pulse::after { animation: none; } * { transition: none !important; } }
 
 /* The slogan. Always ends on "still work", always with the brush behind it. */
-.slogan { font-family: var(--serif); font-weight: 400; }
+.slogan { font-family: var(--display); font-weight: 400; }
 .slogan .pre { display: block; font-size: clamp(24px, 3.4vw, 34px); line-height: 1.22; letter-spacing: -.005em; color: var(--graphite); max-width: 23em; text-wrap: balance; }
 .slogan .big { display: block; margin-top: .3em; font-size: clamp(60px, 12.5vw, 128px); line-height: .98; letter-spacing: -.025em; color: var(--ink); }
 .sw.brush { padding-right: .1em; }
 .sw.brush svg { width: calc(132% + .3em); left: -.14em; top: .04em; height: 1.06em; transform: rotate(-1.4deg); }
 .site-foot .foot-slogan + .foot-base { margin-top: 32px; }
-.foot-slogan { font-family: var(--serif); font-size: clamp(19px, 2.2vw, 23px); line-height: 1.4; color: var(--graphite); max-width: 36em; margin-top: 32px; text-wrap: balance; }
+.foot-slogan { font-family: var(--display); font-size: clamp(19px, 2.2vw, 23px); line-height: 1.4; color: var(--graphite); max-width: 36em; margin-top: 32px; text-wrap: balance; }
 .foot-slogan .brush { color: var(--paper); }
 .foot-slogan { margin-bottom: 0; }
 .foot-slogan:first-child { margin-top: 0; }
@@ -233,28 +233,28 @@ section.block { margin-top: clamp(72px, 12vh, 120px); }
 .foot-slogan .sw.brush svg { top: .12em; height: 1.12em; }
 
 
-/* ---------- v3 overrides: heavy grotesk headlines, marker instead of brush ---------- */
-body { font-size: 16px; line-height: 1.6; font-variant-numeric: tabular-nums; }
-.site-nav { background: var(--surface); border-color: transparent; border-radius: 8px; box-shadow: var(--sheet-shadow); }
-.site-nav a { border-radius: 5px; }
+/* ---------- Heavy condensed headlines, marker instead of brush, flat sheets ---------- */
+body { font-synthesis: none; font-size: 16px; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.site-nav { background: var(--surface); border-color: transparent; border-radius: var(--radius); box-shadow: var(--sheet-shadow); }
+.site-nav a { border-radius: 3px; }
 .site-nav a[aria-current="page"] { background: var(--night); color: #fff; }
-.wordmark .dot, .site-nav .orbit { fill: var(--cobalt); background: var(--cobalt); }
-h1 { font-weight: 900; font-size: clamp(40px, 10.5vw, 92px); line-height: 1; letter-spacing: -.04em; }
+.site-nav .orbit { background: var(--ember); }
+h1 { font-weight: 900; font-size: clamp(50px, 13.3vw, 112px); line-height: .96; letter-spacing: -.022em; }
 h1 em, h2 em { font-style: normal; color: var(--graphite); }
-h2 { font-weight: 900; font-size: clamp(28px, 5vw, 44px); line-height: 1.06; letter-spacing: -.03em; }
+h2 { font-weight: 900; font-size: clamp(35px, 6.4vw, 56px); line-height: .98; letter-spacing: -.022em; }
+h3 { font-family: var(--display); font-weight: 900; letter-spacing: -.02em; }
 .label { font-size: 13px; line-height: 18px; letter-spacing: 0; text-transform: none; font-weight: 700; color: var(--ember); }
 .lead { font-size: clamp(18px, 2.2vw, 21px); }
 .brush { color: var(--on-mark); }
 .foot-slogan .brush { color: var(--on-mark); }
-.btn { border-radius: 6px; font-weight: 800; background: var(--night); border-color: var(--night); color: #fff; }
-@media (prefers-color-scheme: dark) { .btn { border-color: var(--rule); } }
+.btn { border-radius: var(--radius); font-weight: 700; background: var(--cobalt); border-color: var(--cobalt); color: var(--on-mark); }
 .btn.ghost { border-width: 2px; }
 .row .n { font-style: normal; font-weight: 900; font-size: 22px; color: var(--ember); }
 a.row b, .row b { font-weight: 800; letter-spacing: -.02em; }
 .status { font-size: 13px; font-weight: 500; }
-.slogan, .foot-mark, .foot-slogan { font-weight: 900; letter-spacing: -.025em; }
+.slogan, .foot-mark, .foot-slogan { font-weight: 900; letter-spacing: -.02em; }
 .slogan .pre { font-weight: 700; }
-.foot-mark { font-size: 20px; }
+.foot-mark { font-size: 24px; }
 .foot-slogan { font-size: clamp(22px, 3vw, 30px); line-height: 1.12; }
 .foot-base { font-size: 13px; letter-spacing: 0; }
 .site-foot { border-top: 0; }

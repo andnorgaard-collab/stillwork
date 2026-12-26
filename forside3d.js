@@ -8,8 +8,6 @@ const PITCH = 4.3, UNIT = 0.088;       // distance between years, height of one 
 
 const RAW = ['1.204', 'FINAL_v7', '87', '#REF!', 'Q3??', '412', '=SUM(B2)', '3.9%', 'Total', 'n/a', '2.016', '#DIV/0!', 'kr.', '118', 'see tab 4', '1.1k', '76', 'DRAFT', '305', '44', '6.8', '16%', '?', '701', 'old', '12', '133', '240', '#N/A', '4.2', 'Sum', '198'];
 
-// The font on the blocks follows the page
-const labelFont = () => getComputedStyle(document.documentElement).getPropertyValue('--b-font').trim() || '"Public Sans", system-ui, sans-serif';
 const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = t => t * t * (3 - 2 * t);
 const lerp = (a, b, t) => a + (b - a) * t;
@@ -148,7 +146,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     g.fillStyle = '#000'; g.fillRect(0, 0, 2048, 2048);
     g.fillStyle = '#fff'; g.textAlign = 'center'; g.textBaseline = 'middle';
     values.forEach((v, i) => {
-      g.font = `800 ${v.length > 7 ? 46 : v.length > 5 ? 56 : 72}px ${labelFont()}`;
+      g.font = `900 ${v.length > 7 ? 46 : v.length > 5 ? 56 : 72}px "Sofia Sans Condensed", system-ui, sans-serif`;
       g.fillText(v, (i % 8) * 256 + 128, Math.floor(i / 8) * 128 + 68);
     });
     labels.needsUpdate = true;
@@ -235,7 +233,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     scene.add(m); return m;
   });
   const curve = new T.CatmullRomCurve3(repeat.slice(2).map((n, y) => new T.Vector3((y - 2) * PITCH, n * UNIT + 1, 6.5)), false, 'centripetal');
-  const lineMat = new T.MeshStandardMaterial({ roughness: .3, emissive: 0xf4b400, emissiveIntensity: .35, color: 0xf4b400 });
+  const lineMat = new T.MeshStandardMaterial({ roughness: .3, emissive: 0xff9fb6, emissiveIntensity: .35, color: 0xff9fb6 });
   const line = new T.Mesh(new T.TubeGeometry(curve, 160, .2, 10), lineMat);
   const tipBall = new T.Mesh(new T.SphereGeometry(.55, 24, 16), lineMat);
   line.castShadow = tipBall.castShadow = true;
@@ -247,7 +245,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   { const v = beamGeo.attributes.position; for (let i = 0; i < v.count; i++) { const t = v.getX(i) + .5; v.setXYZ(i, 0, v.getY(i) * (1 + t * 6), .6 + t * 26); } }
   const fade = document.createElement('canvas'); fade.width = 128; fade.height = 32;
   { const g = fade.getContext('2d'), im = g.createImageData(128, 32); for (let y = 0; y < 32; y++) for (let x = 0; x < 128; x++) { const e = Math.sin((y + .5) / 32 * Math.PI); im.data.set([255, 255, 255, 255 * Math.pow(1 - x / 127, 1.4) * e], (y * 128 + x) * 4); } g.putImageData(im, 0, 0); }
-  const beamMat = new T.MeshBasicMaterial({ color: 0xffc21a, map: new T.CanvasTexture(fade), transparent: true, depthWrite: false, side: 2 /* both */, toneMapped: false });
+  const beamMat = new T.MeshBasicMaterial({ color: 0xff9fb6, map: new T.CanvasTexture(fade), transparent: true, depthWrite: false, side: 2 /* both */, toneMapped: false });
   const beam = new T.Group();
   // Crossed sheets of light read as a cone from every side
   for (let k = 0; k < 4; k++) { const m = new T.Mesh(beamGeo, beamMat); m.rotation.z = k * Math.PI / 4; m.renderOrder = 3; beam.add(m); }
@@ -257,16 +255,14 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
   const pal = {};
   function theme() {
     const css = getComputedStyle(document.documentElement), get = n => css.getPropertyValue(n).trim();
-    const dark = get('--b-deep') === '1' || matchMedia('(prefers-color-scheme: dark)').matches; // --b-deep: a page with a deep ground colour is lit like night
-    // A --b-<name> token on the page wins, otherwise the block gets the standard colour (light, dark)
-    const c = v => new T.Color(v), b = (name, light, night = light) => c(get('--b-' + name) || (dark ? night : light));
-    pal.cell = b('cell', '#ffffff', '#2b343f'); pal.err = b('err', '#ffe3db', '#4a2622');
-    pal.fresh = b('fresh', '#a5d3c9', '#3d6d66'); pal.rep = b('rep', '#0a7a67', '#2fae93'); pal.faded = b('faded', '#b4c3c8', '#3b4c56');
-    uni.uInk.value.set(get('--b-ink') || get('--ink')); uni.uErr.value.copy(b('errink', '#c6361b', '#ff8a6b'));
-    pal.white = b('white', '#ffffff', '#aeb9c2'); pal.paper = b('paper', '#ffffff', '#8f9aa5'); pal.green = pal.rep; pal.dark = b('dark', '#1b2430', '#11161c');
-    pal.lamp = b('lamp', '#ffb800'); pal.rock = b('rock', '#8d98a4', '#3a434e'); pal.rock2 = b('rock2', '#a9b3bd', '#4a5561');
-    pal.sea = b('sea', '#8fcabf', '#1c5a55'); pal.foam = b('foam', '#d9f0eb', '#3f8a80'); pal.red = b('red', '#f08a70', '#c2583f'); pal.wood = b('wood', '#e2b04a', '#8a6420');
-    lineMat.color.copy(b('curve', '#f4b400')); lineMat.emissive.copy(lineMat.color); beamMat.color.copy(b('beam', '#ffc21a'));
+    const dark = matchMedia('(prefers-color-scheme: dark)').matches;
+    const c = v => new T.Color(v);
+    pal.cell = c(dark ? '#d7e6f2' : '#ffffff'); pal.err = c('#ff9fb6');
+    pal.fresh = c(get('--new')); pal.rep = c(get('--rep')); pal.faded = c(get('--faded'));
+    uni.uInk.value.set('#10263f'); uni.uErr.value.set('#10263f'); // the cells are light in both themes
+    pal.white = pal.paper = pal.cell; pal.green = pal.rep; pal.dark = c(dark ? '#07111d' : '#10263f');
+    pal.lamp = c('#ff9fb6'); pal.rock = c(dark ? '#35506d' : '#6f879c'); pal.rock2 = pal.faded;
+    pal.sea = c(dark ? '#22527f' : '#2f6fa8'); pal.foam = c(dark ? '#8fbcdc' : '#eaf4fb'); pal.red = pal.rep; pal.wood = c(dark ? '#e2849c' : '#ff9fb6');
     const d = c(get('--desk')); renderer.setClearColor(d, 1);
     const s = d.clone().convertLinearToSRGB(); uni.uDesk.value.set(s.r, s.g, s.b);
     uni.uSide.value = dark ? .5 : .78;
@@ -276,7 +272,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
     floor.material.opacity = dark ? .5 : .17;
     years.forEach((m, y) => {
       const g = m.userData.c.getContext('2d'); g.clearRect(0, 0, 256, 128);
-      g.fillStyle = get('--ink'); g.font = '800 84px ' + labelFont(); g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = get('--ink'); g.font = '900 84px "Sofia Sans Condensed", system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText("'" + (18 + y), 128, 68); m.material.map.needsUpdate = true;
     });
     dirty = true;
@@ -509,8 +505,7 @@ export function createScene(canvas, { newSales, repeat, reduce }) {
 
   theme();
   matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { theme(); wake(); });
-  addEventListener('udtryk', () => { theme(); wake(); document.fonts?.load('800 72px ' + labelFont()).then(() => { drawLabels(); theme(); wake(); }).catch(() => {}); });
-  if (document.fonts) document.fonts.load('800 72px ' + labelFont()).then(() => { drawLabels(); theme(); wake(); }).catch(() => {});
+  if (document.fonts) document.fonts.load('900 72px "Sofia Sans Condensed"').then(() => { drawLabels(); theme(); wake(); }).catch(() => {});
 
   return {
     count: N,
